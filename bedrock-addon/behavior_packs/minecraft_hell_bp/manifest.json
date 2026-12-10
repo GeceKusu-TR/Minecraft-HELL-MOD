@@ -1,34 +1,34 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Minecraft Hell Mode - Behavior",
-    "description": "Minecraft Hell Mode Bedrock behavior and Script API pack",
+    "name": "Minecraft Hell Mode 1.5.0 - Behavior",
+    "description": "Java parity: death, player, tool, villager, Wither, snow golem, Ghast, oxygen, and End rules",
     "uuid": "26fb650a-5d82-4ec7-adcb-48c0108c0394",
-    "version": [1, 0, 0],
+    "version": [1, 5, 0],
     "min_engine_version": [1, 26, 60]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "e836f051-b173-4955-986c-1636875a2cff",
-      "version": [1, 0, 0]
+      "version": [1, 5, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "entry": "scripts/main.js",
       "uuid": "c157c84a-8837-4213-bcba-2d4d16f18129",
-      "version": [1, 0, 0]
+      "version": [1, 5, 0]
     }
   ],
   "dependencies": [
     {
       "uuid": "46d3a16a-84b4-4574-8352-5c237e758c17",
-      "version": [1, 0, 0]
+      "version": [1, 5, 0]
     },
     {
       "module_name": "@minecraft/server",
-      "version": [2, 11, 0]
+      "version": "2.11.0"
     }
   ]
 }

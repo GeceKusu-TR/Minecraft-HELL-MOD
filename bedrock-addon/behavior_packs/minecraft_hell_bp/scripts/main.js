@@ -1,9 +1,17 @@
 import { system, world } from "@minecraft/server";
+import { createGhastRules, GHAST_TYPE } from "./ghasts.js";
+import { createOxygenRules } from "./oxygen.js";
+import { createGhastFireRules } from "./ghast-fire.js";
+import { createDeathRules } from "./death-messages.js";
+import { createParityRules } from "./parity-rules.js";
+import { createExtendedRules } from "./extended-rules.js";
 
 const STAGE_OBJECTIVE = "mh_stage";
 const NO_MOB_TAG = "mh_no_mob";
 const GRASS_CURSE_TAG = "mh_grass_curse";
 const GRASS_CURSE_TICKS = 24000;
+const COMPLETED_TAG = "minecraftmod_end_completed";
+const VERSION = "1.5.0";
 
 const HOSTILE_TYPES = new Set([
   "minecraft:blaze",
@@ -51,9 +59,16 @@ const STRENGTH_TYPES = new Set([
 ]);
 
 let hellStage = 0;
+let dragonDefeated = false;
 let tickCount = 0;
 let stageObjective;
 const grassTimers = new Map();
+const ghasts = createGhastRules(isNearNoMobPlayer, log);
+const oxygen = createOxygenRules(actionBar, log);
+const ghastFire = createGhastFireRules(subscribe, difficultyMultiplier, log);
+const deathRules = createDeathRules(subscribe, log);
+const parityRules = createParityRules(log);
+const extendedRules = createExtendedRules(log);
 
 function log(message) {
   try {
@@ -101,6 +116,22 @@ function broadcast(message) {
   }
 }
 
+function grantMilestone(player, tag, title, description) {
+  try {
+    if (player.hasTag(tag)) return;
+    player.addTag(tag);
+    player.onScreenDisplay.setTitle("§6" + title, {
+      subtitle: description,
+      fadeInDuration: 0,
+      stayDuration: 70,
+      fadeOutDuration: 20
+    });
+    sendMessage(player, "Advancement: " + title + " — " + description);
+  } catch {
+    // Milestone UI is best-effort.
+  }
+}
+
 function actionBar(player, message) {
   try {
     player.onScreenDisplay.setActionBar(`§cHELL§r | ${message}`);
@@ -127,15 +158,13 @@ function distanceSquared(first, second) {
   return dx * dx + dy * dy + dz * dz;
 }
 
-function isNearNoMobPlayer(entity, radius = 128) {
-  const entityDimension = entity.dimension?.id;
-  const radiusSquared = radius * radius;
-  for (const player of getPlayers()) {
+function isNearNoMobPlayer(dimensionId, location, players = getPlayers()) {
+  for (const player of players) {
     try {
       if (
-        player.dimension?.id === entityDimension &&
+        player.dimension.id === dimensionId &&
         player.hasTag(NO_MOB_TAG) &&
-        distanceSquared(player.location, entity.location) <= radiusSquared
+        distanceSquared(player.location, location) <= 128 ** 2
       ) {
         return true;
       }
@@ -167,9 +196,14 @@ function loadStage() {
     if (typeof score === "number") {
       hellStage = Math.max(0, Math.min(2, score));
     }
+    dragonDefeated = hellStage > 0 || objective.getScore("dragon_defeated") === 1;
   } catch {
     // A new world has no global score yet.
   }
+}
+
+function difficultyMultiplier() {
+  return 1 + hellStage / 2;
 }
 
 function saveStage() {
@@ -191,6 +225,14 @@ function setStage(nextStage, reason) {
   saveStage();
   broadcast(`Hell Mode aşaması ${hellStage} oldu. ${reason}`);
   for (const player of getPlayers()) {
+    try {
+      player.onScreenDisplay.setTitle(
+        hellStage >= 2 ? "§4[2x HARD]" : "§c[1.5x HARD]",
+        { subtitle: reason, fadeInDuration: 0, stayDuration: 80, fadeOutDuration: 20 }
+      );
+    } catch {
+      // Title display is best-effort.
+    }
     actionBar(player, `Aşama ${hellStage} aktif`);
   }
 }
@@ -210,7 +252,12 @@ function toggleNoMob(player) {
 }
 
 function showStatus(player) {
-  sendMessage(player, `Aşama: ${hellStage}/2 | No-Mob: ${player.hasTag(NO_MOB_TAG) ? "açık" : "kapalı"}`);
+  const near = player.dimension.getEntities({
+    type: GHAST_TYPE,
+    location: player.location,
+    maxDistance: 96
+  }).length;
+  sendMessage(player, `v${VERSION} | Aşama: ${hellStage}/2 | No-Mob: ${player.hasTag(NO_MOB_TAG) ? "açık" : "kapalı"} | Yakındaki Ghast: ${near} | Oturumda doğan: ${ghasts.spawned} | Lav isabeti: ${ghastFire.placedLava}`);
 }
 
 function spawnLightningWave(sourcePlayer) {
@@ -286,16 +333,19 @@ function hasGrassBlock(player) {
 function updatePlayerCurses() {
   for (const player of getPlayers()) {
     try {
+      const hud = [];
       if (player.hasTag(NO_MOB_TAG)) {
-        actionBar(player, "No-Mob aktif");
+        hud.push("No-Mob aktif");
+      }
+      if (player.hasTag(COMPLETED_TAG)) {
+        hud.push(hellStage >= 2 ? "[2x HARD]" : "[1.5x HARD]");
+      }
+      if (hud.length > 0) {
+        actionBar(player, hud.join(" | "));
       }
 
       if (hellStage > 0) {
         addEffect(player, "hunger", 40, hellStage - 1);
-      }
-
-      if (player.isInWater || player.isSwimming) {
-        addEffect(player, "mining_fatigue", 40, hellStage > 1 ? 1 : 0);
       }
 
       const carriesGrass = hasGrassBlock(player);
@@ -345,23 +395,22 @@ function boostNearbyHostiles() {
 }
 
 function enforceEndermanLimit() {
-  const limit = 20 + hellStage * 10;
-  for (const dimensionId of ["overworld", "nether", "the_end"]) {
-    try {
-      const dimension = world.getDimension(dimensionId);
-      const endermen = dimension.getEntities({ type: "minecraft:enderman" });
-      for (let index = limit; index < endermen.length; index += 1) {
-        endermen[index].remove();
-      }
-    } catch {
-      // A dimension may not be available in a server-only test world.
+  const limit = Math.ceil(20 * difficultyMultiplier());
+  try {
+    const endermen = world.getDimension("the_end").getEntities({ type: "minecraft:enderman" });
+    for (const enderman of endermen.slice(limit)) {
+      enderman.remove();
     }
+  } catch {
+    // The End may not be loaded.
   }
 }
 
 function mainTick() {
   tickCount += 20;
   updatePlayerCurses();
+  parityRules.tick(getPlayers(), difficultyMultiplier(), tickCount);
+  extendedRules.tick(getPlayers(), difficultyMultiplier(), tickCount);
 
   if (tickCount % 100 === 0) {
     boostNearbyHostiles();
@@ -377,15 +426,29 @@ function mainTick() {
 }
 
 subscribe(world.afterEvents?.playerSpawn, (event) => {
+  oxygen.reset(event.player.id);
+  deathRules.onPlayerSpawn(event);
+  extendedRules.onPlayerSpawn(event);
   if (event.initialSpawn) {
-    sendMessage(event.player, "Minecraft Hell Mode Bedrock aktif. /scriptevent minecraftmod:status");
+    sendMessage(event.player, `Minecraft Hell Mode Bedrock v${VERSION} aktif. /scriptevent minecraftmod:status check`);
   }
 }, "playerSpawn");
 
+subscribe(world.afterEvents?.playerLeave, (event) => {
+  oxygen.reset(event.playerId);
+  deathRules.onPlayerLeave(event.playerId);
+  parityRules.onPlayerLeave(event.playerId);
+  extendedRules.onPlayerLeave(event);
+  grassTimers.delete(event.playerId);
+}, "playerLeave");
+
 subscribe(world.afterEvents?.entitySpawn, (event) => {
   try {
+    extendedRules.onEntitySpawn(event);
+    parityRules.onEntitySpawn(event);
     const entity = event.entity;
-    if (HOSTILE_TYPES.has(entity.typeId) && isNearNoMobPlayer(entity)) {
+    if (ghasts.blocksSpawn(entity) ||
+        (HOSTILE_TYPES.has(entity.typeId) && isNearNoMobPlayer(entity.dimension.id, entity.location))) {
       entity.remove();
     }
   } catch {
@@ -395,6 +458,7 @@ subscribe(world.afterEvents?.entitySpawn, (event) => {
 
 subscribe(world.afterEvents?.entityHurt, (event) => {
   try {
+    extendedRules.onEntityHurt(event);
     const hurtEntity = event.hurtEntity;
     const damagingEntity = event.damageSource?.damagingEntity;
     if (
@@ -410,20 +474,65 @@ subscribe(world.afterEvents?.entityHurt, (event) => {
   }
 }, "entityHurt");
 
+subscribe(world.beforeEvents?.entityHurt, (event) => {
+  extendedRules.onEntityHurtBefore(event, difficultyMultiplier());
+}, "entityHurtBefore");
+
 subscribe(world.afterEvents?.entityDie, (event) => {
   try {
-    const typeId = event.deadEntity.typeId;
-    if (typeId === "minecraft:ender_dragon") {
-      setStage(1, "Ender Dragon yenildi.");
-    } else if (typeId === "minecraft:wither") {
-      setStage(2, "Wither yenildi.");
+    extendedRules.onEntityDie(event);
+    const killer = event.damageSource?.damagingEntity;
+    if (event.deadEntity.typeId === GHAST_TYPE && killer?.typeId === "minecraft:player") {
+      grantMilestone(killer, "minecraftmod_adv_ghast", "Ghast Avcısı", "Bir Ghast öldürdün.");
+    }
+    if (event.deadEntity.typeId === "minecraft:wither" && killer?.typeId === "minecraft:player") {
+      grantMilestone(killer, "minecraftmod_adv_wither", "Wither Avcısı", "Wither'ı yendin.");
+    }
+    if (event.deadEntity.typeId === "minecraft:ender_dragon" &&
+        event.deadEntity.dimension.id === "minecraft:the_end") {
+      dragonDefeated = true;
+      ensureStageObjective()?.setScore("dragon_defeated", 1);
     }
   } catch {
     // Death events can contain partially unloaded entities.
   }
 }, "entityDie");
 
-subscribe(world.afterEvents?.scriptEventReceive, handleScriptEvent, "scriptEventReceive");
+subscribe(world.afterEvents?.playerDimensionChange, ({ fromDimension, fromLocation, toDimension, player }) => {
+  extendedRules.onPlayerDimensionChange({ player, toDimension });
+  if (toDimension.id === "minecraft:the_nether") {
+    grantMilestone(player, "minecraftmod_adv_nether", "Cehenneme Giriş", "Nether'a girdin.");
+  }
+  if (toDimension.id === "minecraft:the_end") {
+    grantMilestone(player, "minecraftmod_adv_end", "Son Sınır", "End'e girdin.");
+  }
+  if (!dragonDefeated || fromDimension.id !== "minecraft:the_end" ||
+      toDimension.id !== "minecraft:overworld" || player.hasTag(COMPLETED_TAG)) return;
+  try {
+    // The source must be the exit portal. Death or an admin teleport does not count.
+    const location = { x: Math.floor(fromLocation.x), y: Math.floor(fromLocation.y), z: Math.floor(fromLocation.z) };
+    const block = fromDimension.getBlock(location);
+    if (block?.typeId !== "minecraft:end_portal" && block?.below()?.typeId !== "minecraft:end_portal") return;
+    player.addTag(COMPLETED_TAG);
+    setStage(world.isHardcore ? 2 : 1, "End çıkış portalından dönüldü.");
+  } catch (error) {
+    log(`End return check failed: ${error}`);
+  }
+}, "playerDimensionChange");
+
+subscribe(world.afterEvents?.playerBreakBlock, (event) => {
+  extendedRules.onPlayerBreakBlock(event);
+}, "playerBreakBlock");
+
+subscribe(world.afterEvents?.itemUse, (event) => {
+  extendedRules.onItemUse(event);
+}, "itemUse");
+
+subscribe(world.afterEvents?.itemCompleteUse, (event) => {
+  extendedRules.onItemCompleteUse(event);
+}, "itemCompleteUse");
+
+subscribe(system.afterEvents.scriptEventReceive, handleScriptEvent, "scriptEventReceive");
 
 system.runTimeout(() => {
   loadStage();
@@ -431,3 +540,13 @@ system.runTimeout(() => {
 }, 1);
 
 system.runInterval(mainTick, 20);
+system.runInterval(() => ghastFire.tick(), 2);
+
+system.runInterval(() => {
+  const players = getPlayers();
+  if (players.length === 0) return;
+  const tick = system.currentTick;
+  const multiplier = difficultyMultiplier();
+  ghasts.tick(tick, multiplier, players);
+  oxygen.tick(tick, multiplier, players);
+}, 5);
