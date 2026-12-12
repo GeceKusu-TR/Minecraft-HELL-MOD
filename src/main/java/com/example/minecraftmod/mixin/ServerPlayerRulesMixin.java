@@ -52,6 +52,9 @@ public abstract class ServerPlayerRulesMixin {
 	@Unique
 	private boolean minecraftmod$suppressCurrentAirborneFall;
 
+	@Unique
+	private boolean minecraftmod$sentCustomDeathMessage;
+
 	@Inject(method = "tick", at = @At("TAIL"))
 	private void minecraftmod$tickPlayerRules(CallbackInfo ci) {
 		ServerPlayer player = (ServerPlayer)(Object)this;
@@ -100,7 +103,7 @@ public abstract class ServerPlayerRulesMixin {
 	@Inject(method = "die", at = @At("HEAD"))
 	private void minecraftmod$resetFallStateOnDeath(DamageSource damageSource, CallbackInfo ci) {
 		ServerPlayer player = (ServerPlayer)(Object)this;
-		DeathMessageRules.showRandomMessage(player, damageSource);
+		minecraftmod$sentCustomDeathMessage = DeathMessageRules.showRandomMessage(player, damageSource);
 		AdvancementRules.grantGhastDeath(player, damageSource);
 		EndExperienceRules.clearPlayer(player);
 		EndTermsRules.onDisconnect(player);
@@ -115,7 +118,9 @@ public abstract class ServerPlayerRulesMixin {
 		)
 	)
 	private void minecraftmod$suppressVanillaDeathMessage(PlayerList playerList, net.minecraft.network.chat.Component message, boolean bypassHiddenChat) {
-		// The custom red random death message is sent from the HEAD hook above.
+		if (!minecraftmod$sentCustomDeathMessage) {
+			playerList.broadcastSystemMessage(message, bypassHiddenChat);
+		}
 	}
 
 	@Unique

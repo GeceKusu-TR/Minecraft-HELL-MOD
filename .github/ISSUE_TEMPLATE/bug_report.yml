@@ -13,7 +13,7 @@ body:
     attributes:
       label: Sürümler
       description: Minecraft, Fabric Loader, Fabric API ve mod sürümlerini yazın.
-      placeholder: Minecraft 1.21.11 / Loader 0.19.3 / API 0.141.6 / Mod 2.8.11
+      placeholder: Minecraft 26.4 / Loader 0.20.1 / API 0.169.2+26.4 / Mod 2.9.13
     validations:
       required: true
   - type: textarea

@@ -29,12 +29,13 @@ public final class VisibleTextRules {
 		int[] codePoints = text.codePoints().toArray();
 		StringBuilder result = new StringBuilder(text.length());
 		for (int i = 0; i < codePoints.length;) {
+			int spelledEightEnd = codePoints[i] == '8' ? -1 : findSpelledEightEnd(codePoints, i);
 			if (codePoints[i] == '8') {
 				result.appendCodePoint(REPLACEMENT_SYMBOL);
 				i++;
-			} else if (matchesSpelledEight(codePoints, i)) {
+			} else if (spelledEightEnd >= 0) {
 				result.appendCodePoint(REPLACEMENT_SYMBOL);
-				i += SPELLED_EIGHT.length;
+				i = spelledEightEnd;
 			} else {
 				result.appendCodePoint(codePoints[i++]);
 			}
@@ -56,16 +57,17 @@ public final class VisibleTextRules {
 
 			for (int i = 0; i < codePoints.size();) {
 				StyledCodePoint current = codePoints.get(i);
+				int spelledEightEnd = current.codePoint == '8' ? -1 : findSpelledEightEnd(codePoints, i);
 				if (current.codePoint == '8') {
 					if (!sink.accept(current.index, replacementStyle(current.style), REPLACEMENT_SYMBOL)) {
 						return false;
 					}
 					i++;
-				} else if (matchesSpelledEight(codePoints, i)) {
-				if (!sink.accept(current.index, replacementStyle(current.style), REPLACEMENT_SYMBOL)) {
+				} else if (spelledEightEnd >= 0) {
+					if (!sink.accept(current.index, replacementStyle(current.style), REPLACEMENT_SYMBOL)) {
 						return false;
 					}
-					i += SPELLED_EIGHT.length;
+					i = spelledEightEnd;
 				} else {
 					if (!sink.accept(current.index, current.style, current.codePoint)) {
 						return false;
@@ -83,38 +85,49 @@ public final class VisibleTextRules {
 
 	private static boolean containsSpelledEight(String text) {
 		int[] codePoints = text.codePoints().toArray();
-		for (int i = 0; i <= codePoints.length - SPELLED_EIGHT.length; i++) {
-			if (matchesSpelledEight(codePoints, i)) {
+		for (int i = 0; i < codePoints.length; i++) {
+			if (findSpelledEightEnd(codePoints, i) >= 0) {
 				return true;
 			}
 		}
 		return false;
 	}
 
-	private static boolean matchesSpelledEight(int[] codePoints, int start) {
-		if (start + SPELLED_EIGHT.length > codePoints.length) {
-			return false;
-		}
-
-		for (int i = 0; i < SPELLED_EIGHT.length; i++) {
-			if (normalizeTurkishLetter(codePoints[start + i]) != SPELLED_EIGHT[i]) {
-				return false;
+	private static int findSpelledEightEnd(int[] codePoints, int start) {
+		int cursor = start;
+		for (int letter = 0; letter < SPELLED_EIGHT.length; letter++) {
+			if (cursor >= codePoints.length || normalizeTurkishLetter(codePoints[cursor]) != SPELLED_EIGHT[letter]) {
+				return -1;
+			}
+			cursor++;
+			if (letter < SPELLED_EIGHT.length - 1) {
+				while (cursor < codePoints.length && isSpellingSeparator(codePoints[cursor])) {
+					cursor++;
+				}
 			}
 		}
-		return true;
+		return cursor;
 	}
 
-	private static boolean matchesSpelledEight(List<StyledCodePoint> codePoints, int start) {
-		if (start + SPELLED_EIGHT.length > codePoints.size()) {
-			return false;
-		}
-
-		for (int i = 0; i < SPELLED_EIGHT.length; i++) {
-			if (normalizeTurkishLetter(codePoints.get(start + i).codePoint) != SPELLED_EIGHT[i]) {
-				return false;
+	private static int findSpelledEightEnd(List<StyledCodePoint> codePoints, int start) {
+		int cursor = start;
+		for (int letter = 0; letter < SPELLED_EIGHT.length; letter++) {
+			if (cursor >= codePoints.size() || normalizeTurkishLetter(codePoints.get(cursor).codePoint) != SPELLED_EIGHT[letter]) {
+				return -1;
+			}
+			cursor++;
+			if (letter < SPELLED_EIGHT.length - 1) {
+				while (cursor < codePoints.size() && isSpellingSeparator(codePoints.get(cursor).codePoint)) {
+					cursor++;
+				}
 			}
 		}
-		return true;
+		return cursor;
+	}
+
+	private static boolean isSpellingSeparator(int codePoint) {
+		// Also skip spaces, punctuation, symbols, and invisible formatting characters between letters.
+		return !Character.isLetterOrDigit(codePoint);
 	}
 
 	private static int normalizeTurkishLetter(int codePoint) {
@@ -164,16 +177,17 @@ public final class VisibleTextRules {
 			Style currentStyle = null;
 			for (int i = 0; i < codePoints.size();) {
 				StyledCodePoint current = codePoints.get(i);
+				int spelledEightEnd = current.codePoint == '8' ? -1 : findSpelledEightEnd(codePoints, i);
 				int codePoint;
 				Style style;
 				if (current.codePoint == '8') {
 					codePoint = REPLACEMENT_SYMBOL;
 					style = replacementStyle(current.style);
 					i++;
-				} else if (matchesSpelledEight(codePoints, i)) {
+				} else if (spelledEightEnd >= 0) {
 					codePoint = REPLACEMENT_SYMBOL;
 					style = replacementStyle(current.style);
-					i += SPELLED_EIGHT.length;
+					i = spelledEightEnd;
 				} else {
 					codePoint = current.codePoint;
 					style = current.style;

@@ -52,6 +52,7 @@ import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.projectile.Projectile;
 
 public final class DeathMessageRules {
     private static final Map<String, List<String>> MESSAGES = DeathMessageRules.loadMessages();
@@ -59,25 +60,28 @@ public final class DeathMessageRules {
     private DeathMessageRules() {
     }
 
-    public static void showRandomMessage(ServerPlayer player, DamageSource damageSource) {
+    public static boolean showRandomMessage(ServerPlayer player, DamageSource damageSource) {
         if (!(player.level() instanceof ServerLevel)) {
-            return;
+            return false;
         }
         List<String> categoryMessages = MESSAGES.get(DeathMessageRules.categoryFor(damageSource));
         if (categoryMessages == null || categoryMessages.isEmpty()) {
             categoryMessages = MESSAGES.get("Bilinmeyen");
         }
         if (categoryMessages == null || categoryMessages.isEmpty()) {
-            return;
+            return false;
         }
-        Object message = categoryMessages.get(player.getRandom().nextInt(categoryMessages.size()));
+        String message = categoryMessages.get(player.getRandom().nextInt(categoryMessages.size()));
         String elapsed = DeathMessageRules.formatGameTime(player.tickCount);
-        if (!((String)(message = ((String)message).replace("[OYUN \u0130\u00c7\u0130 S\u00dcRE]", elapsed))).contains(elapsed)) {
-            message = "Oyunda " + elapsed + " dayanabildin. " + (String)message;
+        message = message.replace("[OYUN \u0130\u00c7\u0130 S\u00dcRE]", elapsed);
+        if (!message.contains(elapsed)) {
+            message = "Oyunda " + elapsed + " dayanabildin. " + message;
         }
         if (ServerPlayNetworking.canSend((ServerPlayer)player, DeathMessagePayload.TYPE)) {
-            ServerPlayNetworking.send((ServerPlayer)player, (CustomPacketPayload)new DeathMessagePayload((String)message));
+            ServerPlayNetworking.send((ServerPlayer)player, (CustomPacketPayload)new DeathMessagePayload(message));
+            return true;
         }
+        return false;
     }
 
     private static String formatGameTime(long gameTimeTicks) {
@@ -126,13 +130,41 @@ public final class DeathMessageRules {
         }
 
         Entity directEntity = damageSource.getDirectEntity();
-        if (directEntity instanceof AbstractSkeleton skeleton
+        Entity damageOwner = damageSource.getEntity();
+        Entity projectileOwner = directEntity instanceof Projectile projectile ? projectile.getOwner() : null;
+        Entity attacker = projectileOwner != null ? projectileOwner : damageOwner;
+
+        if (attacker instanceof AbstractSkeleton skeleton
                 && skeleton.entityTags().contains("minecraftmod_skeleton_leader")) {
             return "Lider \u0130skelet";
         }
         if (directEntity != null && FishingRules.isFishingTrident(directEntity)) {
             return "Bal\u0131k\u00e7\u0131 Tridenti";
         }
+
+        if (directEntity instanceof Projectile && attacker != null) {
+            String projectileType = typeIdForEntity(directEntity);
+            String attackerType = typeIdForEntity(attacker);
+            if ((projectileType.equals("arrow") || projectileType.equals("spectral_arrow"))
+                    && attacker instanceof AbstractSkeleton) {
+                return "G\u00fcd\u00fcml\u00fc \u0130skelet Oku";
+            }
+            if (projectileType.equals("trident") && attackerType.equals("villager")) {
+                return "K\u00f6yl\u00fc Tridenti";
+            }
+            if ((projectileType.equals("fireball") || projectileType.equals("small_fireball"))
+                    && attackerType.equals("ghast")) {
+                return "Ghast Ate\u015f Topu";
+            }
+
+            if (!(attacker instanceof net.minecraft.world.entity.player.Player)) {
+                String attackerCategory = categoryForEntity(attacker);
+                if (attackerCategory != null) {
+                    return attackerCategory;
+                }
+            }
+        }
+
         String directCategory = categoryForEntity(directEntity);
         if (directCategory != null) {
             return directCategory;
@@ -154,9 +186,7 @@ public final class DeathMessageRules {
         if (entity == null) {
             return null;
         }
-        String descriptionId = entity.getType().getDescriptionId();
-        int separator = descriptionId.lastIndexOf('.');
-        String typeId = separator >= 0 ? descriptionId.substring(separator + 1) : descriptionId;
+        String typeId = typeIdForEntity(entity);
         return switch (typeId) {
             case "cow" -> "\u0130nek";
             case "pig" -> "Domuz";
@@ -231,6 +261,15 @@ public final class DeathMessageRules {
             case "player" -> "Oyuncu";
             default -> null;
         };
+    }
+
+    private static String typeIdForEntity(Entity entity) {
+        if (entity == null) {
+            return "";
+        }
+        String descriptionId = entity.getType().getDescriptionId();
+        int separator = descriptionId.lastIndexOf('.');
+        return separator >= 0 ? descriptionId.substring(separator + 1) : descriptionId;
     }
 
     /*

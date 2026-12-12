@@ -7,6 +7,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.IceBall;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,6 +20,7 @@ public abstract class IceBallHomingMixin {
 	private static final double TRACKING_CONE_COSINE = Math.cos(Math.toRadians(30.0));
 	private static final double STEERING_STRENGTH = 0.08;
 	private static final double TARGET_SCAN_RANGE = 32.0;
+	private static final double TARGET_SCAN_RANGE_SQR = TARGET_SCAN_RANGE * TARGET_SCAN_RANGE;
 
 	@Inject(method = "tick", at = @At("HEAD"))
 	private void minecraftmod$slightlyTrackIceBalls(CallbackInfo ci) {
@@ -54,7 +57,8 @@ public abstract class IceBallHomingMixin {
 
 	private static LivingEntity minecraftmod$findTarget(IceBall iceBall, ServerLevel level, Vec3 direction) {
 		Entity owner = iceBall.getOwner();
-		if (owner instanceof Mob mob && mob.getTarget() instanceof ServerPlayer player && player.isAlive()) {
+		if (owner instanceof Mob mob && mob.getTarget() instanceof ServerPlayer player
+			&& player.isAlive() && minecraftmod$canTrackTarget(iceBall, level, player)) {
 			return player;
 		}
 
@@ -68,7 +72,8 @@ public abstract class IceBallHomingMixin {
 		for (Mob mob : level.getEntitiesOfClass(Mob.class, iceBall.getBoundingBox().inflate(TARGET_SCAN_RANGE), Mob::isAlive)) {
 			Vec3 toMob = mob.getEyePosition().subtract(iceBall.position());
 			double distanceSqr = toMob.lengthSqr();
-			if (distanceSqr < 1.0E-5) {
+			if (distanceSqr < 1.0E-5 || distanceSqr > TARGET_SCAN_RANGE_SQR
+				|| !minecraftmod$hasLineOfSight(iceBall, level, mob)) {
 				continue;
 			}
 
@@ -84,5 +89,20 @@ public abstract class IceBallHomingMixin {
 			}
 		}
 		return bestTarget;
+	}
+
+	private static boolean minecraftmod$canTrackTarget(IceBall iceBall, ServerLevel level, LivingEntity target) {
+		return target.getEyePosition().distanceToSqr(iceBall.position()) <= TARGET_SCAN_RANGE_SQR
+			&& minecraftmod$hasLineOfSight(iceBall, level, target);
+	}
+
+	private static boolean minecraftmod$hasLineOfSight(IceBall iceBall, ServerLevel level, LivingEntity target) {
+		return level.clip(new ClipContext(
+			iceBall.position(),
+			target.getEyePosition(),
+			ClipContext.Block.COLLIDER,
+			ClipContext.Fluid.NONE,
+			iceBall
+		)).getType() == HitResult.Type.MISS;
 	}
 }

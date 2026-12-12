@@ -4,8 +4,8 @@ Minecraft Hell Mode'a katkı göndermeden önce mevcut issue ve pull request'ler
 
 ## Geliştirme ortamı
 
-- Java 21 veya üzeri
-- Minecraft 1.21.11 geliştirme bağımlılıklarını indirebilen internet bağlantısı
+- Java 25 veya üzeri
+- Minecraft 26.4 geliştirme bağımlılıklarını indirebilen internet bağlantısı
 - Git ve proje içindeki Gradle Wrapper
 
 Windows'ta `./gradlew.bat`, Linux/macOS'ta `./gradlew` kullanın. Global Gradle kurulumu gerekmez.

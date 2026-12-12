@@ -67,7 +67,7 @@ Başarılı mod jar dosyası `build/libs/minecraftmod-<sürüm>.jar` konumundad�
 
 ## Sorun giderme
 
-- `UnsupportedClassVersionError` görürseniz `java -version` çıktısının 21 veya üzeri olduğunu kontrol edin.
+- `UnsupportedClassVersionError` görürseniz `java -version` çıktısının 25 veya üzeri olduğunu kontrol edin.
 - `Incompatible mod set` veya eksik dependency hatalarında Minecraft, Fabric Loader, Fabric API ve mod sürümlerini birlikte kontrol edin.
 - Mixin yükleme hatasında eski mod jar'larını `mods/` klasöründen kaldırın; aynı klasörde hem normal jar hem de `-sources.jar` bırakmayın.
 - Build bozulduysa `./gradlew.bat clean build` ile yeniden deneyin. Ayrıntılı log `run/logs/latest.log` altında bulunur.

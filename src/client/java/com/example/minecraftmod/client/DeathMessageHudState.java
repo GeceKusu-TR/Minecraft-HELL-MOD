@@ -15,4 +15,8 @@ public final class DeathMessageHudState {
 	public static Component message() {
 		return message;
 	}
+
+	public static void clear() {
+		message = null;
+	}
 }
