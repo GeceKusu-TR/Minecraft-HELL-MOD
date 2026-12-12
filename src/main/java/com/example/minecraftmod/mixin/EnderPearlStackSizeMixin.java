@@ -21,3 +21,4 @@ public abstract class EnderPearlStackSizeMixin {
 		return 64;
 	}
 }
+

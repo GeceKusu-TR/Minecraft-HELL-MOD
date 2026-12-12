@@ -31,3 +31,4 @@ public abstract class DirtToolBreakMixin {
 		stack.hurtAndBreak(stack.getMaxDamage(), player, slot);
 	}
 }
+

@@ -56,3 +56,4 @@ public abstract class ServerPlayerGameModeMixin {
 		player.hurtServer(level, player.damageSources().generic(), 1.0F);
 	}
 }
+

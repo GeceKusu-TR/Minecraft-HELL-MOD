@@ -83,3 +83,4 @@ public abstract class MonsterSpawnMixin {
 		cir.setReturnValue(level.getDifficulty() != Difficulty.PEACEFUL);
 	}
 }
+

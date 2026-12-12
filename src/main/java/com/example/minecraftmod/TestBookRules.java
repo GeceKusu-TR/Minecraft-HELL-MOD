@@ -1,9 +1,9 @@
 package com.example.minecraftmod;
 
-import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
-import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.word;
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.word;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
@@ -79,7 +79,7 @@ public final class TestBookRules {
 			return false;
 		}
 
-		if (player.getTags().contains(COMPLETED_PLAYER_TAG)) {
+		if (player.entityTags().contains(COMPLETED_PLAYER_TAG)) {
 			WAITING_FOR_SPACE.remove(player.getUUID());
 			clearTestBook(player, null);
 			return false;
@@ -99,15 +99,15 @@ public final class TestBookRules {
 			if (session == null) {
 				clearTestBook(player, null);
 				WAITING_FOR_SPACE.put(player.getUUID(), System.identityHashCode(player.level().getServer()));
-				player.displayClientMessage(Component.literal("Zorunlu kitap i\u00e7in envanterde bo\u015f yer a\u00e7\u0131n."), true);
+				player.sendSystemMessage(Component.literal("Zorunlu kitap i\u00e7in envanterde bo\u015f yer a\u00e7\u0131n."), true);
 				player.setDeltaMovement(0.0D, 0.0D, 0.0D);
-				player.hurtMarked = true;
+				player.syncVelocity = true;
 				return true;
 			}
 		}
 
 		player.setDeltaMovement(0.0D, 0.0D, 0.0D);
-		player.hurtMarked = true;
+		player.syncVelocity = true;
 		if (session.activePlayer.get() != player) {
 			session.activePlayer = new WeakReference<>(player);
 			openCurrentBook(player, session);
@@ -212,7 +212,7 @@ public final class TestBookRules {
 
 	private static void openCurrentBook(ServerPlayer player, TestBookSession session) {
 		if (!prepareSelectedBookSlot(player, session)) {
-			player.displayClientMessage(Component.literal("Zorunlu kitap i\u00e7in envanterde bo\u015f yer a\u00e7\u0131n."), true);
+			player.sendSystemMessage(Component.literal("Zorunlu kitap i\u00e7in envanterde bo\u015f yer a\u00e7\u0131n."), true);
 			return;
 		}
 
@@ -1936,7 +1936,7 @@ public final class TestBookRules {
 	}
 
 	private static Progress progressFromTags(ServerPlayer player) {
-		for (String tag : player.getTags()) {
+		for (String tag : player.entityTags()) {
 			if (!tag.startsWith(PROGRESS_TAG_PREFIX)) {
 				continue;
 			}
@@ -1963,7 +1963,7 @@ public final class TestBookRules {
 	}
 
 	private static void clearProgressTags(ServerPlayer player) {
-		for (String tag : List.copyOf(player.getTags())) {
+		for (String tag : List.copyOf(player.entityTags())) {
 			if (tag.startsWith(PROGRESS_TAG_PREFIX)) {
 				player.removeTag(tag);
 			}
@@ -1992,3 +1992,4 @@ public final class TestBookRules {
 		}
 	}
 }
+

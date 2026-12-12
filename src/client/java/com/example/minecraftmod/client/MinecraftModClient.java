@@ -28,10 +28,10 @@ public class MinecraftModClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(DeathMessagePayload.TYPE, (payload, context) ->
 			context.client().execute(() -> DeathMessageHudState.setMessage(payload.message())));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> HardModeHudState.setCompleted(false, false));
-		HudElementRegistry.addFirst(MinecraftMod.id("hard_mode_label"), (guiGraphics, deltaTracker) -> {
+		HudElementRegistry.addFirst(MinecraftMod.id("hard_mode_label"), guiGraphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			if (minecraft.level != null && HardModeHudState.shouldRender()) {
-				guiGraphics.drawString(minecraft.font, HardModeHudState.label(), 4, 4, HARD_MODE_RED, true);
+				guiGraphics.text(minecraft.font, HardModeHudState.label(), 4, 4, HARD_MODE_RED, true);
 			}
 		});
 	}

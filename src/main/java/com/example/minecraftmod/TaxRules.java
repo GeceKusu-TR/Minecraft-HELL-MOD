@@ -105,3 +105,4 @@ public final class TaxRules {
 		return player.getItemBySlot(EquipmentSlot.HEAD).is(Items.LEATHER_HELMET);
 	}
 }
+

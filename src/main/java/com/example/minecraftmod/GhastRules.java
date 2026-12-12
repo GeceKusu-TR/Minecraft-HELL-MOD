@@ -34,15 +34,15 @@ public final class GhastRules {
 	}
 
 	public static boolean shouldBlockNaturalSpawn(EntityType<?> entityType, ServerLevelAccessor level) {
-		return entityType == EntityType.GHAST && level.getLevel().dimension() == Level.NETHER;
+		return entityType == ModEntityTypes.GHAST && level.getLevel().dimension() == Level.NETHER;
 	}
 
 	public static boolean shouldBlockNaturalSpawn(EntityType<?> entityType, Level level) {
-		return entityType == EntityType.GHAST && level.dimension() == Level.NETHER;
+		return entityType == ModEntityTypes.GHAST && level.dimension() == Level.NETHER;
 	}
 
 	public static boolean shouldBlockEntitySpawn(Entity entity, Level level) {
-		return entity.getType() == EntityType.GHAST && level.dimension() == Level.NETHER;
+		return entity.getType() == ModEntityTypes.GHAST && level.dimension() == Level.NETHER;
 	}
 
 	public static boolean canSeeTarget(Ghast ghast, ServerPlayer player) {
@@ -75,7 +75,7 @@ public final class GhastRules {
 			}
 
 			AABB area = player.getBoundingBox().inflate(DifficultyScalingRules.more(OVERWORLD_TARGET_RADIUS));
-			for (Ghast ghast : level.getEntities(EntityType.GHAST, area, ghast -> ghast.isAlive())) {
+			for (Ghast ghast : level.getEntities(ModEntityTypes.GHAST, area, ghast -> ghast.isAlive())) {
 				if (!processedGhasts.add(ghast.getUUID())) {
 					continue;
 				}
@@ -122,7 +122,7 @@ public final class GhastRules {
 				continue;
 			}
 
-			Ghast ghast = EntityType.GHAST.create(level, EntitySpawnReason.NATURAL);
+			Ghast ghast = ModEntityTypes.GHAST.create(level, EntitySpawnReason.NATURAL);
 			if (ghast == null) {
 				return null;
 			}
@@ -138,7 +138,7 @@ public final class GhastRules {
 
 	private static int nearbyGhastCount(ServerLevel level, ServerPlayer player) {
 			AABB area = player.getBoundingBox().inflate(DifficultyScalingRules.more(OVERWORLD_SPAWN_RADIUS));
-		List<Ghast> ghasts = level.getEntities(EntityType.GHAST, area, ghast -> ghast.isAlive());
+		List<Ghast> ghasts = level.getEntities(ModEntityTypes.GHAST, area, ghast -> ghast.isAlive());
 		return ghasts.size();
 	}
 
@@ -165,3 +165,4 @@ public final class GhastRules {
 		return player.isAlive() && !player.isCreative() && !player.isSpectator() && !NoMobCommands.isNoMobEnabled(player);
 	}
 }
+

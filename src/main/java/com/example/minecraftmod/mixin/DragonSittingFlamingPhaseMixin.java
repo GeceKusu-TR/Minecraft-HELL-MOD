@@ -42,3 +42,4 @@ public abstract class DragonSittingFlamingPhaseMixin {
 		DragonRules.onDragonBreathCloudCreated(level, dragon, this.flame);
 	}
 }
+

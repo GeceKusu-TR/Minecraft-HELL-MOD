@@ -76,7 +76,7 @@ public final class VillagerCombatRules {
 	}
 
 	public static void summonAngryGolem(ServerLevel serverLevel, Villager witness, Player target) {
-		IronGolem golem = EntityType.IRON_GOLEM.create(serverLevel, EntitySpawnReason.EVENT);
+		IronGolem golem = ModEntityTypes.IRON_GOLEM.create(serverLevel, EntitySpawnReason.EVENT);
 		if (golem == null) {
 			return;
 		}
@@ -97,3 +97,4 @@ public final class VillagerCombatRules {
 		);
 	}
 }
+

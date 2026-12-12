@@ -52,3 +52,4 @@ public final class SkeletonTargetingRules {
 		return VisibilityRules.canSeeThroughBlocksAndLava(skeleton.level(), skeleton, start, end);
 	}
 }
+

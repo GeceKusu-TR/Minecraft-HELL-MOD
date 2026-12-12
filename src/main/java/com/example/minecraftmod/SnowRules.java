@@ -77,8 +77,8 @@ public final class SnowRules {
 			ChunkPos playerChunk = player.chunkPosition();
 			for (int chunkOffsetX = -APPLY_RADIUS_CHUNKS; chunkOffsetX <= APPLY_RADIUS_CHUNKS; chunkOffsetX++) {
 				for (int chunkOffsetZ = -APPLY_RADIUS_CHUNKS; chunkOffsetZ <= APPLY_RADIUS_CHUNKS; chunkOffsetZ++) {
-					int chunkX = playerChunk.x + chunkOffsetX;
-					int chunkZ = playerChunk.z + chunkOffsetZ;
+					int chunkX = playerChunk.x() + chunkOffsetX;
+					int chunkZ = playerChunk.z() + chunkOffsetZ;
 					ChunkAccess chunk = chunkSource.getChunkNow(chunkX, chunkZ);
 					if (chunk == null) {
 						continue;
@@ -118,12 +118,12 @@ public final class SnowRules {
 
 			BlockPos spawnPos = findSnowGolemSpawnPosition(level, player);
 			if (spawnPos == null
-				|| countSnowGolems(level, spawnPos.getCenter(), DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_LOCAL_RADIUS)) >= DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_LOCAL_LIMIT)
-				|| countSnowGolems(level, spawnPos.getCenter(), DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_GLOBAL_RADIUS)) >= DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_GLOBAL_LIMIT)) {
+				|| countSnowGolems(level, Vec3.atCenterOf(spawnPos), DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_LOCAL_RADIUS)) >= DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_LOCAL_LIMIT)
+				|| countSnowGolems(level, Vec3.atCenterOf(spawnPos), DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_GLOBAL_RADIUS)) >= DifficultyScalingRules.more(HARDCORE_SNOW_GOLEM_GLOBAL_LIMIT)) {
 				continue;
 			}
 
-			SnowGolem snowGolem = EntityType.SNOW_GOLEM.create(level, EntitySpawnReason.EVENT);
+			SnowGolem snowGolem = ModEntityTypes.SNOW_GOLEM.create(level, EntitySpawnReason.EVENT);
 			if (snowGolem == null) {
 				continue;
 			}
@@ -304,3 +304,4 @@ public final class SnowRules {
 		}
 	}
 }
+

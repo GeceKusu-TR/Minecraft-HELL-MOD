@@ -19,3 +19,4 @@ public record LightningWaveFlashPayload(int durationTicks) implements CustomPack
 		return TYPE;
 	}
 }
+

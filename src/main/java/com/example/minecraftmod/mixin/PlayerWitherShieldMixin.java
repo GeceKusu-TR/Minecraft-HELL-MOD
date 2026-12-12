@@ -16,3 +16,4 @@ public abstract class PlayerWitherShieldMixin {
 		WitherRules.handleWitherShieldHit((Player)(Object)this, damageSource);
 	}
 }
+

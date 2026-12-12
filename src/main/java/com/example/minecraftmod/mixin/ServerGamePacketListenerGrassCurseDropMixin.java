@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -40,13 +40,13 @@ public abstract class ServerGamePacketListenerGrassCurseDropMixin {
 		if (packet.containerId() != this.player.containerMenu.containerId) {
 			return;
 		}
-		if (packet.slotNum() == -999 && packet.clickType() == ClickType.PICKUP
+		if (packet.slotNum() == -999 && packet.containerInput() == ContainerInput.PICKUP
 			&& GrassCurseRules.isCursedGrass(this.player.containerMenu.getCarried())) {
 			syncInventory();
 			ci.cancel();
 			return;
 		}
-		if (packet.clickType() != ClickType.THROW) {
+		if (packet.containerInput() != ContainerInput.THROW) {
 			return;
 		}
 
@@ -87,3 +87,4 @@ public abstract class ServerGamePacketListenerGrassCurseDropMixin {
 		TestBookRules.onDisconnect(this.player);
 	}
 }
+

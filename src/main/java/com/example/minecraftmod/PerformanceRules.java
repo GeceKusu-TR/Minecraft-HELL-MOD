@@ -3,7 +3,7 @@ package com.example.minecraftmod;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -55,7 +55,7 @@ public final class PerformanceRules {
 	}
 
 	private static boolean canSpawnEndEnderman(EntityType<?> entityType, ServerLevel level, net.minecraft.core.BlockPos pos) {
-		if (entityType != EntityType.ENDERMAN || level.dimension() != Level.END) {
+		if (entityType != ModEntityTypes.ENDERMAN || level.dimension() != Level.END) {
 			return true;
 		}
 
@@ -63,7 +63,7 @@ public final class PerformanceRules {
 	}
 
 	public static boolean canAddEntityToLevel(ServerLevel level, Entity entity) {
-		if (!(entity instanceof EnderMan) || level.dimension() != Level.END) {
+		if (!(entity instanceof Enderman) || level.dimension() != Level.END) {
 			return true;
 		}
 
@@ -82,7 +82,7 @@ public final class PerformanceRules {
 
 		int count = 0;
 		for (Entity entity : level.getAllEntities()) {
-			if (!(entity instanceof EnderMan) || !entity.isAlive()) {
+			if (!(entity instanceof Enderman) || !entity.isAlive()) {
 				continue;
 			}
 
@@ -96,7 +96,7 @@ public final class PerformanceRules {
 	private static int countEndermen(ServerLevel level) {
 		int count = 0;
 		for (Entity entity : level.getAllEntities()) {
-			if (entity instanceof EnderMan && entity.isAlive()) {
+			if (entity instanceof Enderman && entity.isAlive()) {
 				count++;
 				if (count >= endEndermanLimit()) {
 					return count;
@@ -109,10 +109,11 @@ public final class PerformanceRules {
 
 	private static void removeOneExistingEnderman(ServerLevel level, Entity incomingEntity) {
 		for (Entity entity : level.getAllEntities()) {
-			if (entity instanceof EnderMan && entity.isAlive() && entity != incomingEntity) {
+			if (entity instanceof Enderman && entity.isAlive() && entity != incomingEntity) {
 				entity.discard();
 				return;
 			}
 		}
 	}
 }
+

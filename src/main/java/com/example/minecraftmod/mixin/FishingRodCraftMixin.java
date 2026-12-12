@@ -20,3 +20,4 @@ public abstract class FishingRodCraftMixin {
 		FishingRules.enchantCraftedFishingRod((ServerLevel)player.level(), (ItemStack)(Object)this);
 	}
 }
+

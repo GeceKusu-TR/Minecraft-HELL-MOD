@@ -3,7 +3,7 @@ package com.example.minecraftmod.mixin;
 import com.example.minecraftmod.SkeletonArrowRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.phys.EntityHitResult;
@@ -25,7 +25,7 @@ public abstract class SkeletonArrowDamageMixin {
 	@Inject(method = "onHitEntity", at = @At("TAIL"))
 	private void minecraftmod$discardArrowAfterEndermanHit(EntityHitResult hitResult, CallbackInfo ci) {
 		AbstractArrow arrow = (AbstractArrow)(Object)this;
-		if (arrow instanceof Arrow && hitResult.getEntity() instanceof EnderMan) {
+		if (arrow instanceof Arrow && hitResult.getEntity() instanceof Enderman) {
 			arrow.discard();
 		}
 	}
@@ -41,3 +41,4 @@ public abstract class SkeletonArrowDamageMixin {
 		return SkeletonArrowRules.hurtWithSkeletonArrowCap((AbstractArrow)(Object)this, hitEntity, damageSource, amount);
 	}
 }
+

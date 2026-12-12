@@ -16,3 +16,4 @@ public abstract class AbstractSkeletonTargetMixin {
 		targetSelector.addGoal(0, new SkeletonPlayerTargetGoal((AbstractSkeleton)(Object)this, 36.0D));
 	}
 }
+

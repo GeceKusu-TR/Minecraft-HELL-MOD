@@ -61,7 +61,7 @@ public final class EndExperienceRules {
 			player.setYRot(pending.yRot);
 			player.setXRot(pending.xRot);
 			player.setDeltaMovement(0.0D, 0.0D, 0.0D);
-			player.hurtMarked = true;
+		player.syncVelocity = true;
 
 			pending.age++;
 			int index = Math.min(LOADING_MESSAGES.length - 1, pending.age / 35);

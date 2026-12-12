@@ -12,3 +12,4 @@ public abstract class ItemsShieldDurabilityMixin {
 		return 500;
 	}
 }
+

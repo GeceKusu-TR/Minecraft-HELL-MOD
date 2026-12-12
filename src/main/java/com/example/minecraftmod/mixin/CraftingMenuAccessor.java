@@ -10,3 +10,4 @@ public interface CraftingMenuAccessor {
 	@Accessor("access")
 	ContainerLevelAccess minecraftmod$getAccess();
 }
+

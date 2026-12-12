@@ -15,3 +15,4 @@ public abstract class RedstoneTorchBlockMixin {
 		cir.setReturnValue(false);
 	}
 }
+

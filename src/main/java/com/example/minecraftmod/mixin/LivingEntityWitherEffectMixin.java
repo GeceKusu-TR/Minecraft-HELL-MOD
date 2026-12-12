@@ -14,3 +14,4 @@ public abstract class LivingEntityWitherEffectMixin {
 		return WitherRules.extendWitherEffect(effect);
 	}
 }
+

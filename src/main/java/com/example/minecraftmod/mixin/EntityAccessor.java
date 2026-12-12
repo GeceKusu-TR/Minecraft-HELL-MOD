@@ -9,3 +9,4 @@ public interface EntityAccessor {
 	@Accessor("noPhysics")
 	void minecraftmod$setNoPhysics(boolean noPhysics);
 }
+

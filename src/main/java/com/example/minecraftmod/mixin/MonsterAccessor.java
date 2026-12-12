@@ -13,3 +13,4 @@ public interface MonsterAccessor {
 	@Accessor("targetSelector")
 	GoalSelector minecraftmod$getTargetSelector();
 }
+

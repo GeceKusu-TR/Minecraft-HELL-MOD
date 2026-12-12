@@ -12,7 +12,6 @@ import com.example.minecraftmod.FishingRules;
 import com.example.minecraftmod.GrassCurseRules;
 import com.example.minecraftmod.LeatherHelmetRules;
 import com.example.minecraftmod.PlayerRules;
-import com.example.minecraftmod.NetherRules;
 import com.example.minecraftmod.TaxRules;
 import com.example.minecraftmod.TestBookRules;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -20,8 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -37,18 +34,6 @@ public abstract class ServerPlayerRulesMixin {
 
 	@Unique
 	private boolean minecraftmod$completionHudCompleted;
-
-	@Unique
-	private int minecraftmod$sprintLockTicks;
-
-	@Unique
-	private int minecraftmod$sprintTicks;
-
-	@Unique
-	private int minecraftmod$postSprintSlowdownTicks;
-
-	@Unique
-	private boolean minecraftmod$wasSprinting;
 
 	@Unique
 	private int minecraftmod$toxicWaterTicks;
@@ -79,12 +64,10 @@ public abstract class ServerPlayerRulesMixin {
 
 		if (TestBookRules.tick(player)) {
 			minecraftmod$resetFallState(player);
-			PlayerRules.clearWalkSlowdown(player);
 			return;
 		}
 
 		minecraftmod$tickAirborneFallState(player);
-		minecraftmod$tickSprintPenalty(player);
 		minecraftmod$tickToxicWater(player);
 		minecraftmod$tickPersistentFireDamage(player);
 		AdvancementRules.clearGhastFireballBurnIfNotBurning(player);
@@ -146,7 +129,7 @@ public abstract class ServerPlayerRulesMixin {
 		Vec3 movement = player.getDeltaMovement();
 		if (movement.y < 0.0D) {
 			player.setDeltaMovement(movement.x, 0.0D, movement.z);
-			player.hurtMarked = true;
+			player.syncVelocity = true;
 		}
 	}
 
@@ -162,58 +145,6 @@ public abstract class ServerPlayerRulesMixin {
 		}
 
 		minecraftmod$wasOnGround = false;
-	}
-
-	@Unique
-	private void minecraftmod$tickSprintPenalty(ServerPlayer player) {
-		boolean overworldRestriction = player.level().dimension() == Level.OVERWORLD;
-		boolean hardcoreRestriction = player.level().getLevelData().isHardcore();
-		if (player.gameMode.getGameModeForPlayer() != GameType.SURVIVAL
-			|| NetherRules.disablesSprintSlowdown(player)
-			|| !overworldRestriction && !hardcoreRestriction) {
-			minecraftmod$wasSprinting = false;
-			minecraftmod$sprintTicks = 0;
-			minecraftmod$sprintLockTicks = 0;
-			minecraftmod$postSprintSlowdownTicks = 0;
-			PlayerRules.clearWalkSlowdown(player);
-			return;
-		}
-
-		if (minecraftmod$sprintLockTicks > 0) {
-			minecraftmod$sprintTicks = 0;
-			if (player.isSprinting()) {
-				player.setSprinting(false);
-			}
-
-			minecraftmod$sprintLockTicks--;
-			if (minecraftmod$postSprintSlowdownTicks > 0) {
-				PlayerRules.applyWalkSlowdown(player);
-				minecraftmod$postSprintSlowdownTicks--;
-			} else {
-				PlayerRules.clearWalkSlowdown(player);
-			}
-			return;
-		}
-
-		if (player.isSprinting()) {
-			PlayerRules.clearWalkSlowdown(player);
-			minecraftmod$wasSprinting = true;
-			minecraftmod$sprintTicks++;
-			if (minecraftmod$sprintTicks >= PlayerRules.SPRINT_PENALTY_DELAY_TICKS) {
-				minecraftmod$sprintTicks = 0;
-				minecraftmod$sprintLockTicks = PlayerRules.SPRINT_LOCK_TICKS;
-				minecraftmod$postSprintSlowdownTicks = PlayerRules.WALK_SLOWDOWN_TICKS;
-				PlayerRules.stopSprintAndSlowWalking(player);
-			}
-			return;
-		}
-
-		if (minecraftmod$wasSprinting) {
-			minecraftmod$wasSprinting = false;
-		}
-
-		minecraftmod$sprintTicks = 0;
-		PlayerRules.clearWalkSlowdown(player);
 	}
 
 	@Unique
@@ -246,3 +177,4 @@ public abstract class ServerPlayerRulesMixin {
 		}
 	}
 }
+

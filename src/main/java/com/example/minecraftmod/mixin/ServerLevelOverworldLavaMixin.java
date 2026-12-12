@@ -15,3 +15,4 @@ public abstract class ServerLevelOverworldLavaMixin {
 		OverworldLavaRules.replaceWaterInChunk((ServerLevel)(Object)this, chunk);
 	}
 }
+

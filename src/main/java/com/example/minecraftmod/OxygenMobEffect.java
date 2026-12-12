@@ -14,3 +14,4 @@ public class OxygenMobEffect extends MobEffect {
 		return Component.translatableWithFallback(getDescriptionId(), "Oksijen Yok");
 	}
 }
+

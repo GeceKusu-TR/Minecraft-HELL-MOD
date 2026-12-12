@@ -10,3 +10,4 @@ public interface AbstractDragonPhaseInstanceAccessor {
 	@Accessor("dragon")
 	EnderDragon minecraftmod$getDragon();
 }
+

@@ -94,3 +94,4 @@ public final class FakePlayerRules {
 		return Base64.getEncoder().encodeToString(textureJson.getBytes(StandardCharsets.UTF_8));
 	}
 }
+

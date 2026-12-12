@@ -18,3 +18,4 @@ public abstract class AbstractSkeletonHelmetMixin {
 		UndeadRules.ensureLeatherHelmet((AbstractSkeleton)(Object)this);
 	}
 }
+

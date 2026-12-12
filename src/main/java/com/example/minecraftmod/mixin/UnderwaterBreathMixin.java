@@ -31,3 +31,4 @@ public abstract class UnderwaterBreathMixin {
 		return entity.getAirSupply() <= -20;
 	}
 }
+

@@ -70,3 +70,4 @@ public final class SkeletonPlayerTargetGoal extends Goal {
 		return SkeletonTargetingRules.findNearestVisiblePlayer(serverLevel, this.skeleton);
 	}
 }
+

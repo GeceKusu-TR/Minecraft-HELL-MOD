@@ -6,7 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(EnchantmentHelper.class)
 public abstract class SpearLungeMixin {
-	@WrapMethod(method = "doLungeEffects")
-	private static void minecraftmod$trackLungeCost(ServerLevel serverLevel, Entity entity, Operation<Void> original) {
+	@WrapMethod(method = "doPostPiercingAttackEffects")
+	private static void minecraftmod$trackLungeCost(ServerLevel serverLevel, LivingEntity entity, Operation<Void> original) {
 		boolean openedScope = false;
 		if (entity instanceof Player player) {
 			HolderGetter<Enchantment> enchantments = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
@@ -38,3 +38,4 @@ public abstract class SpearLungeMixin {
 		}
 	}
 }
+

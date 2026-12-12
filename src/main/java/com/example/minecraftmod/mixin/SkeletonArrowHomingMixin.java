@@ -55,3 +55,4 @@ public abstract class SkeletonArrowHomingMixin {
 		arrow.setDeltaMovement(toTarget.scale(MINECRAFTMOD_SKELETON_HOMING_ARROW_SPEED / distance));
 	}
 }
+

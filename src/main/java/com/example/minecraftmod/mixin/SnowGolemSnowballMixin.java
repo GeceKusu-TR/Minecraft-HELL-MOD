@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableBallProjectile;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.EntityHitResult;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Snowball.class)
+@Mixin(ThrowableBallProjectile.class)
 public abstract class SnowGolemSnowballMixin {
 	private static final float FOUR_HEART_DAMAGE = 8.0F;
 	private static final float NORMAL_DAMAGE = 1.0F;
@@ -31,7 +32,8 @@ public abstract class SnowGolemSnowballMixin {
 		}
 
 		DamageSource source = level.damageSources().thrown(snowball, owner);
-		float damage = level.random.nextFloat() < FOUR_HEART_CHANCE ? FOUR_HEART_DAMAGE : NORMAL_DAMAGE;
+		float damage = level.getRandom().nextFloat() < FOUR_HEART_CHANCE ? FOUR_HEART_DAMAGE : NORMAL_DAMAGE;
 		player.hurtServer(level, source, damage);
 	}
 }
+

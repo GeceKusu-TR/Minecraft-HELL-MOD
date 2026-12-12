@@ -1,22 +1,13 @@
 package com.example.minecraftmod;
 
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 
 public final class PlayerRules {
-	public static final int SPRINT_PENALTY_DELAY_TICKS = 60;
-	public static final int SPRINT_LOCK_TICKS = 40;
-	public static final int WALK_SLOWDOWN_TICKS = SPRINT_LOCK_TICKS;
-	public static final Identifier POST_SPRINT_SLOWDOWN_ID = MinecraftMod.id("post_sprint_slowdown");
-	private static final double WALK_SLOWDOWN_MULTIPLIER = -0.5D;
 	private static final float FALL_ACCELERATION_STEP_BLOCKS = 5.0F;
 	private static final double FALL_ACCELERATION_BASE_SPEED = 0.25D;
 	private static final double FALL_ACCELERATION_SPEED_PER_STEP = 1.0D;
@@ -27,34 +18,6 @@ public final class PlayerRules {
 	private static final float AIR_FALL_DAMAGE_PER_STEP = 1.0F;
 
 	private PlayerRules() {
-	}
-
-	public static void stopSprintAndSlowWalking(ServerPlayer player) {
-		if (player.isSprinting()) {
-			player.setSprinting(false);
-		}
-
-		applyWalkSlowdown(player);
-	}
-
-	public static void applyWalkSlowdown(ServerPlayer player) {
-		AttributeInstance movementSpeed = player.getAttribute(Attributes.MOVEMENT_SPEED);
-		if (movementSpeed == null || movementSpeed.getModifier(POST_SPRINT_SLOWDOWN_ID) != null) {
-			return;
-		}
-
-		movementSpeed.addTransientModifier(new AttributeModifier(
-			POST_SPRINT_SLOWDOWN_ID,
-			WALK_SLOWDOWN_MULTIPLIER,
-			AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-		));
-	}
-
-	public static void clearWalkSlowdown(ServerPlayer player) {
-		AttributeInstance movementSpeed = player.getAttribute(Attributes.MOVEMENT_SPEED);
-		if (movementSpeed != null) {
-			movementSpeed.removeModifier(POST_SPRINT_SLOWDOWN_ID);
-		}
 	}
 
 	public static int accelerateDangerousFalls(ServerPlayer player, int previousAccelerationStep, boolean suppressCurrentAirborneFall) {
@@ -82,7 +45,7 @@ public final class PlayerRules {
 		}
 
 		player.setDeltaMovement(movement.x, nextY, movement.z);
-		player.hurtMarked = true;
+		player.syncVelocity = true;
 		return fallSteps;
 	}
 
@@ -127,3 +90,4 @@ public final class PlayerRules {
 			&& !player.hasEffect(MobEffects.LEVITATION);
 	}
 }
+

@@ -40,3 +40,4 @@ public abstract class EnderEyeItemMixin {
 		cir.setReturnValue(InteractionResult.SUCCESS_SERVER);
 	}
 }
+

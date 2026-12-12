@@ -28,12 +28,12 @@ public abstract class FillCommandMixin {
 
 	@Redirect(
 		method = {
-			"method_65985",
-			"method_13346",
-			"method_65993",
-			"method_65995",
-			"method_65998",
-			"method_65999"
+			"lambda$register$0",
+			"lambda$register$1",
+			"lambda$register$4",
+			"lambda$register$5",
+			"lambda$register$6",
+			"lambda$register$9"
 		},
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/commands/arguments/coordinates/BlockPosArgument;getLoadedBlockPos(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/String;)Lnet/minecraft/core/BlockPos;")
 	)
@@ -59,3 +59,4 @@ public abstract class FillCommandMixin {
 		return input.place(level, pos, flags);
 	}
 }
+

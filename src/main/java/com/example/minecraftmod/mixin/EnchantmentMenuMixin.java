@@ -22,8 +22,9 @@ public abstract class EnchantmentMenuMixin {
 		EnchantmentMenu menu = (EnchantmentMenu)(Object)this;
 		if (id >= 0 && id < menu.costs.length && menu.costs[id] == 30 && minecraftmod$repricedSlots.add(id)) {
 			menu.costs[id] = 31;
-			player.displayClientMessage(Component.literal("Yo\u011fun talep nedeniyle fiyat g\u00fcncellendi: 31"), false);
+			player.sendSystemMessage(Component.literal("Yo\u011fun talep nedeniyle fiyat g\u00fcncellendi: 31"));
 			cir.setReturnValue(false);
 		}
 	}
 }
+

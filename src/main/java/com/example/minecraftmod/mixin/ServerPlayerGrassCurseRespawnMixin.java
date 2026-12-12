@@ -14,3 +14,4 @@ public abstract class ServerPlayerGrassCurseRespawnMixin {
 		GrassCurseRules.transferCursedGrassAfterRespawn(oldPlayer, (ServerPlayer)(Object)this);
 	}
 }
+

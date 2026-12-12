@@ -9,8 +9,6 @@ import net.minecraft.advancements.TreeNodePosition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.ServerAdvancementManager;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.profiling.ProfilerFiller;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -26,11 +24,6 @@ import java.util.Map;
 public abstract class ServerAdvancementManagerMixin {
 	@Shadow @Final @Mutable private Map<Identifier, AdvancementHolder> advancements;
 	@Shadow @Final @Mutable private AdvancementTree tree;
-
-	@Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("TAIL"))
-	private void minecraftmod$addWelcomeAdvancement(Map<Identifier, Advancement> input, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
-		minecraftmod$rebuildAdvancements();
-	}
 
 	@Inject(method = "<init>", at = @At("RETURN"))
 	private void minecraftmod$initializeWelcomeAdvancement(HolderLookup.Provider registries, CallbackInfo ci) {
@@ -73,3 +66,4 @@ public abstract class ServerAdvancementManagerMixin {
 		this.tree = updatedTree;
 	}
 }
+

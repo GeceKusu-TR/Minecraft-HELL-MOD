@@ -10,10 +10,11 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(SnowGolem.class)
 public abstract class SnowGolemAccuracyMixin {
 	@WrapOperation(
-		method = "method_63010",
+		method = "lambda$performRangedAttack$0",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/throwableitemprojectile/Snowball;shoot(DDDFF)V")
 	)
 	private static void minecraftmod$removeSnowballSpread(Snowball projectile, double x, double y, double z, float speed, float inaccuracy, Operation<Void> original) {
 		original.call(projectile, x, y, z, speed, 3.0F);
 	}
 }
+

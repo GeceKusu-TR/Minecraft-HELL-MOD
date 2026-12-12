@@ -25,3 +25,4 @@ public abstract class FishingTridentMixin {
 		return FishingRules.hurtWithFishingTrident((ThrownTrident)(Object)this, hitEntity, damageSource, amount);
 	}
 }
+

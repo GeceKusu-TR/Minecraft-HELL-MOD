@@ -155,3 +155,4 @@ public final class OverworldLavaRules {
 		return remainingReplacements;
 	}
 }
+

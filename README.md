@@ -3,14 +3,14 @@
 [![Build](https://github.com/GeceKusu-TR/Minecraft-HELL-MOD/actions/workflows/build.yml/badge.svg)](https://github.com/GeceKusu-TR/Minecraft-HELL-MOD/actions/workflows/build.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/GeceKusu-TR/Minecraft-HELL-MOD/badge)](https://scorecard.dev/viewer/?uri=github.com/GeceKusu-TR/Minecraft-HELL-MOD)
 
-Minecraft 1.21.11 için Fabric modudur. Mod; hayatta kalma deneyimini zorlaştıran oyun kuralları, mob davranışları, çevre tehlikeleri ve End ilerleme kuralları ekler. Değişiklikler sunucu tarafında uygulanır; istemci tarafı yalnızca HUD, ekran ve görsel bildirimleri sağlar.
+Minecraft 26.4 için Fabric modudur. Mod; hayatta kalma deneyimini zorlaştıran oyun kuralları, mob davranışları, çevre tehlikeleri ve End ilerleme kuralları ekler. Değişiklikler sunucu tarafında uygulanır; istemci tarafı yalnızca HUD, ekran ve görsel bildirimleri sağlar.
 
 ## Uyumluluk
 
-- Minecraft `1.21.11`
-- Java `21` veya üzeri
-- Fabric Loader `0.19.3` veya üzeri
-- Fabric API `0.141.6+1.21.11` veya üzeri
+- Minecraft `26.4`
+- Java `25` veya üzeri
+- Fabric Loader `0.20.1` veya üzeri
+- Fabric API `0.169.2+26.4` veya üzeri
 - Fabric mod yükleyicisi kullanan istemci ve sunucu
 
 İstemci ve sunucuda aynı Minecraft, Fabric Loader, Fabric API ve mod sürümlerini kullanın. Daha eski Minecraft sürümleri bu proje tarafından desteklenmez.
@@ -19,14 +19,14 @@ Minecraft 1.21.11 için Fabric modudur. Mod; hayatta kalma deneyimini zorlaştı
 
 ### Oyuncu istemcisi
 
-1. Minecraft `1.21.11` için Fabric Loader kurun.
+1. Minecraft `26.4` için Fabric Loader kurun.
 2. Aynı sürüm için Fabric API jar dosyasını `.minecraft/mods/` klasörüne ekleyin.
 3. Projenin yayınlanan `minecraftmod-<sürüm>.jar` dosyasını aynı klasöre ekleyin. `-sources.jar` dosyasını kurmayın.
 4. Fabric profilini başlatın.
 
 ### Dedicated server
 
-1. Minecraft `1.21.11` için Fabric server kurulumunu tamamlayın.
+1. Minecraft `26.4` için Fabric server kurulumunu tamamlayın.
 2. Fabric API ve mod jar dosyalarını sunucunun `mods/` klasörüne kopyalayın.
 3. İlk çalıştırmada oluşan `eula.txt` dosyasını Mojang EULA'sını kabul ediyorsanız `eula=true` yapın.
 4. Sunucuyu çalıştırın ve istemcilerin de aynı mod sürümünü kullandığını doğrulayın.

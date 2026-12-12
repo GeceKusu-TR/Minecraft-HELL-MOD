@@ -31,3 +31,4 @@ public abstract class SpearThrowMixin {
 		stack.enchant(enchantments.getOrThrow(Enchantments.LUNGE), 3);
 	}
 }
+

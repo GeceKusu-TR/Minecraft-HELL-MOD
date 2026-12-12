@@ -23,3 +23,4 @@ public abstract class LeatherHelmetEnchantmentMixin {
 		EnchantmentHelper.updateEnchantments(stack, mutable -> mutable.removeIf(holder -> holder.is(Enchantments.UNBREAKING) || holder.is(Enchantments.MENDING)));
 	}
 }
+

@@ -75,3 +75,4 @@ public final class LavaFireRules {
 		level.setBlock(lavaPos, Blocks.LAVA.defaultBlockState(), Block.UPDATE_ALL);
 	}
 }
+

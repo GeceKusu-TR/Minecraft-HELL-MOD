@@ -27,3 +27,4 @@ public abstract class PlayerAnimalDamageMixin {
 		return original.call(avatar, level, damageSource, amount);
 	}
 }
+

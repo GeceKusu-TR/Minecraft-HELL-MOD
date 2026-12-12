@@ -16,6 +16,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -66,7 +67,7 @@ public final class WorldAnnoyanceRules {
 		AnnoyanceSavedData data = data(level);
 		int uses = data.craftingTableUses.merge(key, 1, Integer::sum);
 		int limit = data.craftingTableLimits
-			.computeIfAbsent(key, ignored -> DifficultyScalingRules.more(10 + level.random.nextInt(11)));
+			.computeIfAbsent(key, ignored -> DifficultyScalingRules.more(10 + level.getRandom().nextInt(11)));
 		data.setDirty();
 		if (uses < limit) {
 			return;
@@ -108,7 +109,7 @@ public final class WorldAnnoyanceRules {
 		heatMap.put(key, heat);
 
 		int limit = data.furnaceLimits
-			.computeIfAbsent(key, ignored -> DifficultyScalingRules.more(20 + level.random.nextInt(45)));
+			.computeIfAbsent(key, ignored -> DifficultyScalingRules.more(20 + level.getRandom().nextInt(45)));
 		data.setDirty();
 		if (heat >= limit) {
 			igniteAround(level, pos);
@@ -156,7 +157,7 @@ public final class WorldAnnoyanceRules {
 
 	public static void takeAnvilTax(Player player) {
 		if (remove(player, Items.EMERALD_BLOCK, 1) || remove(player, Items.DIAMOND, 1) || remove(player, Items.EMERALD, 3)) {
-			player.displayClientMessage(Component.literal("Too Expensive! yerine vergi al\u0131nd\u0131."), false);
+			player.sendSystemMessage(Component.literal("Too Expensive! yerine vergi al\u0131nd\u0131."));
 		}
 	}
 
@@ -176,17 +177,17 @@ public final class WorldAnnoyanceRules {
 			}
 
 			if (!level.canSeeSky(player.blockPosition())) {
-				player.displayClientMessage(Component.literal("GPS sinyali kayboldu."), true);
+				player.sendSystemMessage(Component.literal("GPS sinyali kayboldu."), true);
 				continue;
 			}
 
 			int pick = player.getRandom().nextInt(3);
 			if (pick == 0) {
-				player.displayClientMessage(Component.literal("200 metre sonra sa\u011fa d\u00f6n\u00fcn."), true);
+				player.sendSystemMessage(Component.literal("200 metre sonra sa\u011fa d\u00f6n\u00fcn."), true);
 			} else if (pick == 1) {
-				player.displayClientMessage(Component.literal("Rota yeniden hesaplan\u0131yor..."), true);
+				player.sendSystemMessage(Component.literal("Rota yeniden hesaplan\u0131yor..."), true);
 			} else {
-				player.displayClientMessage(Component.literal("M\u00fcmk\u00fcn oldu\u011funda U d\u00f6n\u00fc\u015f\u00fc yap\u0131n."), true);
+				player.sendSystemMessage(Component.literal("M\u00fcmk\u00fcn oldu\u011funda U d\u00f6n\u00fc\u015f\u00fc yap\u0131n."), true);
 			}
 		}
 	}
@@ -342,7 +343,7 @@ public final class WorldAnnoyanceRules {
 			LONG_INT_MAP_CODEC.fieldOf("diamond_moves").forGetter(data -> data.diamondMoves)
 		).apply(instance, AnnoyanceSavedData::new));
 		private static final SavedDataType<AnnoyanceSavedData> TYPE = new SavedDataType<>(
-			"minecraftmod_world_annoyance",
+			Identifier.withDefaultNamespace("minecraftmod_world_annoyance"),
 			AnnoyanceSavedData::new,
 			CODEC,
 			DataFixTypes.SAVED_DATA_RANDOM_SEQUENCES
@@ -390,3 +391,4 @@ public final class WorldAnnoyanceRules {
 		}
 	}
 }
+

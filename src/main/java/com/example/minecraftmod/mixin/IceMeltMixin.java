@@ -16,3 +16,4 @@ public abstract class IceMeltMixin {
 		ci.cancel();
 	}
 }
+

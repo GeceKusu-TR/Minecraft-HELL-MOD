@@ -121,7 +121,7 @@ public final class ReturnRules {
 		level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
 		level.playSound(null, pos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 0.6F, 1.35F);
 		if (!player.getInventory().add(pulledStack)) {
-			player.drop(pulledStack, false, false);
+			player.drop(pulledStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
 		return true;
 	}
@@ -139,13 +139,13 @@ public final class ReturnRules {
 			stack.shrink(1);
 			level.sendParticles(ParticleTypes.POOF, player.getX(), player.getY(0.6D), player.getZ(), 32, 0.25D, 0.35D, 0.25D, 0.03D);
 			level.playSound(null, player.blockPosition(), SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, 0.8F, 0.55F);
-			player.displayClientMessage(Component.literal("Geri D\u00f6n\u00fc\u015f \u00e7ubu\u011fu teslimattan sonra kendini feshetti."), true);
+			player.sendSystemMessage(Component.literal("Geri D\u00f6n\u00fc\u015f \u00e7ubu\u011fu teslimattan sonra kendini feshetti."), true);
 			return;
 		}
 
 		stack.set(DataComponents.DAMAGE, nextDamage);
 		int remaining = RETURN_STICK_MAX_HEALTH - nextDamage;
-		player.displayClientMessage(Component.literal("Geri D\u00f6n\u00fc\u015f \u00e7ubu\u011fu kalan can: " + remaining + "/" + RETURN_STICK_MAX_HEALTH), true);
+		player.sendSystemMessage(Component.literal("Geri D\u00f6n\u00fc\u015f \u00e7ubu\u011fu kalan can: " + remaining + "/" + RETURN_STICK_MAX_HEALTH), true);
 	}
 
 	private static void ensureReturnStickHealth(ItemStack stack) {
@@ -211,3 +211,4 @@ public final class ReturnRules {
 		return enchantments.getLevel(returnEnchantment.get()) > 0;
 	}
 }
+

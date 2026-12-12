@@ -14,3 +14,4 @@ public abstract class ServerPlayerSleepMixin {
 		SleepRules.tick((ServerPlayer)(Object)this);
 	}
 }
+

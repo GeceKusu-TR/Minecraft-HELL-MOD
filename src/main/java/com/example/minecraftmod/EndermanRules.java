@@ -6,7 +6,7 @@ import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,18 +18,18 @@ public final class EndermanRules {
 	private static final int WANDER_COOLDOWN_TICKS = 60;
 	private static final int TELEPORT_COOLDOWN_TICKS = 20;
 	private static final double WANDER_SPEED = 0.9D;
-	private static final Map<EnderMan, Integer> LAST_PICKUP_TICKS = Collections.synchronizedMap(new WeakHashMap<>());
-	private static final Map<EnderMan, Integer> LAST_WANDER_TICKS = Collections.synchronizedMap(new WeakHashMap<>());
-	private static final Map<EnderMan, Integer> LAST_TELEPORT_TICKS = Collections.synchronizedMap(new WeakHashMap<>());
+	private static final Map<Enderman, Integer> LAST_PICKUP_TICKS = Collections.synchronizedMap(new WeakHashMap<>());
+	private static final Map<Enderman, Integer> LAST_WANDER_TICKS = Collections.synchronizedMap(new WeakHashMap<>());
+	private static final Map<Enderman, Integer> LAST_TELEPORT_TICKS = Collections.synchronizedMap(new WeakHashMap<>());
 
 	private EndermanRules() {
 	}
 
-	public static void tickBlockLoop(ServerLevel level, EnderMan Enderman) {
+	public static void tickBlockLoop(ServerLevel level, Enderman Enderman) {
 		if (TntRules.isHeldByEndermanTnt(Enderman)) {
 			Enderman.getNavigation().stop();
 			Enderman.setDeltaMovement(0.0D, 0.0D, 0.0D);
-			Enderman.hurtMarked = true;
+			Enderman.syncVelocity = true;
 			return;
 		}
 
@@ -67,7 +67,7 @@ public final class EndermanRules {
 		}
 	}
 
-	public static void clearForbiddenCarriedDeathDrops(EnderMan enderman) {
+	public static void clearForbiddenCarriedDeathDrops(Enderman enderman) {
 		BlockState carriedBlock = enderman.getCarriedBlock();
 		if (carriedBlock != null && carriedBlock.is(Blocks.GRASS_BLOCK)) {
 			enderman.setCarriedBlock(null);
@@ -101,7 +101,7 @@ public final class EndermanRules {
 		return bestPos;
 	}
 
-	private static boolean tryPickupBlock(ServerLevel level, EnderMan Enderman, BlockPos pos) {
+	private static boolean tryPickupBlock(ServerLevel level, Enderman Enderman, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		if (!canEndermanTakeBlock(level, pos, state)) {
 			return false;
@@ -156,7 +156,7 @@ public final class EndermanRules {
 		return x == 0 && z == 0 && y < 0 ? 1_000 : 0;
 	}
 
-	private static boolean isFallingIntoDugHole(ServerLevel level, EnderMan Enderman) {
+	private static boolean isFallingIntoDugHole(ServerLevel level, Enderman Enderman) {
 		if (Enderman.onGround()) {
 			return false;
 		}
@@ -166,7 +166,7 @@ public final class EndermanRules {
 		return level.isEmptyBlock(below) && level.isEmptyBlock(below.below());
 	}
 
-	private static void wanderNearby(ServerLevel level, EnderMan Enderman) {
+	private static void wanderNearby(ServerLevel level, Enderman Enderman) {
 		Integer lastWanderTick = LAST_WANDER_TICKS.get(Enderman);
 		if (lastWanderTick != null && Enderman.tickCount - lastWanderTick < DifficultyScalingRules.sooner(WANDER_COOLDOWN_TICKS)) {
 			return;
@@ -182,7 +182,7 @@ public final class EndermanRules {
 		LAST_WANDER_TICKS.put(Enderman, Enderman.tickCount);
 	}
 
-	private static BlockPos findNearbyWalkTarget(ServerLevel level, EnderMan Enderman) {
+	private static BlockPos findNearbyWalkTarget(ServerLevel level, Enderman Enderman) {
 		BlockPos origin = Enderman.blockPosition();
 		for (int attempt = 0; attempt < 16; attempt++) {
 			int x = origin.getX() + Enderman.getRandom().nextInt(17) - 8;
@@ -197,7 +197,7 @@ public final class EndermanRules {
 		return null;
 	}
 
-	private static void teleportToSafeSpot(ServerLevel level, EnderMan Enderman) {
+	private static void teleportToSafeSpot(ServerLevel level, Enderman Enderman) {
 		Integer lastTeleportTick = LAST_TELEPORT_TICKS.get(Enderman);
 		if (lastTeleportTick != null && Enderman.tickCount - lastTeleportTick < DifficultyScalingRules.sooner(TELEPORT_COOLDOWN_TICKS)) {
 			return;
@@ -213,7 +213,7 @@ public final class EndermanRules {
 		LAST_TELEPORT_TICKS.put(Enderman, Enderman.tickCount);
 	}
 
-	private static BlockPos findTeleportDestination(ServerLevel level, EnderMan Enderman) {
+	private static BlockPos findTeleportDestination(ServerLevel level, Enderman Enderman) {
 		BlockPos origin = Enderman.blockPosition();
 		int range = (int)DifficultyScalingRules.more(32);
 		for (int attempt = 0; attempt < DifficultyScalingRules.more(20); attempt++) {
@@ -240,3 +240,4 @@ public final class EndermanRules {
 			&& level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
 	}
 }
+

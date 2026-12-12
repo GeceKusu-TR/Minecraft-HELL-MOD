@@ -12,3 +12,4 @@ public abstract class DragonHoldingPatternPhaseMixin {
 		return Math.max(1, original / 20);
 	}
 }
+

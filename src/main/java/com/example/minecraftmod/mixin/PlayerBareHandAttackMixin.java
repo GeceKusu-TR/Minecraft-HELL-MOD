@@ -26,3 +26,4 @@ public abstract class PlayerBareHandAttackMixin {
 		serverPlayer.hurtServer(serverLevel, serverPlayer.damageSources().generic(), 1.0F);
 	}
 }
+

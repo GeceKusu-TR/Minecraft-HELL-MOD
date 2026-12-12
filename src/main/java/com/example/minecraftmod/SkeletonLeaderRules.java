@@ -200,7 +200,7 @@ public final class SkeletonLeaderRules {
 	}
 
 	private static AbstractSkeleton findGuardLeader(ServerLevel level, AbstractSkeleton guard) {
-		for (String tag : guard.getTags()) {
+		for (String tag : guard.entityTags()) {
 			if (!tag.startsWith(GUARD_TAG_PREFIX)) {
 				continue;
 			}
@@ -216,7 +216,7 @@ public final class SkeletonLeaderRules {
 	}
 
 	private static boolean isGuardOf(AbstractSkeleton guard, AbstractSkeleton leader) {
-		return guard.getTags().contains(GUARD_TAG_PREFIX + leader.getUUID());
+		return guard.entityTags().contains(GUARD_TAG_PREFIX + leader.getUUID());
 	}
 
 	private static void markLeader(AbstractSkeleton skeleton) {
@@ -248,7 +248,7 @@ public final class SkeletonLeaderRules {
 	}
 
 	private static void clearGuardTags(AbstractSkeleton skeleton) {
-		for (String tag : new ArrayList<>(skeleton.getTags())) {
+		for (String tag : new ArrayList<>(skeleton.entityTags())) {
 			if (tag.startsWith(GUARD_TAG_PREFIX)) {
 				skeleton.removeTag(tag);
 			}
@@ -290,11 +290,11 @@ public final class SkeletonLeaderRules {
 	}
 
 	private static boolean isLeader(AbstractSkeleton skeleton) {
-		return skeleton.getTags().contains(LEADER_TAG);
+		return skeleton.entityTags().contains(LEADER_TAG);
 	}
 
 	private static boolean isGuard(AbstractSkeleton skeleton) {
-		for (String tag : skeleton.getTags()) {
+		for (String tag : skeleton.entityTags()) {
 			if (tag.startsWith(GUARD_TAG_PREFIX)) {
 				return true;
 			}
@@ -306,3 +306,4 @@ public final class SkeletonLeaderRules {
 		return level.dimension() == Level.OVERWORLD && level.getLevelData().isHardcore();
 	}
 }
+

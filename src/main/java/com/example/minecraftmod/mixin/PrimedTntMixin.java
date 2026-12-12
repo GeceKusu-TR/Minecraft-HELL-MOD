@@ -14,3 +14,4 @@ public abstract class PrimedTntMixin {
 		TntRules.tickEndermanTnt((PrimedTnt)(Object)this);
 	}
 }
+

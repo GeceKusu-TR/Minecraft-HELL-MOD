@@ -17,3 +17,4 @@ public abstract class ChunkGeneratorSnowMixin {
 		SnowRules.applyToChunk(worldGenLevel, chunk);
 	}
 }
+

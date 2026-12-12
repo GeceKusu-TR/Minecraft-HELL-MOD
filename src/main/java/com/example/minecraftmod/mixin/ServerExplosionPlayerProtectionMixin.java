@@ -56,7 +56,7 @@ public abstract class ServerExplosionPlayerProtectionMixin {
 
 	@WrapOperation(
 		method = "hurtEntities",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;push(Lnet/minecraft/world/phys/Vec3;)V")
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;pushFromExplosion(Lnet/minecraft/world/phys/Vec3;)V")
 	)
 	private void minecraftmod$blockTntKnockbackToPlayers(Entity target, Vec3 movement, Operation<Void> original) {
 		if (TntRules.shouldIgnoreExplosionForPlayer(this.source, target)) {
@@ -65,3 +65,4 @@ public abstract class ServerExplosionPlayerProtectionMixin {
 		original.call(target, movement);
 	}
 }
+

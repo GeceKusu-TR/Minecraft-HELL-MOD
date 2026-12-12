@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -80,7 +81,7 @@ public final class LightningWaveRules {
 		if (!data.stormActive) {
 			data.stormActive = true;
 			changed = true;
-			if (!level.players().isEmpty() && level.random.nextDouble() < data.chance) {
+			if (!level.players().isEmpty() && level.getRandom().nextDouble() < data.chance) {
 				data.startWave(gameTime);
 			}
 		}
@@ -134,7 +135,11 @@ public final class LightningWaveRules {
 		data.stormActive = true;
 		data.forcedWave = true;
 		data.startWave(gameTime);
-		level.setWeatherParameters(0, 800, true, true);
+		level.getWeatherData().setClearWeatherTime(0);
+		level.getWeatherData().setRaining(true);
+		level.getWeatherData().setRainTime(800);
+		level.getWeatherData().setThundering(true);
+		level.getWeatherData().setThunderTime(800);
 		data.setDirty();
 		return true;
 	}
@@ -156,7 +161,7 @@ public final class LightningWaveRules {
 
 		spawnLightningNear(level, target);
 		int metalPieces = metalArmorPieces(target);
-		if (metalPieces > 0 && level.random.nextDouble() < metalPieces * METAL_ARMOR_EXTRA_STRIKE_CHANCE_PER_PIECE) {
+		if (metalPieces > 0 && level.getRandom().nextDouble() < metalPieces * METAL_ARMOR_EXTRA_STRIKE_CHANCE_PER_PIECE) {
 			spawnLightningNear(level, target);
 		}
 	}
@@ -167,7 +172,7 @@ public final class LightningWaveRules {
 			return;
 		}
 
-		LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
+		LightningBolt lightning = ModEntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
 		if (lightning != null) {
 			lightning.addTag("minecraftmod_ultra_thunder");
 			lightning.setPos(strikePosition.getX() + 0.5D, strikePosition.getY(), strikePosition.getZ() + 0.5D);
@@ -190,7 +195,7 @@ public final class LightningWaveRules {
 			return null;
 		}
 
-		double selectedWeight = level.random.nextDouble() * totalWeight;
+		double selectedWeight = level.getRandom().nextDouble() * totalWeight;
 		for (ServerPlayer candidate : candidates) {
 			selectedWeight -= 1.0D + metalArmorPieces(candidate) * METAL_ARMOR_TARGET_WEIGHT_PER_PIECE;
 			if (selectedWeight <= 0.0D) {
@@ -202,8 +207,8 @@ public final class LightningWaveRules {
 
 	private static BlockPos findStrikePosition(ServerLevel level, ServerPlayer target) {
 		for (int attempt = 0; attempt < STRIKE_POSITION_ATTEMPTS; attempt++) {
-			double angle = level.random.nextDouble() * Math.PI * 2.0D;
-			double radius = MIN_STRIKE_DISTANCE + level.random.nextDouble() * (MAX_STRIKE_DISTANCE - MIN_STRIKE_DISTANCE);
+			double angle = level.getRandom().nextDouble() * Math.PI * 2.0D;
+			double radius = MIN_STRIKE_DISTANCE + level.getRandom().nextDouble() * (MAX_STRIKE_DISTANCE - MIN_STRIKE_DISTANCE);
 			int x = (int)Math.floor(target.getX() + Math.cos(angle) * radius);
 			int z = (int)Math.floor(target.getZ() + Math.sin(angle) * radius);
 			if (!level.hasChunk(x >> 4, z >> 4)) {
@@ -267,7 +272,7 @@ public final class LightningWaveRules {
 			Codec.LONG.optionalFieldOf("last_strike_at", Long.MIN_VALUE).forGetter(data -> data.lastStrikeAt)
 		).apply(instance, LightningWaveSavedData::new));
 		private static final SavedDataType<LightningWaveSavedData> TYPE = new SavedDataType<>(
-			"minecraftmod_lightning_wave",
+			Identifier.withDefaultNamespace("minecraftmod_lightning_wave"),
 			LightningWaveSavedData::new,
 			CODEC,
 			DataFixTypes.SAVED_DATA_RANDOM_SEQUENCES
@@ -384,3 +389,4 @@ public final class LightningWaveRules {
 		}
 	}
 }
+

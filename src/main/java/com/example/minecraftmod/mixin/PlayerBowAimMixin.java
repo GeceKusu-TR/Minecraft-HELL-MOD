@@ -20,3 +20,4 @@ public abstract class PlayerBowAimMixin {
 		projectile.shootFromRotation(shooter, xRot, yRot, z, velocity, inaccuracy);
 	}
 }
+

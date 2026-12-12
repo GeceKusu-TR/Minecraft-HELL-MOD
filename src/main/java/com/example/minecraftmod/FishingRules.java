@@ -176,3 +176,4 @@ public final class FishingRules {
 		return false;
 	}
 }
+

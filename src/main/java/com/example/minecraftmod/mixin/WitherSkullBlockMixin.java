@@ -21,3 +21,4 @@ public abstract class WitherSkullBlockMixin {
 		return added;
 	}
 }
+

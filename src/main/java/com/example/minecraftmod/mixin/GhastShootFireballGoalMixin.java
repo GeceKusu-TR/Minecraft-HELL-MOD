@@ -35,3 +35,4 @@ public abstract class GhastShootFireballGoalMixin {
 		ci.cancel();
 	}
 }
+

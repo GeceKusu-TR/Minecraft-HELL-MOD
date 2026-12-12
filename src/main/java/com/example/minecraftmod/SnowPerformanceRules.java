@@ -22,7 +22,7 @@ public final class SnowPerformanceRules {
 
 	public static boolean markLoadedChunkForProcessing(ServerLevel level, int chunkX, int chunkZ) {
 		LongSet processedChunks = PROCESSED_SNOW_CHUNKS.computeIfAbsent(level, ignored -> new LongOpenHashSet());
-		long chunkKey = ChunkPos.asLong(chunkX, chunkZ);
+		long chunkKey = ChunkPos.pack(chunkX, chunkZ);
 		if (!processedChunks.add(chunkKey)) {
 			return false;
 		}
@@ -35,3 +35,4 @@ public final class SnowPerformanceRules {
 		return true;
 	}
 }
+

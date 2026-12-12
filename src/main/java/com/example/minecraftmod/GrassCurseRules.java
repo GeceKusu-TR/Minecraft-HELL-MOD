@@ -28,6 +28,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
@@ -167,7 +168,7 @@ public final class GrassCurseRules {
 		if (!player.getInventory().add(copy)) {
 			ItemStack displaced = player.getInventory().getItem(0);
 			player.getInventory().setItem(0, copy);
-			if (!isCursedGrass(displaced)) player.drop(displaced, false, false);
+			if (!isCursedGrass(displaced)) player.drop(displaced, false, Prediction.SERVER_ONLY);
 		}
 	}
 
@@ -187,7 +188,7 @@ public final class GrassCurseRules {
 
 		ItemStack copy = cursedGrass.copyWithCount(1);
 		if (!newPlayer.getInventory().add(copy)) {
-			newPlayer.drop(newPlayer.getInventory().getItem(0), false, false);
+			newPlayer.drop(newPlayer.getInventory().getItem(0), false, Prediction.SERVER_ONLY);
 			newPlayer.getInventory().setItem(0, copy);
 		}
 	}
@@ -287,7 +288,7 @@ public final class GrassCurseRules {
 	}
 
 	private static AftermathSession loadAftermathTag(ServerPlayer player) {
-		for (String tag : player.getTags()) {
+		for (String tag : player.entityTags()) {
 			if (!tag.startsWith(AFTERMATH_TAG_PREFIX)) {
 				continue;
 			}
@@ -310,7 +311,7 @@ public final class GrassCurseRules {
 	}
 
 	private static void clearAftermathTags(ServerPlayer player) {
-		for (String tag : List.copyOf(player.getTags())) {
+		for (String tag : List.copyOf(player.entityTags())) {
 			if (tag.startsWith(AFTERMATH_TAG_PREFIX)) {
 				player.removeTag(tag);
 			}
@@ -408,7 +409,7 @@ public final class GrassCurseRules {
 			player.teleportTo(x + 0.5D, y, z + 0.5D);
 			player.fallDistance = 0.0F;
 			player.setDeltaMovement(Vec3.ZERO);
-			player.hurtMarked = true;
+			player.syncVelocity = true;
 			return;
 		}
 	}
@@ -453,3 +454,4 @@ public final class GrassCurseRules {
 		}
 	}
 }
+

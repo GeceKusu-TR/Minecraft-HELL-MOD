@@ -34,3 +34,4 @@ public abstract class WitherBossMixin {
 		WitherRules.dropSpeedrunTaxLoot((WitherBoss)(Object)this, level);
 	}
 }
+

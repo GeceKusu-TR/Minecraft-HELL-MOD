@@ -56,3 +56,4 @@ public final class FireRules {
 		player.hurtServer(level, player.damageSources().onFire(), DifficultyScalingRules.more(PLAYER_FIRE_DAMAGE));
 	}
 }
+

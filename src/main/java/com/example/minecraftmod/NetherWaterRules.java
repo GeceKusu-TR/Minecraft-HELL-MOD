@@ -51,7 +51,7 @@ public final class NetherWaterRules {
 		}
 
 		LongSet processedChunks = PROCESSED_NETHER_CHUNKS.computeIfAbsent(level, ignored -> new LongOpenHashSet());
-		long chunkKey = chunk.getPos().toLong();
+		long chunkKey = chunk.getPos().pack();
 		if (processedChunks.contains(chunkKey)) {
 			return;
 		}
@@ -110,3 +110,4 @@ public final class NetherWaterRules {
 		return remainingReplacements;
 	}
 }
+

@@ -89,7 +89,7 @@ Paths in the tables are relative to `src/main/java/com/example/minecraftmod/`, u
 
 - Standard Gradle build compiles common and client sources and produces the remapped mod jar.
 - `./gradlew.bat test` runs the JUnit regression tests for difficulty scaling and the Enderman cap.
-- `./gradlew.bat -I tools/bug-audit.init.gradle runServer` loads Fabric 1.21.11 in server mode, force-loads server mixin targets and checks 13 regression assertions. A result marker is required, since a launcher crash can otherwise still return exit code zero.
+- `./gradlew.bat -I tools/bug-audit.init.gradle runServer` loads Fabric 26.4 in server mode, force-loads server mixin targets and checks 13 regression assertions. A result marker is required, since a launcher crash can otherwise still return exit code zero.
 - Audit mod lives only in `src/audit` and is not included in the production jar.
 - `verifyResourceJson` parses all 18 tracked JSON resources. This checks syntax, not every Minecraft data codec or runtime datapack combination.
 - GitHub Actions runs the build, tests, JSON validation and server audit on every push and pull request.

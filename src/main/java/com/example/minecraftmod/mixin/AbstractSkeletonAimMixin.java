@@ -66,3 +66,4 @@ public abstract class AbstractSkeletonAimMixin {
 		return 36.0F;
 	}
 }
+

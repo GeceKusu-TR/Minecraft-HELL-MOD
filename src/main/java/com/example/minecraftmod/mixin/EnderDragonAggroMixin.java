@@ -23,3 +23,4 @@ public abstract class EnderDragonAggroMixin {
 		cir.setReturnValue(target instanceof Player player && DragonRules.isEligibleDragonTarget(player));
 	}
 }
+

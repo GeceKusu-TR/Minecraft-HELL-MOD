@@ -134,3 +134,4 @@ public final class StoneRules {
 		return itemStack.is(Items.NETHERITE_PICKAXE);
 	}
 }
+

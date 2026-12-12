@@ -43,3 +43,4 @@ public final class SpearRules {
 		return LUNGE_PLAYERS.get().peek();
 	}
 }
+

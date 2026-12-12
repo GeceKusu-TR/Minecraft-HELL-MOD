@@ -34,3 +34,4 @@ public abstract class ReturnStickUseMixin {
 		cir.setReturnValue(InteractionResult.SUCCESS);
 	}
 }
+

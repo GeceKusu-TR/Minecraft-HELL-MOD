@@ -13,3 +13,4 @@ public interface PlayerInfoUpdatePacketAccessor {
 	@Accessor("entries")
 	void minecraftmod$setEntries(List<ClientboundPlayerInfoUpdatePacket.Entry> entries);
 }
+

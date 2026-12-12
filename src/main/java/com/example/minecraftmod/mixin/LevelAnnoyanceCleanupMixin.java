@@ -39,3 +39,4 @@ public abstract class LevelAnnoyanceCleanupMixin {
 		WorldAnnoyanceRules.onBlockStateChanged(level, pos, oldState, level.getBlockState(pos));
 	}
 }
+

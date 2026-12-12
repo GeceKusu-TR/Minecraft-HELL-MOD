@@ -32,3 +32,4 @@ public abstract class SnowGolemZombieTargetMixin {
 			|| (attacker instanceof Zombie && target instanceof SnowGolem);
 	}
 }
+

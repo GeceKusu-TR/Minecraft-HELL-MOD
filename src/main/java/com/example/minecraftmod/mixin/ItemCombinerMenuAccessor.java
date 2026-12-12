@@ -18,3 +18,4 @@ public interface ItemCombinerMenuAccessor {
 	@Accessor("player")
 	Player minecraftmod$getPlayer();
 }
+

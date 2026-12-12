@@ -66,3 +66,4 @@ public final class PiglinRules {
 	private record BartererMemory(UUID playerUuid, long expiresAt) {
 	}
 }
+

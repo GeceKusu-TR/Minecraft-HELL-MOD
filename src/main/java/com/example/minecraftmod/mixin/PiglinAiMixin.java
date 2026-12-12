@@ -50,3 +50,4 @@ public abstract class PiglinAiMixin {
 		cir.setReturnValue(NOSpeedrunRules.removeEnderPearlsFromBarter(cir.getReturnValue()));
 	}
 }
+

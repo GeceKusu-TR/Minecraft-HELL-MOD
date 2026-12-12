@@ -33,3 +33,4 @@ public abstract class AnimalHerdAttackMixin {
 		AnimalAttackRules.triggerHerdAttack(level, animal, player);
 	}
 }
+

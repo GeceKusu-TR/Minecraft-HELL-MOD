@@ -19,9 +19,9 @@ public class MinecraftMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		PayloadTypeRegistry.playS2C().register(CompletionHudPayload.TYPE, CompletionHudPayload.CODEC);
-		PayloadTypeRegistry.playS2C().register(LightningWaveFlashPayload.TYPE, LightningWaveFlashPayload.CODEC);
-		PayloadTypeRegistry.playS2C().register(DeathMessagePayload.TYPE, DeathMessagePayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(CompletionHudPayload.TYPE, CompletionHudPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(LightningWaveFlashPayload.TYPE, LightningWaveFlashPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(DeathMessagePayload.TYPE, DeathMessagePayload.CODEC);
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> DifficultyScalingRules.reset());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> DifficultyScalingRules.reset());
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -38,3 +38,4 @@ public class MinecraftMod implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
+

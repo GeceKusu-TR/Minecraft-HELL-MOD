@@ -30,3 +30,4 @@ public abstract class StoneToolBreakMixin {
 		stack.hurtAndBreak(extraDamage, player, slot);
 	}
 }
+

@@ -51,8 +51,8 @@ public abstract class BookViewScreenMixin {
 			return;
 		}
 
-		forwardButton.visible = false;
-		backButton.visible = false;
+		forwardButton.setVisible(false);
+		backButton.setVisible(false);
 	}
 
 	@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
@@ -82,7 +82,7 @@ public abstract class BookViewScreenMixin {
 			if (page >= 1 && page < 18) {
 				forcePage(page);
 			} else if (page == 18) {
-				Minecraft.getInstance().setScreen(null);
+				Minecraft.getInstance().gui.setScreen(null);
 			}
 		} else {
 			int page = minecraftmod$testBookPageFromCommand(command);
@@ -90,7 +90,7 @@ public abstract class BookViewScreenMixin {
 			if (page >= 1 && page < pageCount) {
 				forcePage(page);
 			} else if (page == pageCount) {
-				Minecraft.getInstance().setScreen(null);
+				Minecraft.getInstance().gui.setScreen(null);
 			}
 		}
 		cir.setReturnValue(true);

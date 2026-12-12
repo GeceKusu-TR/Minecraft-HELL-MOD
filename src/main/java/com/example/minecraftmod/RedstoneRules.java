@@ -9,7 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SignalGetter;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class RedstoneRules {
@@ -77,7 +77,7 @@ public final class RedstoneRules {
 
 	private static int wireSignalAt(Level level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
-		return state.is(Blocks.REDSTONE_WIRE) ? state.getValue(RedStoneWireBlock.POWER) : 0;
+		return state.is(Blocks.REDSTONE_WIRE) ? state.getValue(RedstoneWireBlock.POWER) : 0;
 	}
 
 	private static int strongestExternalSignal(Level level, BlockPos pos) {
@@ -121,3 +121,4 @@ public final class RedstoneRules {
 		return state.is(Blocks.REDSTONE_WIRE) ? 0 : state.getDirectSignal(level, pos, direction);
 	}
 }
+

@@ -17,3 +17,4 @@ public abstract class AbstractFurnaceBlockEntityMixin {
 		WorldAnnoyanceRules.tickFurnace(level, pos, state, blockEntity);
 	}
 }
+

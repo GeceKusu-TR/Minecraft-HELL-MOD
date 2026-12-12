@@ -9,3 +9,4 @@ public interface AbstractFurnaceBlockEntityAccessor {
 	@Accessor("cookingTimer")
 	int minecraftmod$getCookingTimer();
 }
+

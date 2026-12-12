@@ -32,3 +32,4 @@ public abstract class DragonChargePlayerPhaseMixin {
 		this.setTarget(target.getEyePosition());
 	}
 }
+

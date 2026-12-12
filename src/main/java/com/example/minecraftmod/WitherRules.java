@@ -80,7 +80,7 @@ public final class WitherRules {
 		}
 
 		for (int i = 0; i < DifficultyScalingRules.more(PHASE_THREE_ENDERMITE_COUNT); i++) {
-			Entity endermite = EntityType.ENDERMITE.create(level, EntitySpawnReason.MOB_SUMMONED);
+			Entity endermite = ModEntityTypes.ENDERMITE.create(level, EntitySpawnReason.MOB_SUMMONED);
 			if (endermite == null) {
 				continue;
 			}
@@ -148,6 +148,7 @@ public final class WitherRules {
 		Entity directSource = damageSource.getDirectEntity();
 		return source instanceof WitherBoss
 			|| directSource instanceof WitherBoss
-			|| directSource != null && directSource.getType() == EntityType.WITHER_SKULL;
+			|| directSource != null && directSource.getType() == ModEntityTypes.WITHER_SKULL;
 	}
 }
+

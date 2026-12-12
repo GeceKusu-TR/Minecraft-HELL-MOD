@@ -3,7 +3,7 @@ package com.example.minecraftmod;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import java.util.function.Consumer;
@@ -32,10 +32,11 @@ public final class NOSpeedrunRules {
 	}
 
 	private static boolean isForbiddenEndermanPearlDrop(Entity source, ItemStack stack) {
-		return source instanceof EnderMan && isEnderPearl(stack);
+		return source instanceof Enderman && isEnderPearl(stack);
 	}
 
 	private static boolean isEnderPearl(ItemStack stack) {
 		return !stack.isEmpty() && stack.getItem() == Items.ENDER_PEARL;
 	}
 }
+

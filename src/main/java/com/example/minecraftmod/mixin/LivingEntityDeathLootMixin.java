@@ -22,3 +22,4 @@ public abstract class LivingEntityDeathLootMixin {
 		return NOSpeedrunRules.filterEndermanDeathDrops((LivingEntity)(Object)this, originalDropper);
 	}
 }
+

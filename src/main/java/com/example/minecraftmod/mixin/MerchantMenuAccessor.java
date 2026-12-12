@@ -10,3 +10,4 @@ public interface MerchantMenuAccessor {
 	@Accessor("trader")
 	Merchant minecraftmod$getTrader();
 }
+

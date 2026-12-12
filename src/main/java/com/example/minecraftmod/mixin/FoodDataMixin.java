@@ -37,3 +37,4 @@ public abstract class FoodDataMixin {
 		ci.cancel();
 	}
 }
+

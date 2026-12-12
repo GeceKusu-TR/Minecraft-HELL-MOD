@@ -16,3 +16,4 @@ public abstract class WitherMobEffectMixin {
 		WitherRules.applyExtraWitherEffectDamage(level, entity, amplifier);
 	}
 }
+

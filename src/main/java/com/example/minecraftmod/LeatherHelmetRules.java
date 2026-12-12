@@ -75,3 +75,4 @@ public final class LeatherHelmetRules {
 		EnchantmentHelper.updateEnchantments(stack, mutable -> mutable.removeIf(enchantment -> enchantment.equals(unbreaking) || enchantment.equals(mending)));
 	}
 }
+

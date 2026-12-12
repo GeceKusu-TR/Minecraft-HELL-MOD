@@ -15,3 +15,4 @@ public abstract class ServerLevelNetherWaterMixin {
 		NetherWaterRules.replaceLavaInChunk((ServerLevel)(Object)this, chunk);
 	}
 }
+
