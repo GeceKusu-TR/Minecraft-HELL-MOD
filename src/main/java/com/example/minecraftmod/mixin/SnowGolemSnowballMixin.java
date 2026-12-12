@@ -2,7 +2,6 @@ package com.example.minecraftmod.mixin;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableBallProjectile;
@@ -21,7 +20,10 @@ public abstract class SnowGolemSnowballMixin {
 
 	@Inject(method = "onHitEntity", at = @At("HEAD"), cancellable = true)
 	private void minecraftmod$allowSnowGolemSnowballsOnlyAtPlayers(EntityHitResult hitResult, CallbackInfo ci) {
-		Snowball snowball = (Snowball)(Object)this;
+		if (!((Object)this instanceof Snowball snowball)) {
+			return;
+		}
+
 		if (!(snowball.getOwner() instanceof SnowGolem owner)) {
 			return;
 		}

@@ -19,7 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -126,11 +125,6 @@ public abstract class ServerPlayerRulesMixin {
 		minecraftmod$airFallDamageStep = 0;
 		minecraftmod$fallAccelerationStep = 0;
 		player.fallDistance = 0.0F;
-		Vec3 movement = player.getDeltaMovement();
-		if (movement.y < 0.0D) {
-			player.setDeltaMovement(movement.x, 0.0D, movement.z);
-			player.syncVelocity = true;
-		}
 	}
 
 	@Unique

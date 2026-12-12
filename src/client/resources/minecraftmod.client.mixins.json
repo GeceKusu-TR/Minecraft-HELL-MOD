@@ -9,8 +9,10 @@
 		"HardModeDebugOverlayMixin",
 		"AtmosphericFogMixin",
 		"BookViewScreenMixin",
-		"EndLoadingGuiMixin"
-		,"DeathScreenMixin"
+		"EndLoadingGuiMixin",
+		"DeathScreenMixin",
+		"VisibleTextFontMixin",
+		"VisibleTextSplitterMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

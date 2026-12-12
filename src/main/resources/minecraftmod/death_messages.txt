@@ -1,263 +1,797 @@
-=== Ghast Lav Ateş Topu ===
-Ghast'ın ateş topu patlamadı; yere lav bıraktı. Sen de kaçış planını getirmemişsin.
-Ateş topunun patlama yerine lav bıraktığını öğrendin; keşke bunu hayattayken fark etseydin.
-Ghast seni vurdu, lavı yere döktü ve Nether'ın neden cehennem olduğunu kanıtladı.
-Gökyüzünden gelen ateş topunu küçümsedin; yerde oluşan lav seni ciddiye aldı.
-Ghast'ın ateş topu yere değdi, lav oluştu ve güvenli alanın tarihe karıştı.
-Patlama bekledin, lav aldın; Nether'da sürprizlerin bile sıcak.
-Ghast seni nişan aldı, lav da iniş noktasını hazırladı.
-Bu ateş topu yalnızca canını değil, zemine olan güvenini de yok etti.
-Lava dönüşen ateş topundan kaçamadın; modun yeni Ghast kuralını öğrendin.
-Nether'da gökten düşen her şey tehlikeliydi, ama sen özellikle lavı seçtin.
+# Minecraft HELL MOD 3.0.0
+# TEK KAYNAKLI ROAST MESAJLARI
+#
+# Bu dosya modun ölüm mesajı kaynağıdır.
+# Her başlık tek bir öldüren kaynak içerir ve altında tam beş mesaj vardır.
+# Mesajlar mod özelliği anlatmaz; oyuncuyla dalga geçer.
 
-=== Ejderha Obsidyen Duvarı ===
-Ejderhanın nefes bulutu yetmedi; önüne obsidyen duvar da örüldü.
-Ejderha seni saldırıyla değil, mimariyle köşeye sıkıştırdı.
-Ejderha nefes aldı, obsidyen yükseldi ve kaçış rotan kapandı.
-Bir duvar daha koyabilirdin; ejderha senden önce davrandı.
-Ejderha nefes aldı, duvar örüldü ve sen çıkış kapısını kendi ellerinle kaybettin.
-Obsidyen duvarı görünce yön değiştirmeliydin; sen ölüm ekranına yöneldin.
-Ejderhanın nefes saldırısı aynı zamanda inşaat projesiydi.
-End'de kaçış rotanı ejderha değil, ejderhanın duvarı bitirdi.
-Duvarın arkasında güvende olduğunu sandın; duvar seni içeride tuttu.
-Ejderha sana bir duvar verdi, sen de duvarın yanlış tarafında kaldın.
+=== İnek ===
+İnek seni görünce süt vermedi; doğrudan sabrını sağdı.
+İneğe bulaştın, çiftliğin en sakin canlısı bile senden bıktı.
+İnek kazandı; kariyerinin en parlak anı bu değildi.
+Çiftliğe kahraman gibi girdin, inek seni gübre kadar ciddiye aldı.
+İnekle kavga ettin; kaybeden tarafın boynuzları bile yoktu.
 
-=== Piglin Saldırısı ===
-Piglin'le ticaret yapmayı planladın; Piglin önce seni ticaret masasından kaldırdı.
-Altın takmadın, Piglin de sana merhamet takmadı.
-Piglin saldırısını küçümsedin; Piglin de can barını küçülttü.
-Piglin seni görünce takas menüsünü değil, saldırı menüsünü açtı.
-Kaka almak için geldiğin Piglin köyünden mezar taşıyla ayrıldın.
-Piglin'in altın sevgisini hafife aldın; öfkesi altından daha ağırdı.
-Nether'da yanlış Piglin'e baktın ve son bakışın oldu.
-Piglin sana ticaret değil, doğrudan hasar uyguladı.
-Altınsız dolaştın, Piglin de seni ücretsiz hedef yaptı.
-Piglin saldırısı başladı; senin savunma planın başlamadan bitti.
+=== Domuz ===
+Domuzun burnu havuç arıyordu; senin egonu buldu.
+Domuza sataştın, pembe rakibin senden daha ciddi çıktı.
+Domuz seni görünce yemek aramayı bıraktı; menü zaten önündeydi.
+Domuzla kapıştın; domuzun planı vardı, senin sadece gürültün.
+Domuz kazandı; ahırın en zeki canlısı yine domuz oldu.
 
-=== Piglin OOP (Kaka) Takası ===
-Piglin'den ender incisi bekledin, Kaka aldın ve Nether'da çıkışını bulamadın.
-Takas sonucu Kaka geldi; ender incisi gelmeyince planın da çöpe gitti.
-Piglin sana istediğini vermedi, sen de yanlış hazırlıkla Nether'a devam ettin.
-Ender incisi hayalin kaka'nın içinde kaldı; canın da Nether'da kaldı.
-Kaka aldın, inci alamadın, sonra yönünü de kaybettin.
-Piglin'in takas sonucu seni End'e değil, ölüm ekranına gönderdi.
-Ender incisi yerine Kaka geldi; bu alışverişin tek kazananı Piglin oldu.
-Takasın sonucu kötüydü, ama Nether'da kalman daha kötüydü.
-Kaka elindeydi, çıkış yolu yoktu, umut zaten çoktan bitmişti.
-Piglin ekonomisi seni zengin etmedi; yalnızca daha hazırlıksız bıraktı.
+=== Koyun ===
+Koyun sana baktı; yün değil, beceriksizlik gördü.
+Koyuna saldırdın; koyun bile senden daha iyi savunma yaptı.
+Kırkılmaya geldin, sonunda kendi maceranı kestin.
+Koyun kaçmadı; senin özgüvenin kaçtı.
+Bu kadar yün arasında en tüylü fikir yine seninki çıktı.
+
+=== Tavuk ===
+Tavuğu küçük gördün; tavuk da oyunculuğunu küçük gördü.
+Yumurta beklerken kendi maceran çatladı.
+Tavuk senden kaçmadı; sadece sonunu merak etti.
+Kümesin en hafif canlısı seni ağır bir utanca çevirdi.
+Tavuğa yenildin; kanatların yoktu ama bahanen çoktu.
+
+=== At ===
+Ata binmeye çalıştın; at seni önce kariyerinden indirdi.
+At senden hızlı değil, sadece senden daha akıllıydı.
+Eyeri taktın; at da gururunu söküp attı.
+Atın peşinden gittin; sonunda at bile senden uzaklaşmak istedi.
+Binek aradın, at da binilecek oyuncu olarak seni seçti.
+
+=== Eşek ===
+Eşeğe sandık taktın; eşek içine son umutlarını yerleştirdi.
+Eşek senden daha sağlam durdu; bu karşılaştırma zaten ayıptı.
+Eşek anırdı, senin planın ondan önce dağıldı.
+Eşeği taşıyıcı sandın; sonunda seni taşıyan tek şey pişmanlıktı.
+Eşek bile yolunu biliyordu; sen başlangıç noktasını kaybettin.
+
+=== Katır ===
+Katır senden daha kararlıydı; bu zaten başlı başına kötü haberdi.
+Katıra güvenerek yola çıktın, güvenin ilk virajda terk etti.
+Katır yük taşıdı; sen iki kötü kararı bile taşıyamadın.
+Katır sana baktı ve sabrını envanterinden sildi.
+Katırın yanında gezdin; yolculuğun en gereksiz yükü sen oldun.
+
+=== Kurt ===
+Kurdu evcilleştirecektin; kurt seni istatistiklere evcilleştirdi.
+Kurt uludu, senin cesaretin hemen sessize alındı.
+Köpek sanıp yaklaştın; kurt da seni yürüyen mama sandı.
+Kurt sadakat göstermedi; senden daha iyi seçenekleri vardı.
+Kurdun dişleri değil, senin kararların daha tehlikeliydi.
+
+=== Keçi ===
+Keçi seni itti; yer de geri kalan işi gönüllü olarak yaptı.
+Keçinin boynuzlarını gördün, aklını görmezden geldin.
+Keçi zıpladı; sen aynı yerde durup kaderini bekledin.
+Keçi seni uçurdu; kariyerin de beraberinde havalandı.
+Dağ keçisine kafa tuttun; dağ bile bu özgüvene şaşırdı.
+
+=== Arı ===
+Arıya dokundun; kovanın en küçük sakini gururunu kocaman deldi.
+Bal aradın, arı sana tatlı olmayan bir ders bıraktı.
+Arı vızıldadı; senin planın o sesten önce söndü.
+Kovanı rahatsız ettin; arılar toplantı yapıp seni gündemden çıkardı.
+Arıyla kavga ettin; kazananın kanadı vardı, senin bahanen.
+
+=== Panda ===
+Panda tembel görünüyordu; yine de senden daha iyi dövüştü.
+Pandayı sevimli sandın; sevimlilik seni kurtarmaya yetmedi.
+Panda bambu yerken seni de menüye ekledi.
+Pandaya sataştın; sakinliği bile senden daha tehditkâr çıktı.
+Panda yuvarlandı; sen de beceriksizliğinin peşinden yuvarlandın.
+
+=== Kutup Ayısı ===
+Kutup ayısını uzaktan izlemek yerine özgüvenini yaklaştırdın.
+Soğukta ayıya kafa tuttun; sıcak bir fikir değildi.
+Kutup ayısı homurdandı; senin macera kitabın kapandı.
+Ayı buzları kırdı, sen de kendi gururunu kırdın.
+Kutup ayısına meydan okudun; kuzeyin en kötü fikri oldun.
+
+=== Llama ===
+Llamayı taşıma aracı sandın; llama seni yük listesine yazdı.
+Llama seni taşımadı; tükürerek seni hikâyeden sildi.
+Llamanın bakışı bile senden daha ikna ediciydi.
+Llama sabrını kaybetti; sen de son kalan saygınlığını.
+Llama kervana katılmadı; seninle aynı yolda görünmek istemedi.
+
+=== Hoglin ===
+Hoglini domuzun büyük kuzeni sandın; akrabalık seni kurtarmadı.
+Hoglin boynuzlarını gösterdi; sen plan yerine boş bakış sundun.
+Nether'a girdin, Hoglin seni giriş ücreti sandı.
+Hoglin koştu; senin cesaretin ters yöne gitti.
+Hoglinle kapıştın; kazananın burnu bile senden daha gururluydu.
+
+=== Zoglin ===
+Zoglin seni görünce Nether'ın bile sınırlarını zorladı.
+Zogline yaklaştın; aklına uzaklaşma fikri hiç uğramadı.
+Zoglinin homurtusu duyuldu, senin bahanen duyulmadı.
+Zoglinle kavga ettin; ruh halin gibi o da kontrolden çıktı.
+Zoglin kazandı; bu kadar kaos içinde bile sen en dağınık taraftın.
+
+=== Sürü Baskını ===
+Kalabalığa daldın; kalabalık da seni ortak şaka yaptı.
+Sürü üstüne geldi, kaçış planın ilk bakışta istifa etti.
+Çok kişi görünce strateji kuracaktın; sen sadece ortada kaldın.
+Sürünün en yavaş üyesi bile senden önce karar verdi.
+Herkes sana koştu; sonunda herkesin ortak bir fikri olduğu anlaşıldı.
+
+=== Piglin ===
+Altınsız geldin; Piglin faturayı gururuna kesti.
+Piglin seni görünce pazarlığı kapattı, sabrını da beraberinde götürdü.
+Nether'da yanlış Pigline yaklaştın; son yakınlaşman oldu.
+Piglin senden altın bekledi, sen ona sadece kötü karar getirdin.
+Piglin merhamet aradı; senin dosyanı görünce aramayı bıraktı.
+
+=== Zombi ===
+Zombi yavaş yürüdü; sen yine kaçmayı başaramadın.
+Zombi seni görünce gece vardiyasının anlamını buldu.
+Ölü bir canlıyla kapıştın, kaybeden taraf hâlâ sensin.
+Zombinin planı basitti; sen o planı bile bozamadın.
+Zombi homurdandı, senin kahramanlık hikâyen çürüdü.
+
+=== Zombi Köylüsü ===
+Zombi köylüsü seni görünce eski mesleğine geri dönmek istedi.
+Köylüyü kurtaramadın; kendini kurtarmayı zaten hiç planlamamışsın.
+Zombi köylüsü bile ticaret yapmadan senden daha kârlı çıktı.
+Köyün en kötü alışverişi sensin; karşılığında hiçbir şey vermedin.
+Zombi köylüsü seni görünce hastalığının bulaşıcı olduğunu düşündü.
+
+=== Husk ===
+Husk sana çölün sıcağını değil, kendi zekânın kuruluğunu gösterdi.
+Çölde susuz kaldın; fikirlerin zaten uzun zamandır kupkuruydu.
+Husk peşine düştü, sen de yön duygunu kumlara gömdün.
+Huskın gölgesi bile senden daha canlı bir macera yaşadı.
+Çölün ortasında kayboldun; pusula bile seninle çalışmak istemedi.
+
+=== Boğulmuş ===
+Boğulmuş seni suya çağırdı; sen nefes yerine özgüven götürdün.
+Suyun altında bile yanlış karar vermeyi başardın.
+Boğulmuş yukarı çıktı; sen aşağıdaki kariyerine devam ettin.
+Dalgaların arasında kayboldun; kıyı bile seni geri istemedi.
+Boğulmuş seni görünce suyun dibinde bile daha iyi bir hayat olduğunu düşündü.
+
+=== İskelet ===
+İskelet nişan aldı; sen de gönüllü olarak kötü fikre dönüştün.
+İskelet oku senden daha kararlıydı; sonuç utanç vericiydi.
+Kemiklerden oluşan rakip seni resmen omurgasız bıraktı.
+İskeletin yürüyüşü bile senin kaçış planından daha düzgündü.
+İskelet seni gördü; kemikleriyle bile senden daha sağlam durdu.
+
+=== Stray ===
+Stray soğukta yaşadı; sen normal havada bile dağıldın.
+Straye yaklaşınca cesaretin kar gibi eridi.
+Strayın sessizliği, senin bütün planından daha anlamlıydı.
+Karlı biyomda kayboldun; Stray bile seni yönlendirmekten vazgeçti.
+Stray seni görünce donmuş manzaranın tek komik parçasını buldu.
+
+=== Bogged ===
+Bogged bataklıktan çıktı; sen de bataklığın seviyesine indin.
+Çamura basmadın, doğrudan kendi itibarına bastın.
+Bogged seni görünce bataklığın bile temiz kalabileceğini anladı.
+Bataklıkta kayboldun; kurbağalar bile senden daha iyi yön buldu.
+Boggedın görüntüsü korkunçtu; senin planın ondan da kötüydü.
+
+=== Wither Skeleton ===
+Wither Skeleton seni gördü; Netherın iskeleti bile senden daha ürkütücü değildi.
+Kara kemiklere karşı savaştın, sonunda kara mizah oldun.
+Wither Skeletonın kılıcı parladı; senin özgüvenin söndü.
+Kaleye girdin, kalenin en zayıf savunması sen çıktın.
+Wither Skeleton yürüyordu; senin aklın hâlâ girişte bekliyordu.
 
 === Lider İskelet ===
-Lider iskeleti fark etmedin; kırmızı aurasını gördüğünde ok çoktan gelmişti.
-Öndeki iskelet sıradan değildi; arkasındaki iskeletler bunu destekliyordu.
-Lider iskeletin iki kat canı vardı, senin ise tek hata hakkın.
-Kırmızı parçacıkları uyarı sandın; onlar ölümünün görsel efektleriydi.
-Lider öndeydi, okçuları arkasındaydı ve sen tam hedefteydin.
-Kırmızı aura gördüğünde lideri vurmalıydın; seyretmeyi seçtin.
-Lider iskeletin canı iki kat fazlaydı, senin tepki süren yarım kaldı.
-Öndeki iskeletin farklı olduğunu anladığında oklar çoktan havadaydı.
-Lideri görmezden geldin; lider de seni görmezden gelmedi.
-Lider iskeletin önünde durdun; o da seni hedef listesinin başına koydu.
+Lider İskelet komut verdi; senin tarafındaki tek komut da kaçıştı, o da çalışmadı.
+İskeletlerin başına lider seçilmişti; sen ise kendi başına kalmayı bile beceremedin.
+Lider İskelet ordu kurdu, sen tek başına bütün komediyi sundun.
+Kafatası tacı olan rakibe yenildin; tahtın altı bile sana fazla geldi.
+Lider İskelet seni görünce savaş planını değil, eğlence planını açtı.
 
-=== Güçlendirilmiş İskelet Grubu ===
-Liderin çevresindeki iskeletler güçlendirildi; sen de grubun nişan talimi oldun.
-İskeletleri liderden ayırmaya çalıştın; lider ölmeden formasyon bozulmadı.
-Yakındaki iskeletlerin canı arttı, oklarının hatası azaldı, senin şansın ise bitti.
-Bu yalnızca bir iskelet değildi; liderin etrafında kurulmuş bir infaz düzeniydi.
-İskeletler birbirinden kopmadı; sen de ok yağmurundan kaçamadın.
-Lider üç blok yakınında kaldı, sen ise can barına üç saniye bile dayanamadın.
-Güçlendirilmiş grup seni çevreledi ve formasyon görevini tamamladı.
-On iskeletin hepsini saymaya çalıştın; saymayı bitiremeden öldün.
-Okların isabeti arttı, senin kaçış ihtimalin azaldı.
-Bu bir mob grubu değil, hareketli bir nişancı birliğiydi.
+=== Güdümlü İskelet Oku ===
+Oku gördün; kaçış fikrin senden daha erken emekli oldu.
+Güdümlü ok seni buldu; saklanma fikrin yine kayıp ilan edildi.
+Ok havada yön değiştirdi, sen yerde akıl değiştiremedin.
+İskelet oku yolunu biliyordu; sen kendi yolunu bulamadın.
+Okun peşinden bakakaldın; bakışların bile geç kaldı.
 
-=== Kardan Golem ===
-Kardan golem erimedi; bu kez sen eridin.
-Kardan golem sana kar topu attı, sen de bunun şaka olmadığını geç fark ettin.
-Kar topunun içine beton koyduğunu keşfedene kadar kafa travması geçirdin.
-Kardan golem küçük görünüyordu; can barın bu değerlendirmeye katılmadı.
-Kar biyomundaki masum görünüşlü yaratık, ölümünün kış versiyonuydu.
-Kar topu geldiğinde gülmedin; çünkü artık gülecek canın yoktu.
-Kardan golem sana saldırmaz sandın, golem bu yanlış bilgiyi düzeltti.
-Kar yağmıyordu, ama ölümün üzerine kar topu yağıyordu.
-Kardan golem erimedi; senin savunman eridi.
-Kışın ortasında en soğuk kararın kardan golemi hafife almaktı.
+=== Creeper ===
+Creeper seni görünce patlamadan önce sabrını kaybetti.
+Creeperın yüzü değişmedi; senin ekranın değişti.
+Sessizce yaklaştı, sen sessizliği güvenlik sandın.
+Creeperla tanışman kısa sürdü; vedan gereğinden fazla gürültülüydü.
+Patlamayı görünce bile geç kaldın; reflekslerin dekor çıktı.
 
-=== Güdümlü Balık Tridenti ===
-Balık tutarken oltadan balık değil, sana kilitlenmiş bir trident çıktı.
-Oltayı güvenli sandın; mod oltanın arkasına güdümlü trident saklamıştı.
-Trident seni buldu, çünkü kaçış yönünü senden daha iyi biliyordu.
-Balık beklerken mızrak geldi; HELL MOD balıkçılığı fazla ciddiye alıyor.
-Oltanın ucundaki misina değil, ölümüne bağlı bir trident vardı.
-Balık tutma seansın, güdümlü silah testi olarak sona erdi.
-Trident hedefini kaybetmedi; sen yalnızca kaçış umudunu kaybettin.
-Su kenarında durdun, ama saldırı sudan değil oltadan geldi.
-Balık yerine trident çektin; bu modda kötü sürprizlerin de oltası var.
-Trident seni buldu ve balıkçılık kariyerini tek atışta bitirdi.
+=== Örümcek ===
+Örümceği küçük gördün; sekiz bacaklı rakip seni tek fikirle yendi.
+Örümcek duvara tırmandı, sen kendi planının altına düştün.
+Örümceğin ağından kaçamadın; asıl dolanan şey aklındı.
+Mağara dışında bile örümcek seni köşeye sıkıştırdı.
+Örümcek seni görünce ağ örmedi; doğrudan final yazdı.
 
-=== Hayvan Sürüsü ===
-Bir yetişkin hayvana vurdun; yakındaki üç hayvan bunu toplu davet kabul etti.
-Tek bir hayvana saldırdın, bütün sürüyle kavga etmeye başladın.
-Hayvan sürüsünün sabrını test ettin; test sonucu ölüm ekranı çıktı.
-Yakındaki hayvanlar seni hedef aldı ve üç kişilik ekip işi tamamladı.
-Bir hayvana vurdun, üçü birden seni savunma dersiyle tanıştırdı.
-Çiftlikteki hayvanları pasif sandın; sürü saldırısı bu varsayımı sildi.
-Hayvanların sayısı azdı, ama kararları ortak ve saldırıları yeterliydi.
-İlk darbeyi sen vurdun; son darbeyi sürü verdi.
-Yakındaki hayvanları hesaba katmadın, onlar seni hesaba kattı.
-Tek hedef bekledin, toplu saldırı aldın.
+=== Mağara Örümceği ===
+Mağara örümceği küçük geldi; bu özgüvenin son büyük hatandı.
+Karanlıkta örümceğe yaklaştın, mağaranın en parlak fikri bile sen değildin.
+Zehirli bir örümcekle tanıştın; sohbetin sonu beklenenden kısa oldu.
+Mağara örümceği duvara tutundu, sen hayata tutunamadın.
+Küçük bacaklar büyük bir utanç taşıdı; o utanç sendin.
 
-=== Ultra Yıldırım Dalgası ===
-Normal fırtınayı bekledin; HELL MOD sana yıldırım dalgası gönderdi.
-Gökyüzündeki ışık patlamalarını uyarı sandın, ama kaçmaya başlamadın.
-Yıldırım tam üstüne düşmedi; yakınına düşmesi zaten yeterli oldu.
-Metal zırhın yıldırımı çekti, sen de bunu teoride biliyordun.
-Işık patlamaları başladı; sen gökyüzünü izlemeye devam ettin.
-Yıldırım dalgası nadirdi, ama seni bulduğunda yeterince ikna ediciydi.
-Yakındaki yıldırım doğrudan üstüne düşmedi; yine de güvenli mesafe sandığın yer yanlıştı.
-Fırtınanın normal olmadığını anladın, fakat çok geç anladın.
-Gökyüzü parladı, metal zırhın cevap verdi ve can barın kapandı.
-Yıldırım dalgası sana hava olaylarının da düşman olabileceğini gösterdi.
+=== Enderman ===
+Endermana baktın; o da sana son kez bakma fırsatı verdi.
+Enderman kayboldu, senin aklın zaten önceden gitmişti.
+Göz göze geldin; bu, hayatındaki en pahalı bakışma oldu.
+Enderman uzaklaştı; sen kendi gururunu bile taşıyamadın.
+Endin yabancısını kızdırdın; şimdi orada senden bahsetmiyorlar.
+
+=== Endermite ===
+Endermite küçücük geldi; senin hatan yine devasa çıktı.
+Endermiteyi böcek sandın, böcek de seni kolay lokma sandı.
+Minik bir yaratık seni oyundan çıkardı; kariyerin gerçekten narinmiş.
+Endermite kaçmadı; senin özgüvenin ondan önce dağıldı.
+Bu kadar küçük bir rakibe yenilmek, Endin en büyük şakası oldu.
+
+=== Silverfish ===
+Silverfish taşın içinden çıktı; senin kötü kararların zaten dışarıdaydı.
+Silverfishi ezmeye çalıştın, ezilen taraf yine gururun oldu.
+Küçük böceklerden korkmuyordun; ta ki biri seni küçük düşürene kadar.
+Silverfish süründü, sen de maceranın en alt seviyesine indin.
+Bir böcek sana ders verdi; öğretmenin senden daha hazırlıklıydı.
+
+=== Blaze ===
+Blaze havada süzüldü; sen yerde bile sağlam duramadın.
+Netherın ateşini hafife aldın, kül kadar iyi bir plan yaptın.
+Blaze seni görünce alevlerini değil, kahkahasını yükseltti.
+Yanıyordun ama asıl yanan şey gururundu.
+Blazeye meydan okudun; sıcak bir fikir değildi.
+
+=== Ghast ===
+Ghast seni görünce ağlamayı bıraktı; manzara zaten yeterince komikti.
+Gökyüzündeki dev yaratığa meydan okudun, aşağıdaki cesaretin kayboldu.
+Ghastın sesi yankılandı; senin son bahanen bile duyulmadı.
+Ghast uzaktan bile seni ciddiye almadı; yine de kazandı.
+Nether göğünde kayboldun; Ghast seni manzara süsü sandı.
+
+=== Ghast Ateş Topu ===
+Ghastın ateş topu geldi; senin planın daha önce yanmıştı.
+Ateş topunu geri gönderecektin; elin değil, kaderin boş kaldı.
+Gökyüzünden gelen topu izledin; seyirci koltuğu sana fazla yakındı.
+Ghastın topu havayı yardı; sen de gururunu yarıp geçtin.
+Ateş topu seni buldu; arama zahmetine bile değmeyecek kadar ortadaydın.
+
+=== Magma Cube ===
+Magma Cube zıpladı; senin özgüvenin zemine yapıştı.
+Küpü parçaladın sandın; sorun, parçaların da seni istemesiydi.
+Lavın yanında yaşayan küpe yenildin; sıcak bir kariyer değildi.
+Magma Cube bölündü, senin şansın da parçalara ayrıldı.
+Küp seni ezmedi; seni esnek bir hata olarak değerlendirdi.
+
+=== Slime ===
+Slime zıpladı, sen kendi hatanın üstüne bastın.
+Slime yapışkandı; senin kötü kararların daha yapışkandı.
+Yeşil bir küp seni küçük düşürdü; renk uyumu mükemmeldi.
+Slime bölündü, senin gururun tek parça kalamadı.
+Slime senden daha neşeli öldü; bu karşılaştırma bile utanç verici.
+
+=== Phantom ===
+Phantom geceyi bekledi; sen de uykusuzluğunu beceriksizlikle tamamladın.
+Gökyüzünden gelen yarasayı gördün, kaçış fikrini göremedin.
+Phantom uçtu, sen yere çakıldın; hava kariyerine yaramadı.
+Uyumadın, Phantom seni uyandırmanın kalıcı yolunu buldu.
+Phantom seni görünce gece vardiyasının en kolay müşterisini seçti.
+
+=== Guardian ===
+Guardianın gözleri parladı; senin planın zaten ışığını kaybetmişti.
+Deniz tapınağına girdin, tapınağın en zayıf süsü sen oldun.
+Guardian seni görünce balıkların bile daha iyi karar verdiğini düşündü.
+Su altında panik yaptın; deniz seni yüzme bilmeyen bir komediye çevirdi.
+Guardian nöbet tuttu, sen de kötü fikrinin nöbetini tamamladın.
+
+=== Elder Guardian ===
+Elder Guardian seni gördü; tapınağın yaşlısı bile senden daha dinç çıktı.
+Kadim koruyucu uyandı, senin kahramanlık masalın uykuya daldı.
+Denizin dibinde büyük bir rakip aradın; kendini buldun.
+Elder Guardianın bakışı, bütün hazırlığından daha ağır geldi.
+Tapınağa hazine için girdin, dışarıya sadece kötü bir hikâye çıktı.
+
+=== Shulker ===
+Shulker kabuğuna kapandı; sen de cesaretini çoktan kapatmıştın.
+Havaya yükseldin; iniş planın yine evde kalmıştı.
+Shulker kutu sandın, kutu seni paketledi.
+Endin duvarlarına karıştın; Shulker bile dekorunu beğenmedi.
+Shulker sana baktı, sen yerçekimiyle tartışmaya başladın.
+
+=== Witch ===
+Cadı kazan karıştırdı; sen kendi sonunu karıştırdın.
+Cadının kulübesine girdin, içerideki en kötü malzeme sen çıktın.
+İksir uçtu, cesaretin arkasından el salladı.
+Cadı seni görünce tarif defterine yeni bir başarısızlık ekledi.
+Büyücülük aradın; bulduğun tek şey kötü zamanlamandı.
+
+=== Evoker ===
+Evoker çağırdı, sen de bütün sorunlarını yanında getirdin.
+Büyücünün karşısına çıktın; asıl büyü, bu kadar kötü hazırlanmandı.
+Evoker parmaklarını oynattı; senin planın tamamen ortadan kayboldu.
+Totem aradın, aklını bulamadın.
+Evoker seni görünce tören değil, doğrudan kapanış yaptı.
+
+=== Vex ===
+Vex küçük geldi; sinir bozuculuğu senin boyunu aştı.
+Uçan bir bela seni buldu, sen yerde bile saklanamadın.
+Vex vızıldadı, senin sabrın resmen istifa etti.
+Duvarların arkasına kaçtın; Vexin umrunda olmadı, senin de sonun oldu.
+Vex seni görünce perili evin en kolay gösterisini seçti.
+
+=== Pillager ===
+Pillager baskın yaptı; sen kendi evinde bile misafir kaldın.
+Arbaletli rakibe karşı cesaret gösterdin, isabet eden tek şey utancındı.
+Pillager seni görünce baskının başlığını buldu.
+Köye kahraman diye geldin, Pillager seni dekor diye bıraktı.
+Pillagerın kampı seni gördü; seni ciddiye almak için kurşun harcamadı.
+
+=== Vindicator ===
+Vindicator baltasını kaldırdı; senin planın daha erken kesilmişti.
+Baltalı bir köylüye bulaştın, odun kadar düz bir fikir sundun.
+Vindicator koştu, senin cesaretin geri geri gitti.
+Köşeye sıkıştın; Vindicator için bu, işin kolay kısmıydı.
+Vindicator seni görünce baltasını değil, kahkahasını bileyledi.
+
+=== Ravager ===
+Ravager geldi; köyün en sağlam kapısı bile senden daha hazırlıklıydı.
+Dev canavarla karşılaştın, küçük kalan şey yalnızca stratejindi.
+Ravager boynuzlarını gösterdi; sen de bütün hatalarını sergiledin.
+Baskını durduracaktın; Ravager seni baskının anısına çevirdi.
+Ravager yürüdü, senin özgüvenin yol kenarında kaldı.
+
+=== Warden ===
+Wardenı uyandırdın; sessizliğin değerini ölümden sonra öğrendin.
+Karanlıkta ses yaptın; Warden da sana son dersini verdi.
+Wardenın gölgesi bile senden daha planlı hareket etti.
+Derin karanlığa indin, aklını girişte bırakmışsın.
+Warden geldi; sessiz oynama tavsiyesi sana yine geç ulaştı.
+
+=== Breeze ===
+Breeze esti; senin kaçış planın yaprak gibi savruldu.
+Rüzgârla kapıştın, havaya karşı bile üstünlük kuramadın.
+Breeze seni havaya kaldırdı; yere inince gururun yoktu.
+Hafif görünen bir esinti, ağır bir utanç bıraktı.
+Breeze döndü, sen de yön duygunu onunla birlikte kaybettin.
+
+=== Creaking ===
+Creaking'i heykel sandın; heykel fikrini mezar taşına çevirdi.
+Ormanda sessizlik aradın, karşılığında yürüyen bir kâbus buldun.
+Creaking kımıldadı; senin aklın zaten çoktan durmuştu.
+Ahşap bir yaratığa yenildin; kariyerin gerçekten çürükmüş.
+Creaking seni izledi, sen de felaketini fark etmeden poz verdin.
+
+=== Frostbite ===
+Frostbiteı hafife aldın; soğuk bile bu kadar donuk değildi.
+Buzlu havada ısınacak bir fikir aradın, bulamadın.
+Frostbite yaklaştı; cesaretin kış uykusuna yattı.
+Soğuk seni değil, önce mantığını dondurdu.
+Frostbite seni görünce kışın en kolay eğlencesini buldu.
+
+=== Parched ===
+Parched çölden çıktı; senin planın kumdan daha dağınıktı.
+Kuraklığın ortasında su değil, pişmanlık aradın.
+Parched seni görünce susuzluğun bile senden daha mantıklı olduğunu düşündü.
+Çöl seni yuttu; Parched sadece son noktayı koydu.
+Kum fırtınası dindi, senin beceriksizliğin hâlâ görünüyordu.
+
+=== Illusioner ===
+Illusioner bile seni görünce gerçek bir kayıp olduğunu anladı.
+Gözün yanılsamaya takıldı, aklın zaten çoktan kaybolmuştu.
+Illusioner kopyalar üretti; senin iyi fikrin hâlâ çoğalamadı.
+Gerçeği aradın, karşına kendi kötü kararın çıktı.
+Illusioner seni görünce sihir değil, komedi gösterisi yaptı.
+
+=== Katil Tavşan ===
+Tavşanı sevimli sandın; sevimlilik son kararın oldu.
+Katil tavşan küçüktü, senin dikkatsizliğin daha büyüktü.
+Bir tavşana yenildin; havuçlar bile bu hikâyeye güldü.
+Tavşan zıpladı, senin gururun çalılıkta kaldı.
+Katil tavşan seni görünce masalın sonunu hızlandırdı.
+
+=== Wither ===
+Wither seni gördü; üç kafası da aynı anda kahkaha attı.
+Wither güçlenmedi bile; sen kendiliğinden yetersiz kaldın.
+Witherın önünde plan yaptın; planın Wither kadar uzun sürmedi.
+Boss müziği başladı, sen daha ilk notada final oldun.
+Wither savaşı değil, Witherın tek kişilik temizlik programıydı.
+
+=== Wither Fazı ===
+Witherın yeni hâli geldi; senin eski hataların yine başroldeydi.
+Faz değişti, senin kaderin değişmedi.
+Wither biçim değiştirdi; sen hâlâ aynı kötü oyuncuydun.
+Yeni aşamayı görünce strateji aradın; strateji senden kaçıyordu.
+Wither değişti; senin hâlin yine değişmedi.
+
+=== Ender Dragon ===
+Ejderha seni görünce boss müziğini kısaltıp doğrudan finale geçti.
+Endde kahraman olacaktın; ejderha seni dekor olarak kullandı.
+Kristale uzandın, ejderha da sana uzandı.
+Ejderha nefes aldı; senin maceran da nefesini tuttu.
+Ender Dragon seni görünce gökyüzündeki en kolay şakayı buldu.
+
+=== Köylü Tridenti ===
+Köylünün tridentini gördün; alışveriş yerine vedayı seçtin.
+Köylü sana teklif sunmadı, doğrudan kötü bir müşteri yorumu bıraktı.
+Pazarlık yapacaktın; köylü seninle konuşmaya değmeyeceğine karar verdi.
+Tridentli köylü seni görünce köyün güvenlik bütçesini haklı çıkardı.
+Köy meydanına girdin; çıkış tabelası senden önce vazgeçti.
+
+=== Köylü Tanığı ===
+Köylü tanığı her şeyi gördü; senin lehine tek bir kelime bulamadı.
+Tanık çağırdın, köy senin aleyhine topluca konuştu.
+Köylü seni izledi; ifadesi yüzündeki hayal kırıklığıydı.
+Mahkeme kuruldu, sanık yine kendi kararlarının altında kaldı.
+Tanık bile senden daha güvenilir çıktı; bu büyük bir başarı değildi.
+
+=== Iron Golem ===
+Iron Golem geldi; köyün güvenlik görevlisi mesaiye başladı.
+Demirden yapılmış rakibe karşı tahta kadar sağlam durdun.
+Goleme saldırdın; köyün en pahalı hatası sen oldun.
+Demir yumruk indi, senin gururun hurdalığa gitti.
+Iron Golem seni görünce köyün sigortasını neden yaptırdığını hatırladı.
+
+=== Snow Golem ===
+Snow Golem kar topu attı; senin ciddiyetin eridi.
+Kardan yapılmış rakip bile senden daha dayanıklı bir fikir sundu.
+Snow Golemi küçümsedin; kış da seni ciddiye almadı.
+Kar yağdı, sen de hikâyenin altına gömüldün.
+Snow Golem nöbet tuttu; sen nöbeti bile bitiremedin.
+
+=== Skeleton Horse ===
+Skeleton Horsea binmeye çalıştın; atın kemikleri bile senden daha sağlamdı.
+Ölü bir ata güvendin, yaşayan planların zaten yoktu.
+İskelet at kişnedi; senin maceran kemik sesine dönüştü.
+Binek aradın, mezarlıktan bile sana uygun bir şey çıkmadı.
+Skeleton Horse seni taşıyabilirdi; önce sabrını kaybetti.
+
+=== Zombie Horse ===
+Zombie Horsea bindin; yolculuğun daha başında mezar havasına girdi.
+Ölü at senden daha canlı bir karar verdi.
+Zombie Horse seni gördü; ahırdaki en kötü biniciyi buldu.
+Atın ayakta kaldı, sen kendi gururunu taşıyamadın.
+Zombie Horseun üstünde kahraman olacaktın; dekor olarak kaldın.
+
+=== Ok ===
+Oku seyrettin; kaçış fikrin senden daha erken emekli oldu.
+Havada uçan bir çubuğa yenildin; kariyerin gerçekten düz bir çizgiydi.
+Ok sana geldi, aklın hâlâ başka yöne bakıyordu.
+Nişan alınmıştı; senin bahanen yine ıskaladı.
+Okun yolu belliydi, senin yolun daha başlamadan bitti.
+
+=== Spectral Arrow ===
+Spectral Arrow parladı; rezaletin sinematik oldu.
+Işıklı oku fark ettin, yine de kötü sona yürüdün.
+Okun parıltısı yol gösterdi; sen yanlış sonuca gittin.
+Spectral Arrow seni buldu; gösterişli bir mağlubiyet kazandın.
+Parlayan bir oka yenildin; en azından finalin ışıklıydı.
+
+=== Trident ===
+Tridenti görünce plan yaptın; planın senden önce pes etti.
+Mızrağı uzak sandın; özgüvenin daha yakından çöktü.
+Denizin silahına karşı karaya bile güvenemedin.
+Trident havada döndü, senin düşüncelerin aynı yerde takıldı.
+Mızrak geldi; elindeki tek şey kötü zamanlamaydı.
+
+=== Balıkçı Tridenti ===
+Balıkçı tridentini atınca balık değil, sen oltaya takıldın.
+Denizden ganimet bekledin, su sana komik bir veda verdi.
+Balıkçı seni görünce ağını değil, sabrını çekti.
+Tridentli balıkçı senden daha iyi bir av buldu.
+Balık tutmaya geldin; sonunda kendi maceranı yakaladın.
+
+=== Lama Tükürüğü ===
+Lama tükürdü; senin gururun da yere yakın bir yere indi.
+Tükürüğü küçük sandın; lama da bu özgüveni paketledi.
+Lama ağzını açtı, senin hikâyen kapandı.
+Kervanın en komik yolcusu sendin; lama bunu kanıtladı.
+Lama tükürdü, sen de tükürük kadar ciddiye alınmadın.
+
+=== Ateş Topu ===
+Ateş topu geldi; senin planın daha önce yanmıştı.
+Gökyüzünden gelen sıcaklığı görünce soğukkanlılığın kayboldu.
+Ateş topunu durduracaktın; ellerin senden önce pes etti.
+Top havayı yardı, sen de kendi gururunu yardın.
+Ateş topuna karşı durdun; sıcak bir fikir değildi.
+
+=== Dragon Fireball ===
+Ejderha ateş topu gönderdi; sen gökyüzüne kötü bir imza attın.
+Ejderha nefesini değil, sabrını tüketti; yine de seni bitirdi.
+Mor alevi görünce kaçacaktın; ayakların farklı bir fikirdeydi.
+Dragon Fireball geldi; Enddeki en kolay manzara sen oldun.
+Ejderha gökyüzünü boyadı, sen de finali tamamladın.
+
+=== Wither Skull ===
+Wither Skull yavaş geldi; sen yavaşlığı güvenlik sandın.
+Kafatası havada süzüldü; senin gururun aşağı süzüldü.
+Witherın kafatasını görünce aklın da yerinden çıktı.
+Kara bir küre geldi, senin planın daha karaydı.
+Wither Skull sana uğradı; uğradığı yerden sadece utanç kaldı.
+
+=== Shulker Bullet ===
+Shulker Bullet yön değiştirdi; sen karar değiştirecek kadar hızlı değildin.
+Mermi kıvrıldı, senin hikâyen de son virajı alamadı.
+Shulker seni havaya gönderdi; iniş planın yine yoktu.
+Küçük bir küre seni buldu; bütün büyük lafların kayboldu.
+Shulker Bullet sana geldi; Endin en kolay paketini açtı.
+
+=== Wind Charge ===
+Wind Charge esti; senin kaçış planın yaprak gibi savruldu.
+Rüzgâr yükünü aldın, karşılığında gururunu bıraktın.
+Havaya fırladın; yere dönünce bahanen bile kalmamıştı.
+Wind Charge seni uçurdu, aklın yine yerinde kalamadı.
+Rüzgârla kapıştın; hava bile senden daha kararlıydı.
+
+=== Snowball ===
+Kar topu geldi; kışın en yumuşak saldırısı bile seni devirdi.
+Snowballu oyuncak sandın; oyuncak da seni ciddiye almadı.
+Kardan bir küreye yenildin; mevsimlik utanç kaydın açıldı.
+Kar topu uçtu, senin gururun gömüldü.
+Snowball seni buldu; soğuk değil, bu kadar kolay yenilmen üşüttü.
+
+=== İksir ===
+Şişe kırıldı; içinden cesaret çıkmadı, senden de pek bir şey kalmadı.
+İksiri içecek sandın; bu kez dışarıdan içeri girdi.
+Renkli şişeyi görünce merak ettin; merakın son duygun oldu.
+İksirin peşine düştün; pişmanlık dibinde kaldı.
+Cadı yoktu ama iksir yine de seni rezil etmeyi başardı.
+
+=== Büyü ===
+Kitabı açtın; sayfalar bile senden uzak durdu.
+Büyülü eşyaya güvendin; eşya senden daha akıllı çıktı.
+Rünler parladı; senin planın gölgede kaldı.
+Bir büyü gördün, bütün cesaretini kapattın.
+Büyücü olacaktın; sonunda büyünün dipnotu oldun.
+
+=== Havai Fişek ===
+Fişeği göğe attın; kendini de hikâyeden attın.
+Kutlama için yaktın; kutlayan tek şey felaket oldu.
+Fişek yükseldi; senin kariyerin aynı yöne gitmedi.
+Renkli ışıklar altında çok şık bir rezalet sundun.
+Patlayan eğlenceyi seyrettin; finalde programın parçası oldun.
+
+=== TNT ===
+TNTyi dekor sandın; dekor da seni manzaradan sildi.
+Fitili gördün; beynin kaç komutunu yine yüklemedi.
+Patlamaya yakın durdun; uzak durma fikri senden uzak kaldı.
+TNT patladı, planın da onunla birlikte parçalandı.
+Barutla oynadın; sonunda kendi maceranı havaya uçurdun.
+
+=== End Kristali ===
+Kristale vurdun; End de seni alkışlamadı.
+Kristalin yanında durdun; cam kadar kırılgan olduğunu herkes gördü.
+End Kristali parladı; senin kahramanlık hevesin söndü.
+Kristali koruyacaktın; önce kendini koruyamadın.
+Patlayan kristal görkemliydi; senin sonun yalnızca komikti.
 
 === Yıldırım ===
-Normal yıldırım sandın; yine de yıldırımın normal bir sonucu var.
-Gökyüzü seni seçti ve kararını değiştirmedi.
-Yıldırımın yakına düşeceğini düşündün; bu kez yeterince yakındı.
-Fırtınada metal zırhla dolaştın, gökyüzü bunu not aldı.
-Bir ışık çaktı, ardından maceran sona erdi.
-Yıldırım kısa sürdü; ölüm mesajın daha uzun sürdü.
-Bulutlara meydan okudun, bulutlar cevap verdi.
-Fırtınanın sesini duydun ama uyarıyı dikkate almadın.
-Gökyüzüne baktın, gökyüzü de seni hedef aldı.
-Yıldırımın nadir olması seni güvende yapmadı.
+Bulutlara artistlik yaptın; yıldırım da imzasını attı.
+Yıldırım indi; gururun prizden çekildi.
+Şimşeğin sesini duydun; kaçış fikrin yine geç kaldı.
+Gökyüzü seni seçti; bu kez iltifat değildi.
+Yağmur bekledin, gökten gelen cevap biraz daha sert çıktı.
 
-=== Aşırı Isınmış Fırın ===
-Fırını fazla çalıştırdın; fırın da seni yakıt olarak kullandı.
-Demir eritmeye çalıştın, sonunda kendi canını erittin.
-Fırının ısındığını fark ettin ama çıkış planını soğuk tuttun.
-Eşyalarını pişirmek istedin, fırın önce seni pişirdi.
-Fırının sıcaklığını ölçmedin; fırın senin sıcaklığını ölçtü.
-Yakıtı içine koydun, kendini de sonuçların içine koydun.
-Fırın çalıştı, alarm çalmadı, sen doğrudan ölüm ekranına geçtin.
-Mutfak aleti sandığın şey HELL MOD'da bir tuzağa dönüştü.
-Eritme işlemi başarılıydı; eriyen şey yalnızca maden değildi.
-Fırının başında fazla kaldın ve son yemeğin kendi canın oldu.
+=== Ultra Yıldırım Dalgası ===
+Ultra Yıldırım Dalgası geldi; sıradan yıldırımı bile özledin.
+Dev dalgaya karşı küçük bir plan sundun; planın buhar oldu.
+Yıldırımı büyüttün, aklını küçülttün.
+Gökyüzü bütün enerjisini topladı; sen yine hiçbir şey toplayamadın.
+Ultra dalga indi; maceran yükselmeden kapandı.
 
-=== Oksijen ve Yüksek İrtifa ===
-Yükseklik arttıkça oksijen azaldı; sen yine de aşağı inmeyi düşünmedin.
-Gökyüzüne çıktın ama nefes almayı yanında getirmedin.
-Yüksek irtifada deri kaskın yoktu; mod bunu canınla anlattı.
-Oksijenin bitti, planın bitmedi; sonra planın da bitti.
-Yüksek irtifa manzarasını izlerken nefes barını görmezden geldin.
-Dağın zirvesine çıktın, fakat hayatta kalma planın deniz seviyesinde kaldı.
-Oksijen sistemi seni yavaşça uyardı; sen hızlıca yok oldun.
-Yüksekte kalmak istedin, mod da seni orada bıraktı.
-Nefes almak için aşağı inmen gerekiyordu; sen daha yükseğe çıktın.
-İrtifa arttı, oksijen azaldı ve kararların yine değişmedi.
+=== Ateş ===
+Ateşe yaklaştın; sıcak bir fikir değildi.
+Alevi küçümsedin; alev de seni ciddiye almadı.
+Kıvılcım çıktı, cesaretin hemen içeri kaçtı.
+Ateş seni gördü; kamp ateşi bile senden daha iyi karar verdi.
+Yanıyordun, ama asıl yanan şey itibarındı.
 
-=== Su Altı Vergisi ===
-Suya girdin ve modun su vergisini ödemeyi unuttun.
-Su altında dayanıklılığın azaldı; bunu fark ettiğinde çıkış çok uzaktaydı.
-Boğulmadın, vergi sisteminin yavaş ve kararlı çalışmasına yenildin.
-Su altı güvenli bölge değildi, yalnızca daha yavaş bir tehlikeydi.
-Suya girerken ekipmanının dayanıklılığını değil, manzarayı kontrol ettin.
-Vergi her saniye işlendi; sen çıkış ücretini ödeyemedin.
-Su altında zaman kazandığını sandın, mod senden dayanıklılık aldı.
-Nefesin vardı, ama ekipmanın yoktu.
-Su altı maceran boğulmadan önce ekipmanının tükenmesiyle sona erdi.
-Su vergisi sessizdi; sonuçları hiç sessiz olmadı.
+=== Lava ===
+Lavayı su sandın; Nether bile bu hataya güldü.
+Lava yükseldi, senin aklın hâlâ alçakta kaldı.
+Kızgın sıvıya yaklaştın; sıcak bir vedayı hak ettin.
+Lavadan kaçarken yönünü, sonra da gururunu kaybettin.
+Lava seni sardı; kaçış planın eriyip gitti.
 
-=== Elytra ve Su ===
-Elytra ile suya girdin; kanatların canını koruyacak kadar dayanıklı kalmadı.
-Su altında uçuş planı yaptın, elytra ise bir can puanına kadar dayandı.
-Elytra'nın su altında yok olmayacağını düşündün; mod bunu son anda düzeltti.
-Uçuş ekipmanını su altında test ettin; testin sonucu ölüm oldu.
-Elytra suyu sevmedi, sen de bunun bedelini canınla ödedin.
-Kanatların bir can puanına kadar dayandı; sen o can puanına güvenmemeliydin.
-Suya iniş yaptın, elytra hasar aldı ve kaçış planın su altında kaldı.
-Uçuş için gereken ekipmanı su altında koruyamadın.
-Elytra'nın dayanıklılığı azaldı, senin seçeneklerin de onunla birlikte tükendi.
-Su altında kanatla hayatta kalmayı denedin; mod bunu onaylamadı.
+=== Sıcak Zemin ===
+Yere bastın; zemin seni misafir etmek istemedi.
+Sıcak zemini halı sandın; ayakların bu dekoru beğenmedi.
+Altına bakmadın, üstüne düşecek bir utanç bıraktın.
+Yürüyüş yaptın; yolun en sıcak kısmında kariyerin bitti.
+Zemin kızgındı, sen de nedenini anlamayacak kadar meşguldün.
 
-=== Modlu Kaktüs ===
-Kaktüse dokunmanın kötü fikir olduğunu biliyordun; yine de ikinci kez denedin.
-Kaktüs kısa görünüyordu, ölüm mesajı ise yeterince uzundu.
-Çölde yönünü kaybettin ve sonunda yönünü kaktüs belirledi.
-Kaktüs sessizdi, fakat kararını senden önce verdi.
-Kaktüsle arandaki mesafe azaldı, can barın da aynı şeyi yaptı.
-Çölün en sessiz canlısı, ölümünün en net sebebi oldu.
-Kaktüsün dikenlerini gördün; hasarını görmezden geldin.
-Kaktüse yaklaşırken zırhına güvendin, kaktüs mod kurallarına güvendi.
-Bir kaktüs, bütün hazırlığını birkaç temasla geçersiz kıldı.
-Çöl seni susuz bırakmadı; kaktüs doğrudan canını aldı.
+=== Overworld Su Lavı ===
+Su ile lavı karıştırdın; dünya sana renkli bir veda hazırladı.
+Üst dünyada bile yanlış sıvıyı seçmeyi başardın.
+Lavın su gibi davrandığını sandın; gerçekler yüzüne sıcak geldi.
+Akıntıya kapıldın; aklın zaten kıyıda kalmıştı.
+Dünyanın ortasında kaynayan bir hataya dönüştün.
 
-=== End Boşluğu ===
-End boşluğuna baktın ve boşluk da seni içeri davet etti.
-Bir blok daha koyabilirdin; koymadın.
-End'de zemin aradın, zemin de senden uzak durdu.
-Ejderhadan kurtuldun, ama End'in kendisinden kurtulamadın.
-End taşlarının bittiği yerde umutların da bitti.
-Boşlukta düşerken geri dönüş portalını hatırladın; portal seni duymadı.
-Zeminsiz bir dünyada zemine güvenmeye çalıştın.
-End boşluğu seni acele kararlarının sonsuz tekrarına gönderdi.
-Köprü kurmayı erteledin; boşluk ertelemedi.
-End'de en kısa yolun aşağı doğru olduğunu keşfettin.
-
-=== TNT ve Patlama ===
-TNT'nin fitilini yaktın ve yanında kalmayı strateji sandın.
-Patlayıcıyı dekorasyon sandın; dekorasyon da seni duvara yazdı.
-Patlama için çok fazla özgüven, çok az kaçış mesafesi vardı.
-TNT çalıştı, sen çalışmayı bıraktın.
-Fitili yaktın, mesafeyi unuttun ve patlamayı kişisel olarak deneyimledin.
-TNT'nin menzilini hesapladın; kaçış süresini hesaplamadın.
-Patlama başladı, plan bitti ve bloklar senden daha şanslı çıktı.
-TNT'yi güvenli sandığın yerde çalıştırdın; güvenli yer yokmuş.
-Patlayıcıyı kontrol ettiğini sandın, ama son sözü patlama söyledi.
-Bir düğmeye bastın, bütün dünya cevap verdi; sen veremedin.
-
-=== Düşme ===
-Yüksekten düştün; yer seni bekliyordu, sen de ona doğru geldin.
-Düşüşü kontrol edemedin, yer de kontrolü senden aldı.
-Bir blok daha aşağı indin ve bu kez geri dönüş olmadı.
-Yere yaklaşırken planın vardı; yere çarparken planın kalmadı.
-Manzara güzeldi, iniş biraz fazla kesin oldu.
-Yükseklikle aran iyi değildi; yer bunu kanıtladı.
-Havada süzülmeyi denedin, yerçekimi daha ikna ediciydi.
-Bir sonraki adımın zemin olmalıydı; olmadı.
-Düşüş hasarını hesaplamadın, dünya senin yerine hesapladı.
-Yukarı çıkmak kolaydı, aşağı iniş pahalıya mal oldu.
+=== Oksijen Yüksekliği ===
+Bulutlara çıktın; nefes yerine kibir taşıdın.
+Yüksekte kahraman olacaktın, dağın kenarında dipnot oldun.
+Havayı hafife aldın; ciğerlerin senden daha ciddi bir karar verdi.
+Tepelere tırmandın; aklın aşağıda kaldı.
+Gökyüzüne yaklaştın, yere dönüşün hiç görkemli olmadı.
 
 === Boğulma ===
-Su altında nefesinin bittiğini fark ettiğinde çıkış çok uzaktaydı.
-Yüzeye çıkmaya çalıştın, su seni daha uzun süre tuttu.
-Boğulma planın değildi; ama plan yapmak için de nefesin kalmadı.
-Su sakin görünüyordu, ciğerlerin aynı fikirde değildi.
-Oksijen bitti, yüzme kariyerin de onunla birlikte sona erdi.
-Yüzeye birkaç blok kalmıştı; birkaç blok yeterli olmadı.
-Suya girdin, geri çıkamadın.
-Nefes barını izlemek yerine manzarayı izledin.
-Boğulmayı önlemek için bir kapı aradın; zaman senden önce bitti.
-Su altı maceran, su altında kaldı.
+Suya daldın; yüzme fikri kıyıda beklemeyi seçti.
+Nehir seni taşıdı, sen macerana yön veremedin.
+Suyun içinde panik yaptın; balıklar bile utanıp uzaklaştı.
+Yüzeye bakıp umutlandın; umut senden hızlı davranamadı.
+Boğulurken bile çıkış aramadın; kapı zaten yüzünün önündeydi.
 
-=== Lav ===
-Lavın içine girdin ve bunun sıcak bir hata olduğunu anladın.
-Lav seni yakmadı; kararlarını eritti.
-Nether'da güvenli zemin aradın, lav buldun.
-Lav yavaş görünüyordu, ölümün o kadar yavaş değildi.
-Bir adım daha attın ve lav seni geri göndermedi.
-Lavla arandaki mesafe azaldıkça can barın da azaldı.
-Sıcak bir banyo fikri beklediğinden kötü sonuçlandı.
-Lavın içinden çıkış yolu vardı; sen o yolu bulamadın.
-Nether'ın en parlak gölüne fazla yaklaştın.
-Lav seni gördü, sen de lavı biraz fazla yakından gördün.
+=== Oksijensizlik ===
+Nefes aradın; aklın da seninle birlikte tükendi.
+Havasız kaldın; planın zaten uzun zamandır yaşamıyordu.
+Ciğerlerin yardım istedi, sen yine yanlış düğmeye bastın.
+Nefesin kesildi; bahanen hâlâ kesilmedi.
+Oksijen bitti, şaşırtıcı biçimde sorun yine sen çıktın.
 
-=== Bilinmeyen ===
-Ölüm sebebin bile bu açıklamayı yeterli bulmadı.
-Ne olduğunu bilmiyoruz; ama hayatta olmadığın kesin.
-Dünya seni nasıl öldürdüğünü açıklamaya zahmet etmedi.
-Bu ölüm o kadar garipti ki mod bile kategori bulamadı.
-Bir şey oldu, canın bitti ve kayıt kapandı.
-Ölüm sebebini araştırmak için artık biraz geç.
-Bu kez suçlu belli değil; sonuç fazlasıyla belli.
-Hayatta kalma planın vardı, ölüm sebebin daha yaratıcı çıktı.
-Ne seni öldürdüyse görevini başarıyla tamamladı.
-Mod bunu açıklayamadı; sen de açıklayamazsın.
+=== Donma ===
+Soğuk geldi; cesaretin kış uykusuna yattı.
+Donmadan önce ısınacak bir fikir bulamadın.
+Buz gibi havada bile en soğuk şey kararların oldu.
+Kış seni gördü; mevsim bile bu kadar hazırlıksız değildi.
+Donup kaldın; aslında hareket hâlindeyken de pek ilerlemiyordun.
+
+=== Powder Snow ===
+Powder Snowu yumuşak sandın; karın mizahı sert çıktı.
+Kara bastın, kar seni içine aldı.
+Beyaz manzarada kayboldun; hatan uzaktan bile belli oluyordu.
+Powder Snow seni yuttu; kışın en kolay atıştırmalığı oldun.
+Karın içine gömüldün; yalnızca bahanelerin dışarıda kaldı.
+
+=== Hızlanan Düşüş ===
+Düşüşün hızlandı; planın zaten yerinden kıpırdamıyordu.
+Yukarı çıktın, aşağıya dönüşünü fazla ciddiye almadın.
+Havada süzülecektin; yer seni daha erken çağırdı.
+Sonunu gördün, yine de manzarayı izlemeyi seçtin.
+Hızlı düştün; bari kararlarınla yarışta birinci oldun.
+
+=== Enderman Bloğu ===
+Endermanın taşıdığı parçaya güvendin; parça senden daha kararlı çıktı.
+Endin yabancısı bir şey taşıdı, sen kendi gururunu bile taşıyamadın.
+Küpü incelemeye gittin; kendini inceleme fırsatı bulamadan bittin.
+Endermanın bıraktığı iz, senin bıraktığın izden daha anlamlıydı.
+Taşın yerini merak ettin; kendi yerini bulamadan kayboldun.
+
+=== Düşüş ===
+Yükseğe çıktın; aşağıya inerken aklını yanında getirmedin.
+Düşerken bile manzara izledin; önceliklerin gerçekten kusursuzdu.
+Zemin yaklaştı, senin farkındalığın uzaklaştı.
+Bir adım attın; o adım bütün maceranın özeti oldu.
+Yere indin; kahramanlık planın havada kaldı.
+
+=== Duvara Sıkışma ===
+Duvarla aranda sorun vardı; sen çözüm yerine içine girdin.
+Dar yere girdin, geniş düşünme ihtimalini dışarıda bıraktın.
+Duvar seni tuttu; arkadaşların bile bu kadar sahiplenmemişti.
+Çıkış aradın, duvar senden daha ikna edici çıktı.
+Sıkıştın; hareket alanından önce mantığını kaybetmiştin.
+
+=== Cramming ===
+Kalabalıkta sıkıştın; herkes aynı anda senden uzaklaşmak istedi.
+Yan yana durmayı başaramadın; sonunda herkes seni ezberledi.
+Cramming başladı, senin kişisel alanınla birlikte gururun da kapandı.
+Çok kişi arasında kaldın; en gereksiz kişi yine sen oldun.
+Kalabalık seni sardı; kaçış planın toplu taşımaya dönüştü.
+
+=== Void ===
+Boşluğa baktın; boşluk da sana geri bakıp güldü.
+Aşağıda hiçbir şey yoktu, yukarıda da iyi bir plan yoktu.
+Void seni aldı; dünya bile dosyanı kapattı.
+Boşluğa düştün; kariyerin zaten oraya gidiyordu.
+Endin son manzarasını gördün; biletin tek yönlüymüş.
+
+=== Dünya Sınırı ===
+Dünyanın ucuna gittin; aklının sınırına çok daha önce varmıştın.
+Sınırı görünce durmadın; durmak zaten güçlü yanın değildi.
+Dünya bitti, senin bahanen bitmedi.
+Haritanın sonuna geldin; maceranın da sonuna geldin.
+Sınır seni durdurdu; keşke daha önce bir şey durdursaydı.
+
+=== Falling Block ===
+Yukarı baktın; aşağıdan gelen sonucun altında kaldın.
+Düşen şeyi gördün, yine de beklemeyi seçtin.
+Gökyüzünden inen parça seni planından çıkardı.
+Tavanın şakası ağırdı; senin dikkatin hafif kaldı.
+Üstüne geleni fark ettin; kaçış fikrin yine toplantıya gelmedi.
+
+=== Örs ===
+Örsün altına girdin; demir bile bu fikre şaşırdı.
+Tamir yapacaktın, kendini tamir edilemez hâle getirdin.
+Örs düştü; gururun ondan önce yere çakılmıştı.
+Demirden bir ders aldın; keşke derse zamanında girseydin.
+Örs seni ezdi; eşya onarımından önce oyuncu onarımı gerekti.
+
+=== Kaktüs ===
+Kaktüsü dekor sandın; dekor seni manzaradan çıkardı.
+Dikenleri gördün, yine de yaklaşmayı seçtin.
+Çölde en sivri fikir seninki çıktı.
+Kaktüs kıpırdamadı; sen kendi ayağınla finale yürüdün.
+Bir bitkiye yenildin; bahçıvanlar bu hikâyeyi yıllarca anlatacak.
+
+=== Berry Bush ===
+Berry Bushu atıştırmalık sandın; çalının mizahı dikenli çıktı.
+Tatlı meyve aradın, ekşi bir veda buldun.
+Çalıya daldın; çıkarken yalnızca gururun takılı kaldı.
+Berry Bush seni görünce reçel değil, komedi hazırladı.
+Küçük bir çalıya yenildin; orman bunu sessizce kutladı.
+
+=== Stalagmite ===
+Mağaranın sivri taşını görmedin; zemin seni gördü.
+Stalagmiteın üstüne düştün; iniş planın fazla yaratıcıydı.
+Yer altına indin, çıkışını sivri bir fikir karşıladı.
+Taş yerinde duruyordu; sen ona gitmek için özel çaba harcadın.
+Mağara seni saklamadı; sivri taş seni hemen geri gönderdi.
+
+=== Zehir ===
+Zehir seni görünce işini kolay sandı.
+Yeşil sıvıyı küçümsedin; yüzündeki renkler değişti.
+Zehir geldi, cesaretin sessizce odadan çıktı.
+Panzehir aradın; akıl da yanında olsaydı daha kolay olurdu.
+Zehirlenmek için iksir gerekmedi; kötü kararların yeterliydi.
+
+=== Wither Laneti ===
+Siyah kalpler belirdi; savunman da siyah bir mizaha dönüştü.
+Witherın gölgesi üstüne düştü; gururun altında kaldı.
+Kara lanet geldi; senin şansın çoktan istifa etmişti.
+Wither adını duydun; kaçış fikrini yine yanlış anladın.
+Bu lanet seni buldu; saklanma yeteneğin zaten şehir efsanesiydi.
+
+=== Sonic Boom ===
+Sonic Boom yankılandı; senin bütün büyük lafların sustu.
+Duvarın arkasına kaçtın; ses seni orada da rezil etti.
+Kulakların duymadı; Warden senin yerine anladı.
+Gürültü geldi, cesaretin sessiz moda geçti.
+Sonic Boom seni buldu; yankısı senden daha uzun yaşadı.
+
+=== Açlık ===
+Açlığı küçümsedin; miden senden daha dürüst çıktı.
+Yemek aradın; en son kendi kararlarını kemirdin.
+Karnın guruldadı, planın da aynı sesle çöktü.
+Aç kaldın; envanterin kadar fikrin de boştu.
+Yemek bulamadın; çünkü bütün enerjini yanlış kararlara harcadın.
+
+=== Aşırı Isınmış Fırın ===
+Fırını fazla çalıştırdın; fırın seni yakıt olarak kullandı.
+Demir eritmeye çalıştın; sonunda kendi gururunu erittin.
+Fırının başında fazla kaldın; son yemeğin kötü kararların oldu.
+Fırın patladı; mutfaktan oyuncu tarifi çıktı.
+Sıcaklık yükseldi, senin aklın yine aynı yerde kaldı.
+
+=== Çıplak El ===
+Elinde eşya yokken saldırdın; yumruğun senden daha şaşkın çıktı.
+Silahsız geldin; cesaretin de yanında ekipman getirmemişti.
+Yumrukla çözmeye çalıştın, sorun seni çözdü.
+Envanter boştu; akıl da yanında yoktu.
+Çıplak elle kahraman olacaktın; komedi karakterine dönüştün.
+
+=== Oyuncu ===
+Başka bir oyuncuya güvendin; o da bu hatanı ödülsüz bırakmadı.
+Rakibin seni görünce düello değil, kolay iş gördü.
+Oyuncuya meydan okudun; meydan senin mezar taşın gibi kaldı.
+Karşındaki plan yaptı, sen sadece ortaya çıktın.
+Oyuncu seni yendi; en azından yenilgin insan eliyle hazırlanmıştı.
+
+=== Oyuncu Mermisi ===
+Başka oyuncunun oku seni buldu; saklanma fikrin yine senden hızlı değildi.
+Rakibin mermiyi gönderdi, sen de gururunu karşılamaya yolladın.
+Uçan bir parçaya yenildin; nişancı senden daha iyi bir hikâye yazdı.
+Mermi geldi, senin bütün savunma lafların kayboldu.
+Oyuncu ateş etti; sen de başarıyla komik bir anıya dönüştün.
+
+=== Genel Canlı ===
+Ne olduğunu anlayamadığın canlı, seni anlamaya bile çalışmadı.
+Karşındaki canlıydı; yine de senden daha canlı bir planı vardı.
+Adını bilmediğin rakibe yenildin; araştırma için artık biraz geç.
+Canlı seni gördü, sen de kötü kararlarının sonuçlarını gördün.
+Doğanın karşısına çıktın; doğa seni geri iade etti.
+
+=== Genel Mermi ===
+Kaynağı görünmeyen mermi geldi; senin bahanen yine görünür kaldı.
+Havada uçan bir şeye yenildin; gururun yerde kaldı.
+Mermi yolunu buldu, sen kendi yolunu bulamadın.
+Bir şey sana doğru geldi; sen de yanlış zamanda doğru yerde durdun.
+Mermi geçti; senden geriye yalnızca kötü bir anı kaldı.

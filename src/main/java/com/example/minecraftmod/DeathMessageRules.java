@@ -92,71 +92,145 @@ public final class DeathMessageRules {
     }
 
     private static String categoryFor(DamageSource damageSource) {
-        AbstractSkeleton skeleton;
-        if (damageSource.is(DamageTypes.CACTUS)) {
-            return "Modlu Kakt\u00fcs";
-        }
-        if (damageSource.is(DamageTypes.LAVA)) {
-            return "Lav";
-        }
         if (damageSource.is(DamageTypes.LIGHTNING_BOLT)) {
-            LightningBolt bolt;
             Entity source = damageSource.getEntity();
-            return source instanceof LightningBolt && (bolt = (LightningBolt)source).entityTags().contains("minecraftmod_ultra_thunder") ? "Ultra Y\u0131ld\u0131r\u0131m Dalgas\u0131" : "Y\u0131ld\u0131r\u0131m";
+            if (source instanceof LightningBolt bolt && bolt.entityTags().contains("minecraftmod_ultra_thunder")) {
+                return "Ultra Y\u0131ld\u0131r\u0131m Dalgas\u0131";
+            }
+            return "Y\u0131ld\u0131r\u0131m";
         }
-        if (damageSource.is(DamageTypes.FALL)) {
-            return "D\u00fc\u015fme";
+
+        String damageTypeCategory = switch (damageSource.getMsgId()) {
+            case "cactus" -> "Kakt\u00fcs";
+            case "lava" -> "Lava";
+            case "fall", "fly_into_wall" -> "D\u00fc\u015f\u00fc\u015f";
+            case "drown" -> "Bo\u011fulma";
+            case "oxygen_deprivation" -> "Oksijensizlik";
+            case "freeze" -> "Donma";
+            case "hot_floor" -> "S\u0131cak Zemin";
+            case "sweet_berry_bush" -> "Berry Bush";
+            case "stalagmite" -> "Stalagmite";
+            case "sonic_boom" -> "Sonic Boom";
+            case "cramming" -> "Cramming";
+            case "in_wall" -> "Duvara S\u0131k\u0131\u015fma";
+            case "falling_block" -> "Falling Block";
+            case "anvil", "falling_anvil" -> "\u00d6rs";
+            case "out_of_world" -> "Void";
+            case "world_border" -> "D\u00fcnya S\u0131n\u0131r\u0131";
+            case "starve" -> "A\u00e7l\u0131k";
+            case "magic", "indirect_magic" -> "B\u00fcy\u00fc";
+            default -> null;
+        };
+        if (damageTypeCategory != null) {
+            return damageTypeCategory;
         }
-        if (damageSource.is(DamageTypes.DROWN)) {
-            return "Bo\u011fulma";
-        }
-        if (damageSource.is(DamageTypeTags.IS_EXPLOSION)) {
-            return "TNT ve Patlama";
-        }
-        if (damageSource.is(DamageTypes.IN_WALL)) {
-            return "S\u0131k\u0131\u015fma";
-        }
-        if (damageSource.is(DamageTypes.FLY_INTO_WALL)) {
-            return "D\u00fc\u015fme";
-        }
-        if (damageSource.is(DamageTypes.MAGIC) || damageSource.is(DamageTypes.INDIRECT_MAGIC)) {
-            return "Zehir";
-        }
-        if (damageSource.is(OxygenDamageTypes.OXYGEN_DEPRIVATION)) {
-            return "Oksijen ve Y\u00fcksek \u0130rtifa";
-        }
-        if (damageSource.is(DamageTypes.FREEZE)) {
-            return "Donma";
-        }
-        Entity source = damageSource.getEntity();
-        if (source instanceof SnowGolem) {
-            return "Kardan Golem";
-        }
-        if (source instanceof AbstractSkeleton && (skeleton = (AbstractSkeleton)source).entityTags().stream().anyMatch(tag -> tag.equals("minecraftmod_skeleton_leader"))) {
+
+        Entity directEntity = damageSource.getDirectEntity();
+        if (directEntity instanceof AbstractSkeleton skeleton
+                && skeleton.entityTags().contains("minecraftmod_skeleton_leader")) {
             return "Lider \u0130skelet";
         }
-        if (source instanceof Spider) {
-            return "\u00d6r\u00fcmcek";
+        if (directEntity != null && FishingRules.isFishingTrident(directEntity)) {
+            return "Bal\u0131k\u00e7\u0131 Tridenti";
         }
-        if (source instanceof Phantom) {
-            return "Phantom";
+        String directCategory = categoryForEntity(directEntity);
+        if (directCategory != null) {
+            return directCategory;
         }
-        if (source instanceof Zombie) {
-            return "Zombi";
+        String sourceCategory = categoryForEntity(damageSource.getEntity());
+        if (sourceCategory != null) {
+            return sourceCategory;
         }
-        if (source instanceof Creeper) {
-            return "Patlama";
-        }
-        if (source instanceof Monster) {
-            return "Genel Mob";
-        }
-        if (damageSource.is(DamageTypes.STARVE)) {
-            return "A\u00e7l\u0131k";
+        if (damageSource.is(DamageTypeTags.IS_EXPLOSION)) {
+            return "TNT";
         }
         if (FireRules.isFireDamage(damageSource)) {
             return "Ate\u015f";
         }
-        return "Bilinmeyen";
+        return "Genel Canl\u0131";
+    }
+
+    private static String categoryForEntity(Entity entity) {
+        if (entity == null) {
+            return null;
+        }
+        String descriptionId = entity.getType().getDescriptionId();
+        int separator = descriptionId.lastIndexOf('.');
+        String typeId = separator >= 0 ? descriptionId.substring(separator + 1) : descriptionId;
+        return switch (typeId) {
+            case "cow" -> "\u0130nek";
+            case "pig" -> "Domuz";
+            case "sheep" -> "Koyun";
+            case "chicken" -> "Tavuk";
+            case "horse" -> "At";
+            case "donkey" -> "E\u015fek";
+            case "mule" -> "Kat\u0131r";
+            case "wolf" -> "Kurt";
+            case "goat" -> "Ke\u00e7i";
+            case "bee" -> "Ar\u0131";
+            case "panda" -> "Panda";
+            case "polar_bear" -> "Kutup Ay\u0131s\u0131";
+            case "llama" -> "Llama";
+            case "hoglin" -> "Hoglin";
+            case "zoglin" -> "Zoglin";
+            case "piglin", "piglin_brute" -> "Piglin";
+            case "zombie" -> "Zombi";
+            case "zombie_villager" -> "Zombi K\u00f6yl\u00fcs\u00fc";
+            case "husk" -> "Husk";
+            case "drowned" -> "Bo\u011fulmu\u015f";
+            case "skeleton" -> "\u0130skelet";
+            case "stray" -> "Stray";
+            case "bogged" -> "Bogged";
+            case "wither_skeleton" -> "Wither Skeleton";
+            case "creeper" -> "Creeper";
+            case "spider" -> "\u00d6r\u00fcmcek";
+            case "cave_spider" -> "Ma\u011fara \u00d6r\u00fcmce\u011fi";
+            case "enderman" -> "Enderman";
+            case "endermite" -> "Endermite";
+            case "silverfish" -> "Silverfish";
+            case "blaze" -> "Blaze";
+            case "ghast" -> "Ghast";
+            case "magma_cube" -> "Magma Cube";
+            case "slime" -> "Slime";
+            case "phantom" -> "Phantom";
+            case "guardian" -> "Guardian";
+            case "elder_guardian" -> "Elder Guardian";
+            case "shulker" -> "Shulker";
+            case "witch" -> "Witch";
+            case "evoker" -> "Evoker";
+            case "vex" -> "Vex";
+            case "pillager" -> "Pillager";
+            case "vindicator" -> "Vindicator";
+            case "ravager" -> "Ravager";
+            case "warden" -> "Warden";
+            case "breeze" -> "Breeze";
+            case "creaking" -> "Creaking";
+            case "rabbit" -> "Katil Tav\u015fan";
+            case "wither" -> "Wither";
+            case "ender_dragon" -> "Ender Dragon";
+            case "iron_golem" -> "Iron Golem";
+            case "snow_golem" -> "Snow Golem";
+            case "skeleton_horse" -> "Skeleton Horse";
+            case "zombie_horse" -> "Zombie Horse";
+            case "arrow" -> "Ok";
+            case "spectral_arrow" -> "Spectral Arrow";
+            case "trident" -> "Trident";
+            case "fishing_bobber", "fishing_hook" -> "Bal\u0131k\u00e7\u0131 Tridenti";
+            case "llama_spit" -> "Lama T\u00fck\u00fcr\u00fc";
+            case "small_fireball", "fireball" -> "Ate\u015f Topu";
+            case "dragon_fireball" -> "Dragon Fireball";
+            case "wither_skull" -> "Wither Skull";
+            case "shulker_bullet" -> "Shulker Bullet";
+            case "wind_charge", "breeze_wind_charge" -> "Wind Charge";
+            case "snowball" -> "Snowball";
+            case "firework_rocket" -> "Havai Fi\u015fek";
+            case "tnt" -> "TNT";
+            case "end_crystal" -> "End Kristali";
+            case "area_effect_cloud" -> "\u0130ksir";
+            case "evoker_fangs" -> "B\u00fcy\u00fc";
+            case "player" -> "Oyuncu";
+            default -> null;
+        };
     }
 
     /*

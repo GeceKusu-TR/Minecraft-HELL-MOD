@@ -18,6 +18,7 @@ public class TitleScreenMixin {
 		)
 	)
 	private void minecraftmod$renderCustomSplash(SplashRenderer splashRenderer, GuiGraphicsExtractor guiGraphics, int width, Font font, float alpha) {
-		// Intentionally left blank so the splash area stays empty.
+		// Source-only note from the user; intentionally never rendered in game:
+		// "Evet o sayıdan nefret ediyorum. Genellikle o sayı benim uğursuz sayım oluyor.. neden hala buradasın?"
 	}
 }

@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "minecraftmod:font/replacement_symbol.png",
+      "height": 16,
+      "ascent": 14,
+      "chars": ["⛧"]
+    }
+  ]
+}

@@ -3,6 +3,9 @@ package com.example.minecraftmod.mixin;
 import com.example.minecraftmod.VillagerCombatRules;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.raid.Raid;
+import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,18 +24,24 @@ public abstract class VillagerCombatMixin {
 		Villager villager = (Villager)(Object)this;
 		VillagerCombatRules.armVillager(villager, serverLevel);
 
-		Player target = VillagerCombatRules.findVisiblePlayer(serverLevel, villager);
-		if (target == null) {
-			if (minecraftmod$tridentCooldown > 0) {
-				minecraftmod$tridentCooldown--;
-			}
+		Raid raid = VillagerCombatRules.findActiveRaid(serverLevel, villager);
+		if (raid != null && raid.isActive()) {
+			Raider raider = VillagerCombatRules.findVisibleRaidTarget(serverLevel, villager, raid);
+			minecraftmod$attackTarget(serverLevel, villager, raider);
 			return;
 		}
 
+		Player target = VillagerCombatRules.findVisiblePlayer(serverLevel, villager);
+		minecraftmod$attackTarget(serverLevel, villager, target);
+	}
+
+	private void minecraftmod$attackTarget(ServerLevel serverLevel, Villager villager, LivingEntity target) {
 		villager.setTarget(target);
 
-		if (minecraftmod$tridentCooldown > 0) {
-			minecraftmod$tridentCooldown--;
+		if (target == null || minecraftmod$tridentCooldown > 0) {
+			if (minecraftmod$tridentCooldown > 0) {
+				minecraftmod$tridentCooldown--;
+			}
 			return;
 		}
 

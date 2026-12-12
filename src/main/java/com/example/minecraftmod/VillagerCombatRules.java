@@ -8,8 +8,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.raid.Raid;
+import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -22,6 +26,7 @@ import java.util.List;
 public final class VillagerCombatRules {
 	private static final double VISIBLE_PLAYER_RANGE = 20.0D;
 	private static final double WITNESS_RANGE = 24.0D;
+	private static final double RAID_TARGET_RANGE = 32.0D;
 	private static final float TRIDENT_SPEED = 2.0F;
 	private static final float TRIDENT_INACCURACY = 0.0F;
 
@@ -51,15 +56,46 @@ public final class VillagerCombatRules {
 	}
 
 	public static Player findVisiblePlayer(ServerLevel serverLevel, Villager villager) {
-		Player player = serverLevel.getNearestPlayer(villager, DifficultyScalingRules.more(VISIBLE_PLAYER_RANGE));
-		if (player == null || !villager.hasLineOfSight(player)) {
-			return null;
-		}
+		double range = DifficultyScalingRules.more(VISIBLE_PLAYER_RANGE);
+		double nearestDistance = range * range;
+		Player nearest = null;
+		for (var player : serverLevel.players()) {
+			if (!player.isAlive() || player.isSpectator() || player.hasEffect(MobEffects.HERO_OF_THE_VILLAGE) || !villager.hasLineOfSight(player)) {
+				continue;
+			}
 
-		return player;
+			double distance = villager.distanceToSqr(player);
+			if (distance < nearestDistance) {
+				nearest = player;
+				nearestDistance = distance;
+			}
+		}
+		return nearest;
 	}
 
-	public static void throwTrident(ServerLevel serverLevel, Villager villager, Player target) {
+	public static Raid findActiveRaid(ServerLevel serverLevel, Villager villager) {
+		return serverLevel.getRaids().getNearbyRaid(villager.blockPosition(), Raid.VALID_RAID_RADIUS_SQR);
+	}
+
+	public static Raider findVisibleRaidTarget(ServerLevel serverLevel, Villager villager, Raid raid) {
+		double range = DifficultyScalingRules.more(RAID_TARGET_RANGE);
+		double nearestDistance = range * range;
+		Raider nearest = null;
+		for (Raider raider : raid.getAllRaiders()) {
+			if (!raider.isAlive() || raider.isRemoved() || raider.isCelebrating() || !villager.hasLineOfSight(raider)) {
+				continue;
+			}
+
+			double distance = villager.distanceToSqr(raider);
+			if (distance < nearestDistance) {
+				nearest = raider;
+				nearestDistance = distance;
+			}
+		}
+		return nearest;
+	}
+
+	public static void throwTrident(ServerLevel serverLevel, Villager villager, LivingEntity target) {
 		ItemStack projectileStack = villager.getMainHandItem().copy();
 		ThrownTrident trident = new ThrownTrident(serverLevel, villager, projectileStack);
 		Vec3 origin = villager.getEyePosition();
