@@ -73,6 +73,10 @@ Başarılı mod jar dosyası `build/libs/minecraftmod-<sürüm>.jar` konumundad�
 - Build bozulduysa `./gradlew.bat clean build` ile yeniden deneyin. Ayrıntılı log `run/logs/latest.log` altında bulunur.
 - Dedicated server'da istemci bağlanamıyorsa iki tarafta da Minecraft sürümünün ve mod jar checksum'ının aynı olduğunu doğrulayın.
 - Audit sırasında hata oluşursa önce `run/logs/latest.log` ve `build/audit/` altındaki çıktıları inceleyin. Audit'in başarılı olması, her oynanış senaryosunun manuel olarak test edildiği anlamına gelmez.
+- 
+## Bedrock
+
+Bedrock sürüm desteği sona erdi. En iyi deneyim için lütfen Java sürümünü deneyiniz.
 
 ## Katkı
 
