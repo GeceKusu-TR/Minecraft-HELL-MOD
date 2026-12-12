@@ -62,6 +62,7 @@
 		"FishingTridentMixin",
 		"FillCommandMixin",
 		"FoodDataMixin",
+		"PlayerSprintMixin",
 		"InventoryGrassCurseDeathMixin",
 		"PlayerGrassCurseDropMixin",
 		"ServerPlayerOxygenMixin",
