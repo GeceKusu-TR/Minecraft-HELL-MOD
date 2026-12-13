@@ -1,0 +1,63 @@
+name: Publish Java release
+
+on:
+  push:
+    tags:
+      - '[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build, attest, and publish release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Java 25
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+          cache: gradle
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@7ca78c16c887dc6c5f36fd6d0cb0f5c23d940e69 # v6
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: Build and test
+        run: ./gradlew clean build
+      - name: Run Fabric server audit
+        run: ./gradlew -I tools/bug-audit.init.gradle runServer
+      - name: Select distributable mod JAR
+        id: jar
+        shell: bash
+        run: |
+          jar_path="$(find build/libs -maxdepth 1 -type f -name 'minecraftmod-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -print -quit)"
+          test -n "$jar_path"
+          echo "path=$jar_path" >> "$GITHUB_OUTPUT"
+      - name: Attest release JAR provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: ${{ steps.jar.outputs.path }}
+      - name: Create draft release with built JAR
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: ${{ steps.jar.outputs.path }}
+          draft: true
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+      - name: Publish release after all assets are attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false
