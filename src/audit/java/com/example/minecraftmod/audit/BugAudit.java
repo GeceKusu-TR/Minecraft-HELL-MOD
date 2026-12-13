@@ -5,8 +5,8 @@ import com.example.minecraftmod.GrassCurseRules;
 import com.example.minecraftmod.PerformanceRules;
 import com.example.minecraftmod.WitherRules;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.Bootstrap;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
@@ -16,13 +16,8 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 public final class BugAudit implements ModInitializer {
     @Override
     public void onInitialize() {
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-            try {
-                runAudit();
-            } finally {
-                server.halt(false);
-            }
-        });
+        Bootstrap.bootStrap();
+        runAudit();
     }
 
     private void runAudit() {
