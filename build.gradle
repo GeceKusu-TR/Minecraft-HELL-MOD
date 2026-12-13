@@ -107,14 +107,18 @@ publishing {
 	publications {
 		create("mavenJava", MavenPublication) {
 			from components.java
+			artifactId = "minecraft-hell-mod"
 		}
 	}
 
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
 	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
+		maven {
+			name = "GitHubPackages"
+			url = uri("https://maven.pkg.github.com/GeceKusu-TR/Minecraft-HELL-MOD")
+			credentials {
+				username = System.getenv("GITHUB_ACTOR") ?: ""
+				password = System.getenv("GITHUB_TOKEN") ?: ""
+			}
+		}
 	}
 }
