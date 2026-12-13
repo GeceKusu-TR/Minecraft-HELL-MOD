@@ -5,26 +5,22 @@ import com.example.minecraftmod.GrassCurseRules;
 import com.example.minecraftmod.PerformanceRules;
 import com.example.minecraftmod.WitherRules;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 
 public final class BugAudit implements ModInitializer {
     @Override
     public void onInitialize() {
-        bindComponentsIfNeeded(Items.GRASS_BLOCK);
-        runAudit();
-    }
-
-    private static void bindComponentsIfNeeded(Item item) {
-        var holder = item.builtInRegistryHolder();
-        if (!holder.areComponentsBound()) {
-            holder.bindComponents(item.components());
+        var grassHolder = Items.GRASS_BLOCK.builtInRegistryHolder();
+        if (!grassHolder.areComponentsBound()) {
+            grassHolder.bindComponents(DataComponentMap.EMPTY);
         }
+        runAudit();
     }
 
     private void runAudit() {
