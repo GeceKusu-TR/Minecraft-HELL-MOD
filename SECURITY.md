@@ -1,19 +1,15 @@
-# Güvenlik politikası
+# Security Policy
 
-## Desteklenen sürümler
+## Supported versions
 
-Güvenlik düzeltmeleri aşağıdaki sürüm hattı için değerlendirilir:
+Security fixes are evaluated for the latest stable release and the `main` branch. Older releases are unsupported.
 
-| Sürüm hattı | Durum |
-| --- | --- |
-| `main` | Destekleniyor |
-| En son kararlı yayın | Destekleniyor |
-| Daha eski yayınlar | Desteklenmiyor |
+## Reporting a vulnerability
 
-## Güvenlik açığı bildirimi
+Report suspected security vulnerabilities through [GitHub private vulnerability reporting](https://github.com/GeceKusu-TR/Minecraft-HELL-MOD/security/advisories/new). Do not publish an issue or exploit details before the maintainer has had a chance to investigate.
 
-Güvenlik açıklarını herkese açık issue olarak açmayın. GitHub deposunun **Security** sekmesindeki **Report a vulnerability** seçeneğiyle özel bildirim gönderin.
+Include the affected version, impact, reproduction steps, and any suggested fix. The maintainer will acknowledge reports within 5 business days where possible and will provide an update at least every 14 days while the report is being investigated.
 
-Özel bildirim kullanılamıyorsa, ayrıntıları herkese açık hale getirmeden önce depo sahibine GitHub üzerinden ulaşın. Bildirimde etkilenen sürümü, yeniden üretme adımlarını, etkiyi ve mümkünse düzeltme önerisini paylaşın.
+## Fixes and coordinated disclosure
 
-Bildirimler doğrulanır, etkilenen sürümler ve düzeltme planı belirlendikten sonra uygun bir düzeltme yayınlanır. Bilgileri sorumlu açıklama süreci tamamlanmadan kamuya açmayın.
+The maintainer will assess severity, prepare a fix, and coordinate disclosure with the reporter. The target is to release a fix within 90 days after a vulnerability is confirmed. If a fix is not ready by then, the maintainer and reporter will agree on a revised disclosure date and interim guidance. Do not disclose unpatched vulnerability details publicly without coordination.
