@@ -1,10 +1,11 @@
 package com.example.minecraftmod.audit;
 
-import com.example.minecraftmod.GrassCurseRules;
 import com.example.minecraftmod.DifficultyScalingRules;
+import com.example.minecraftmod.GrassCurseRules;
 import com.example.minecraftmod.PerformanceRules;
 import com.example.minecraftmod.WitherRules;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -15,6 +16,14 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 public final class BugAudit implements ModInitializer {
     @Override
     public void onInitialize() {
+        var grassHolder = Items.GRASS_BLOCK.builtInRegistryHolder();
+        if (!grassHolder.areComponentsBound()) {
+            grassHolder.bindComponents(DataComponentMap.EMPTY);
+        }
+        runAudit();
+    }
+
+    private void runAudit() {
         MixinEnvironment.getCurrentEnvironment().audit();
         try {
             var setTicks = GrassCurseRules.class.getDeclaredMethod("setRemainingTicks", ItemStack.class, int.class);
