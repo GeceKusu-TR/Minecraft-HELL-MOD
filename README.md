@@ -82,6 +82,15 @@ Bedrock sürüm desteği sona erdi. En iyi deneyim için lütfen Java sürümün
 
 Kod veya dokümantasyon katkısı göndermeden önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını okuyun. Hata bildirimleri ve özellik önerileri için GitHub issue şablonlarını kullanın.
 
+## Maven package for automated builds
+
+Release tags publish the mod as a Maven package to GitHub Packages.
+
+- Repository: `https://maven.pkg.github.com/GeceKusu-TR/Minecraft-HELL-MOD`
+- Coordinate: `com.gecekusu.hellmod:minecraft-hell-mod:<version>`
+
+The GitHub Packages Maven registry requires a classic personal access token with `read:packages` to download packages, including public ones. For a direct game installation, use the release JAR described above.
+
 ## Lisans
 
 Bu proje [CC0 1.0](LICENSE) altında yayımlanır.
