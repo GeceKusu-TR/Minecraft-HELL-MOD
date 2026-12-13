@@ -13,7 +13,7 @@ Minecraft 26.4 için Fabric modudur. Mod; hayatta kalma deneyimini zorlaştıran
 - Fabric API `0.169.2+26.4` veya üzeri
 - Fabric mod yükleyicisi kullanan istemci ve sunucu
 
-İstemci ve sunucuda aynı Minecraft, Fabric Loader, Fabric API ve mod sürümlerini kullanın. Daha eski Minecraft sürümleri bu proje tarafından desteklenmez.
+İstemci ve sunucuda aynı Minecraft, Fabric Loader, Fabric API ve mod sürümlerini kullanın. Daha eski Minecraft sürümleri (sadece şuan 26.4 sürümü desteklenmektedir) bu proje tarafından desteklenmez.
 
 ## Kurulum
 
