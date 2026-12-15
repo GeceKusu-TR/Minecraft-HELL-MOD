@@ -33,11 +33,6 @@ public abstract class DeathScreenMixin extends Screen {
 		}
 	}
 
-	@Inject(method = "removed", at = @At("TAIL"))
-	private void minecraftmod$clearDeathMessageWhenScreenCloses(CallbackInfo ci) {
-		DeathMessageHudState.clear();
-	}
-
 	@Inject(method = "extractRenderState", at = @At("TAIL"))
 	private void minecraftmod$renderDeathMessage(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
 		Component message = DeathMessageHudState.message();

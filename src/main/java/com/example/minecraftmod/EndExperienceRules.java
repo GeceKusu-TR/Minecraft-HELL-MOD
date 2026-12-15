@@ -16,12 +16,19 @@ import net.minecraft.world.level.portal.TeleportTransition;
 public final class EndExperienceRules {
 	private static final Map<UUID, PendingTeleport> PENDING_TELEPORTS = new ConcurrentHashMap<>();
 	private static final Set<UUID> TELEPORTING_NOW = ConcurrentHashMap.newKeySet();
-	private static final String[] LOADING_MESSAGES = {
-		"The End y\u00fckleniyor...",
+	private static final String[] LOADING_MESSAGES_TR = {
+		"The End yükleniyor...",
 		"Shader'lar derleniyor...",
-		"Enderman'lar haz\u0131rlan\u0131yor...",
-		"Ejderha uyand\u0131r\u0131l\u0131yor...",
+		"Enderman'lar hazırlanıyor...",
+		"Ejderha uyandırılıyor...",
 		"Gereksiz bekleme ekleniyor..."
+	};
+	private static final String[] LOADING_MESSAGES_EN = {
+		"Loading The End...",
+		"Compiling shaders...",
+		"Preparing Endermen...",
+		"Waking the Dragon...",
+		"Adding unnecessary waiting..."
 	};
 
 	private EndExperienceRules() {
@@ -45,7 +52,7 @@ public final class EndExperienceRules {
 			player.getYRot(),
 			player.getXRot()
 		));
-		sendTitle(player, LOADING_MESSAGES[0]);
+		sendTitle(player, loadingMessages(player)[0]);
 		return true;
 	}
 
@@ -64,13 +71,14 @@ public final class EndExperienceRules {
 		player.syncVelocity = true;
 
 			pending.age++;
-			int index = Math.min(LOADING_MESSAGES.length - 1, pending.age / 35);
+			String[] loadingMessages = loadingMessages(player);
+			int index = Math.min(loadingMessages.length - 1, pending.age / 35);
 			if (index != pending.lastMessage) {
 				pending.lastMessage = index;
-				sendTitle(player, LOADING_MESSAGES[index]);
+				sendTitle(player, loadingMessages[index]);
 			}
 
-			if (pending.age >= 35 * LOADING_MESSAGES.length) {
+			if (pending.age >= 35 * loadingMessages.length) {
 				PENDING_TELEPORTS.remove(player.getUUID());
 				TELEPORTING_NOW.add(player.getUUID());
 				player.teleport(pending.transition);
@@ -89,6 +97,10 @@ public final class EndExperienceRules {
 	private static void sendTitle(ServerPlayer player, String text) {
 		player.connection.send(new ClientboundSetTitlesAnimationPacket(5, 30, 5));
 		player.connection.send(new ClientboundSetTitleTextPacket(Component.literal(text)));
+	}
+
+	private static String[] loadingMessages(ServerPlayer player) {
+		return LocalizedText.isEnglish(player) ? LOADING_MESSAGES_EN : LOADING_MESSAGES_TR;
 	}
 
 	private static final class PendingTeleport {

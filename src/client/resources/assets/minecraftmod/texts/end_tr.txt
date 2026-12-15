@@ -1,0 +1,16 @@
+§aVay vay vay... Kimleri görüyorum? PLAYERNAME?
+§a...
+§a...
+
+§aİşsiz misin?
+
+§aBu modu bitirmemen için tasarladım.
+§aAma nasıl yaptın bunu?
+§aPLAYERNAME... Bir §cödülü §ahak ediyorsun.
+§a...
+§a...
+
+§aHer neyse, PLAYERNAME...
+§aOyunu [OYUN BİTİRME SÜRESİ] içinde bitirdin ve oyun sırasında [ÖLME SAYISI] kez öldün.
+§aBir dahaki oyun daha zor olacak.
+§aÇimene dokunmalısın.

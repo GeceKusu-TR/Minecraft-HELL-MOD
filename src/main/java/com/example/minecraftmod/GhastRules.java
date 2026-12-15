@@ -23,6 +23,8 @@ public final class GhastRules {
 	private static final int OVERWORLD_SPAWN_RADIUS = 48;
 	private static final int OVERWORLD_TARGET_RADIUS = 96;
 	private static final int MAX_GHASTS_NEAR_PLAYER = 3;
+	private static final double GHAST_LIMIT_RADIUS = 1000.0D;
+	private static final double GHAST_LIMIT_RADIUS_SQR = GHAST_LIMIT_RADIUS * GHAST_LIMIT_RADIUS;
 	private static final int SPAWN_ATTEMPTS = 12;
 
 	private GhastRules() {
@@ -137,8 +139,9 @@ public final class GhastRules {
 	}
 
 	private static int nearbyGhastCount(ServerLevel level, ServerPlayer player) {
-			AABB area = player.getBoundingBox().inflate(DifficultyScalingRules.more(OVERWORLD_SPAWN_RADIUS));
-		List<Ghast> ghasts = level.getEntities(ModEntityTypes.GHAST, area, ghast -> ghast.isAlive());
+		AABB area = player.getBoundingBox().inflate(GHAST_LIMIT_RADIUS);
+		List<Ghast> ghasts = level.getEntities(ModEntityTypes.GHAST, area,
+				ghast -> ghast.isAlive() && ghast.distanceToSqr(player) <= GHAST_LIMIT_RADIUS_SQR);
 		return ghasts.size();
 	}
 

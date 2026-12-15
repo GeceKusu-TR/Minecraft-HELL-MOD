@@ -20,10 +20,6 @@ public final class BugAudit implements ModInitializer {
         if (!grassHolder.areComponentsBound()) {
             grassHolder.bindComponents(DataComponentMap.EMPTY);
         }
-        runAudit();
-    }
-
-    private void runAudit() {
         MixinEnvironment.getCurrentEnvironment().audit();
         try {
             var setTicks = GrassCurseRules.class.getDeclaredMethod("setRemainingTicks", ItemStack.class, int.class);

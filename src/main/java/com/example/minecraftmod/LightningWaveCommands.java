@@ -28,10 +28,10 @@ public final class LightningWaveCommands {
 
     private static int start(CommandSourceStack source) {
         if (!LightningWaveRules.forceUltraThunder(source.getLevel())) {
-            source.sendFailure((Component)Component.literal((String)"Ultra-Thunder yaln\u0131zca Overworld'de kullan\u0131labilir."));
+            source.sendFailure(Component.translatable("minecraftmod.command.ultra_thunder.overworld_only"));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal((String)"Ultra-Thunder ba\u015flat\u0131ld\u0131. Y\u0131ld\u0131r\u0131m Dalgas\u0131 do\u011frudan tetiklendi."), true);
+        source.sendSuccess(() -> Component.translatable("minecraftmod.command.ultra_thunder.started"), true);
         return 1;
     }
 }

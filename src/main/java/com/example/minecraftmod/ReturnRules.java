@@ -139,13 +139,17 @@ public final class ReturnRules {
 			stack.shrink(1);
 			level.sendParticles(ParticleTypes.POOF, player.getX(), player.getY(0.6D), player.getZ(), 32, 0.25D, 0.35D, 0.25D, 0.03D);
 			level.playSound(null, player.blockPosition(), SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, 0.8F, 0.55F);
-			player.sendSystemMessage(Component.literal("Geri D\u00f6n\u00fc\u015f \u00e7ubu\u011fu teslimattan sonra kendini feshetti."), true);
+			player.sendSystemMessage(LocalizedText.component(player,
+				"Geri Dönüş çubuğu teslimattan sonra kendini feshetti.",
+				"The Return Stick dissolved after delivery."), true);
 			return;
 		}
 
 		stack.set(DataComponents.DAMAGE, nextDamage);
 		int remaining = RETURN_STICK_MAX_HEALTH - nextDamage;
-		player.sendSystemMessage(Component.literal("Geri D\u00f6n\u00fc\u015f \u00e7ubu\u011fu kalan can: " + remaining + "/" + RETURN_STICK_MAX_HEALTH), true);
+		player.sendSystemMessage(Component.literal(LocalizedText.text(player,
+			"Geri Dönüş çubuğu kalan can: " + remaining + "/" + RETURN_STICK_MAX_HEALTH,
+			"Return Stick durability: " + remaining + "/" + RETURN_STICK_MAX_HEALTH)), true);
 	}
 
 	private static void ensureReturnStickHealth(ItemStack stack) {

@@ -35,7 +35,6 @@
  */
 package com.example.minecraftmod;
 
-import com.example.minecraftmod.FireRules;
 import com.example.minecraftmod.MinecraftMod;
 import java.util.ArrayList;
 import java.util.List;
@@ -63,13 +62,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.TraceableEntity;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Enderman;
-import net.minecraft.world.entity.monster.Ghast;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -158,7 +153,7 @@ public final class AdvancementRules {
     }
 
     public static Advancement createGhastDeathAdvancement() {
-        DisplayInfo display = new DisplayInfo(new ItemStackTemplate(Items.GHAST_TEAR), (Component)Component.literal((String)"Ben sana dikkat et demi\u015ftim.."), (Component)Component.literal((String)"D\u00fcnyada ac\u0131mas\u0131zca ghast taraf\u0131ndan \u00f6l"), Optional.empty(), AdvancementType.TASK, true, true, false);
+        DisplayInfo display = new DisplayInfo(new ItemStackTemplate(Items.GHAST_TEAR), (Component)Component.literal((String)"Ben sana dikkat et demi\u015ftim.."), (Component)Component.literal((String)"Bir Ghast seni hedef als\u0131n ve sen \u00f6lmeden kurtul"), Optional.empty(), AdvancementType.TASK, true, true, false);
         return new Advancement(Optional.of(WELCOME_TO_HELL_ID), Optional.of(display), AdvancementRewards.EMPTY, Map.of(GHAST_DEATH_CRITERION, AdvancementRules.impossibleCriterion()), AdvancementRequirements.allOf(List.of(GHAST_DEATH_CRITERION)), false);
     }
 
@@ -223,15 +218,14 @@ public final class AdvancementRules {
         player.getAdvancements().award(welcome, WELCOME_CRITERION);
     }
 
-    public static void grantGhastDeath(ServerPlayer player, DamageSource damageSource) {
-        ServerLevel serverLevel;
-        if (!AdvancementRules.isGhastDeath(player, damageSource) || !((serverLevel = player.level()) instanceof ServerLevel)) {
+    public static void grantGhastEncounter(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel serverLevel)
+            || !player.isAlive()
+            || player.isDeadOrDying()) {
             return;
         }
-        ServerLevel level = serverLevel;
-        GHAST_FIREBALL_BURNING_PLAYERS.remove(player.getUUID());
         AdvancementRules.grantWelcomeToHell(player);
-        AdvancementHolder advancement = level.getServer().getAdvancements().get(GHAST_DEATH_ID);
+        AdvancementHolder advancement = serverLevel.getServer().getAdvancements().get(GHAST_DEATH_ID);
         if (advancement == null || player.getAdvancements().getOrStartProgress(advancement).isDone()) {
             return;
         }
@@ -352,20 +346,14 @@ public final class AdvancementRules {
         }
     }
 
-    private static boolean isGhastDeath(ServerPlayer player, DamageSource damageSource) {
-        TraceableEntity traceableEntity;
-        Projectile projectile;
-        Entity source = damageSource.getEntity();
-        Entity directSource = damageSource.getDirectEntity();
-        return source instanceof Ghast || directSource instanceof Ghast || directSource instanceof Projectile && (projectile = (Projectile)directSource).getOwner() instanceof Ghast || directSource instanceof TraceableEntity && (traceableEntity = (TraceableEntity)directSource).getOwner() instanceof Ghast || GHAST_FIREBALL_BURNING_PLAYERS.contains(player.getUUID()) && FireRules.isFireDamage(damageSource);
-    }
-
     private static Criterion<ImpossibleTrigger.TriggerInstance> impossibleCriterion() {
         return new Criterion((CriterionTrigger)CriteriaTriggers.IMPOSSIBLE, (CriterionTriggerInstance)new ImpossibleTrigger.TriggerInstance());
     }
 
     private static Advancement createHiddenAdvancement(Identifier parent, ItemStackTemplate icon, String title, String description, AdvancementType type, float x, float y, String criterion) {
-        DisplayInfo display = new DisplayInfo(icon, (Component)Component.literal((String)title), (Component)Component.literal((String)description), Optional.empty(), type, true, true, true);
+        Component titleComponent = Component.translatable("advancements.minecraftmod." + criterion + ".title");
+        Component descriptionComponent = Component.translatable("advancements.minecraftmod." + criterion + ".description");
+        DisplayInfo display = new DisplayInfo(icon, titleComponent, descriptionComponent, Optional.empty(), type, true, true, true);
         return new Advancement(Optional.of(parent), Optional.of(display), AdvancementRewards.EMPTY, Map.of(criterion, AdvancementRules.impossibleCriterion()), AdvancementRequirements.allOf(List.of(criterion)), false);
     }
 

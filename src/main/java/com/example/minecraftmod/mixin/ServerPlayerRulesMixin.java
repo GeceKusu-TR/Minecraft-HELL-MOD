@@ -10,6 +10,7 @@ import com.example.minecraftmod.FakePlayerRules;
 import com.example.minecraftmod.FireRules;
 import com.example.minecraftmod.FishingRules;
 import com.example.minecraftmod.GrassCurseRules;
+import com.example.minecraftmod.HyperthermiaRules;
 import com.example.minecraftmod.LeatherHelmetRules;
 import com.example.minecraftmod.PlayerRules;
 import com.example.minecraftmod.TaxRules;
@@ -64,6 +65,7 @@ public abstract class ServerPlayerRulesMixin {
 			return;
 		}
 
+		HyperthermiaRules.tick(player);
 		if (TestBookRules.tick(player)) {
 			minecraftmod$resetFallState(player);
 			return;
@@ -104,7 +106,7 @@ public abstract class ServerPlayerRulesMixin {
 	private void minecraftmod$resetFallStateOnDeath(DamageSource damageSource, CallbackInfo ci) {
 		ServerPlayer player = (ServerPlayer)(Object)this;
 		minecraftmod$sentCustomDeathMessage = DeathMessageRules.showRandomMessage(player, damageSource);
-		AdvancementRules.grantGhastDeath(player, damageSource);
+		AdvancementRules.clearPlayer(player.getUUID());
 		EndExperienceRules.clearPlayer(player);
 		EndTermsRules.onDisconnect(player);
 		minecraftmod$resetFallState(player);

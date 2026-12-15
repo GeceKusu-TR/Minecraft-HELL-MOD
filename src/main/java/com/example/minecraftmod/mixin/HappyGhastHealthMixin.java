@@ -36,4 +36,9 @@ public abstract class HappyGhastHealthMixin {
 			happyGhast.setHealth((float)MINECRAFTMOD_HAPPY_GHAST_MAX_HEALTH);
 		}
 	}
+
+	@Inject(method = "continuousHeal", at = @At("HEAD"), cancellable = true)
+	private void minecraftmod$disableHappyGhastNaturalHealing(CallbackInfo ci) {
+		ci.cancel();
+	}
 }
