@@ -1,7 +1,7 @@
 package com.example.minecraftmod.audit;
 
-import com.example.minecraftmod.GrassCurseRules;
 import com.example.minecraftmod.DifficultyScalingRules;
+import com.example.minecraftmod.GrassCurseRules;
 import com.example.minecraftmod.PerformanceRules;
 import com.example.minecraftmod.WitherRules;
 import net.fabricmc.api.ModInitializer;

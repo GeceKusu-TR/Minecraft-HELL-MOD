@@ -13,7 +13,7 @@ Minecraft 26.4 için Fabric modudur. Mod; hayatta kalma deneyimini zorlaştıran
 - Fabric API `0.169.2+26.4` veya üzeri
 - Fabric mod yükleyicisi kullanan istemci ve sunucu
 
-İstemci ve sunucuda aynı Minecraft, Fabric Loader, Fabric API ve mod sürümlerini kullanın. Daha eski Minecraft sürümleri bu proje tarafından desteklenmez.
+İstemci ve sunucuda aynı Minecraft, Fabric Loader, Fabric API ve mod sürümlerini kullanın. Daha eski Minecraft sürümleri (sadece şuan 26.4 sürümü desteklenmektedir) bu proje tarafından desteklenmez.
 
 ## Kurulum
 
@@ -73,10 +73,23 @@ Başarılı mod jar dosyası `build/libs/minecraftmod-<sürüm>.jar` konumundad�
 - Build bozulduysa `./gradlew.bat clean build` ile yeniden deneyin. Ayrıntılı log `run/logs/latest.log` altında bulunur.
 - Dedicated server'da istemci bağlanamıyorsa iki tarafta da Minecraft sürümünün ve mod jar checksum'ının aynı olduğunu doğrulayın.
 - Audit sırasında hata oluşursa önce `run/logs/latest.log` ve `build/audit/` altındaki çıktıları inceleyin. Audit'in başarılı olması, her oynanış senaryosunun manuel olarak test edildiği anlamına gelmez.
+- 
+## Bedrock
+
+Bedrock sürüm desteği sona erdi. En iyi deneyim için lütfen Java sürümünü deneyiniz.
 
 ## Katkı
 
 Kod veya dokümantasyon katkısı göndermeden önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını okuyun. Hata bildirimleri ve özellik önerileri için GitHub issue şablonlarını kullanın.
+
+## Maven package for automated builds
+
+Release tags publish the mod as a Maven package to GitHub Packages.
+
+- Repository: `https://maven.pkg.github.com/GeceKusu-TR/Minecraft-HELL-MOD`
+- Coordinate: `com.gecekusu.hellmod:minecraft-hell-mod:<version>`
+
+The GitHub Packages Maven registry requires a classic personal access token with `read:packages` to download packages, including public ones. For a direct game installation, use the release JAR described above.
 
 ## Lisans
 

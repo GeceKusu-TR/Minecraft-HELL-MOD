@@ -39,3 +39,6 @@ replay_*.log
 *.hprof
 *.jfr
 *.class
+
+# Release JARs are distributed through GitHub Releases, not tracked in source.
+dist/**/*.jar

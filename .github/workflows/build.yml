@@ -34,6 +34,10 @@ jobs:
         run: chmod +x ./gradlew
       - name: build and test
         run: ./gradlew clean build
+      - name: fuzz difficulty scaling boundaries
+        env:
+          JAZZER_FUZZ: '1'
+        run: ./gradlew test --tests com.example.minecraftmod.DifficultyScalingRulesFuzzTest
       - name: run fabric server audit
         run: ./gradlew -I tools/bug-audit.init.gradle runServer
       - name: capture build artifacts
