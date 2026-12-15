@@ -8,7 +8,11 @@ import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
 import java.lang.ref.WeakReference;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -38,13 +42,24 @@ public final class TestBookRules {
 		"Gizlilik Sözleşmesi",
 		"Risk ve Sorumluluk Reddi"
 	};
+	private static final String[] BOOK_TITLES_EN = {
+		"Terms of Use",
+		"Privacy Agreement",
+		"Risk and Liability Disclaimer"
+	};
 	private static final String[] BOOK_AUTHORS = {
 		"Hukuk Departmanı",
 		"Gizlilik Departmanı",
 		"Sorumluluk Kabul Etmeme Departmanı"
 	};
-	private static final String[][] BOOK_PAGES = {bookOnePages(), bookTwoPages(), bookThreePages()};
-	private static final int[] PAGE_COUNTS = {BOOK_PAGES[0].length, BOOK_PAGES[1].length, BOOK_PAGES[2].length};
+	private static final String[] BOOK_AUTHORS_EN = {
+		"Legal Department",
+		"Privacy Department",
+		"No-Responsibility Department"
+	};
+	private static final String[][] BOOK_PAGES_TR = {bookOnePages(), bookTwoPages(), bookThreePages()};
+	private static final int[] PAGE_COUNTS = {BOOK_PAGES_TR[0].length, BOOK_PAGES_TR[1].length, BOOK_PAGES_TR[2].length};
+	private static final String[][] BOOK_PAGES_EN = loadEnglishBookPages();
 	private static final String TEST_BOOK_TAG = "minecraftmod_test_book";
 	private static final String TEST_BOOK_TOKEN_TAG = "minecraftmod_test_book_token";
 	private static final String TEST_BOOK_OPEN_PAGE_TAG = "minecraftmod_test_book_open_page";
@@ -99,7 +114,7 @@ public final class TestBookRules {
 			if (session == null) {
 				clearTestBook(player, null);
 				WAITING_FOR_SPACE.put(player.getUUID(), System.identityHashCode(player.level().getServer()));
-				player.sendSystemMessage(Component.literal("Zorunlu kitap i\u00e7in envanterde bo\u015f yer a\u00e7\u0131n."), true);
+				player.sendSystemMessage(LocalizedText.component(player, "Zorunlu kitap için envanterde boş yer açın.", "Make room in your inventory for the required book."), true);
 				player.setDeltaMovement(0.0D, 0.0D, 0.0D);
 				player.syncVelocity = true;
 				return true;
@@ -212,28 +227,32 @@ public final class TestBookRules {
 
 	private static void openCurrentBook(ServerPlayer player, TestBookSession session) {
 		if (!prepareSelectedBookSlot(player, session)) {
-			player.sendSystemMessage(Component.literal("Zorunlu kitap i\u00e7in envanterde bo\u015f yer a\u00e7\u0131n."), true);
+			player.sendSystemMessage(LocalizedText.component(player, "Zorunlu kitap için envanterde boş yer açın.", "Make room in your inventory for the required book."), true);
 			return;
 		}
 
 		player.getInventory().setSelectedSlot(session.selectedSlot);
-		player.getInventory().setSelectedItem(createBook(session.book, session.token, session.nextPage));
+		player.getInventory().setSelectedItem(createBook(player, session.book, session.token, session.nextPage));
 		player.getInventory().setChanged();
 		player.inventoryMenu.broadcastChanges();
 		player.connection.send(new ClientboundOpenBookPacket(InteractionHand.MAIN_HAND));
 	}
 
-	private static ItemStack createBook(int bookNumber, String token, int openPage) {
+	private static ItemStack createBook(ServerPlayer player, int bookNumber, String token, int openPage) {
 		int pageCount = PAGE_COUNTS[bookNumber - 1];
+		boolean english = LocalizedText.isEnglish(player);
+		String[][] books = english ? BOOK_PAGES_EN : BOOK_PAGES_TR;
+		String[] titles = english ? BOOK_TITLES_EN : BOOK_TITLES;
+		String[] authors = english ? BOOK_AUTHORS_EN : BOOK_AUTHORS;
 		ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
 		List<Filterable<Component>> pages = new ArrayList<>();
 		for (int page = 1; page <= pageCount; page++) {
-			pages.add(Filterable.passThrough(pageComponent(bookNumber, page, pageCount, token)));
+			pages.add(Filterable.passThrough(pageComponent(player, books, bookNumber, page, pageCount, token)));
 		}
 
 		book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
-			Filterable.passThrough(BOOK_TITLES[bookNumber - 1]),
-			BOOK_AUTHORS[bookNumber - 1],
+			Filterable.passThrough(titles[bookNumber - 1]),
+			authors[bookNumber - 1],
 			0,
 			pages,
 			true
@@ -246,13 +265,41 @@ public final class TestBookRules {
 		return book;
 	}
 
-	private static Component pageComponent(int bookNumber, int page, int pageCount, String token) {
-		Component button = Component.literal("\n[KABUL EDİYORUM]")
+	private static Component pageComponent(ServerPlayer player, String[][] books, int bookNumber, int page, int pageCount, String token) {
+		String buttonLabel = LocalizedText.text(player, "\n[KABUL EDİYORUM]", "\n[I ACCEPT]");
+		Component button = Component.literal(buttonLabel)
 			.withStyle(Style.EMPTY
 				.withColor(ChatFormatting.DARK_GREEN)
 				.withBold(true)
 				.withClickEvent(new ClickEvent.RunCommand("/minecraftmod_test_book " + bookNumber + " " + page + " " + token)));
-		return Component.literal(BOOK_PAGES[bookNumber - 1][page - 1]).append(button);
+		return Component.literal(books[bookNumber - 1][page - 1]).append(button);
+	}
+
+	private static String[][] loadEnglishBookPages() {
+		try (InputStream stream = TestBookRules.class.getResourceAsStream("/minecraftmod/test_book_en.txt")) {
+			if (stream == null) {
+				MinecraftMod.LOGGER.warn("English test-book resource is missing; using Turkish pages.");
+				return BOOK_PAGES_TR;
+			}
+			String[] pages = new String(stream.readAllBytes(), StandardCharsets.UTF_8).split(String.valueOf('\u001e'), -1);
+			if (pages.length != PAGE_COUNTS[0] + PAGE_COUNTS[1] + PAGE_COUNTS[2]) {
+				MinecraftMod.LOGGER.warn("English test-book resource has {} pages; using Turkish pages.", pages.length);
+				return BOOK_PAGES_TR;
+			}
+			for (int i = 0; i < pages.length; i++) {
+				pages[i] = pages[i].replace("\r", "").replace("\t", "").trim();
+			}
+			int first = PAGE_COUNTS[0];
+			int second = first + PAGE_COUNTS[1];
+			return new String[][] {
+				Arrays.copyOfRange(pages, 0, first),
+				Arrays.copyOfRange(pages, first, second),
+				Arrays.copyOfRange(pages, second, pages.length)
+			};
+		} catch (IOException exception) {
+			MinecraftMod.LOGGER.warn("Could not load English test-book pages; using Turkish pages.", exception);
+			return BOOK_PAGES_TR;
+		}
 	}
 
 	private static String[] bookOnePages() {

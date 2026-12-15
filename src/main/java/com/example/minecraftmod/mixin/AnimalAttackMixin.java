@@ -33,7 +33,7 @@ public abstract class AnimalAttackMixin {
 		}
 
 		MonsterAccessor accessor = (MonsterAccessor)(Object)this;
-		accessor.minecraftmod$getGoalSelector().addGoal(2, new MeleeAttackGoal(animal, 1.2D, true));
+		accessor.minecraftmod$getGoalSelector().addGoal(2, new MeleeAttackGoal(animal, AnimalAttackRules.VANILLA_CHASE_SPEED, true));
 		accessor.minecraftmod$getTargetSelector().addGoal(1, new NearestAttackableTargetGoal<Player>(
 			animal,
 			Player.class,

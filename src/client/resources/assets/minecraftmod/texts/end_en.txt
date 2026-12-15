@@ -1,0 +1,16 @@
+§aWell, well, well... Who do I see? PLAYERNAME?
+§a...
+§a...
+
+§aAre you unemployed?
+
+§aI designed this mod so you would never finish it.
+§aBut how did you manage that?
+§aPLAYERNAME... You deserve a §creward§a.
+§a...
+§a...
+
+§aAnyway, PLAYERNAME...
+§aYou finished the game in [PLAY TIME] and died [DEATH COUNT] times during the run.
+§aThe next game will be even harder.
+§aYou should touch grass.

@@ -78,7 +78,7 @@ public final class WorldAnnoyanceRules {
 		data.craftingTableUses.remove(key);
 		data.craftingTableLimits.remove(key);
 		data.setDirty();
-		serverPlayer.sendSystemMessage(Component.literal("Garanti s\u00fcresi doldu."));
+		serverPlayer.sendSystemMessage(LocalizedText.component(serverPlayer, "Garanti süresi doldu.", "The warranty has expired."));
 	}
 
 	public static void tickFurnace(ServerLevel level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity blockEntity) {
@@ -157,7 +157,11 @@ public final class WorldAnnoyanceRules {
 
 	public static void takeAnvilTax(Player player) {
 		if (remove(player, Items.EMERALD_BLOCK, 1) || remove(player, Items.DIAMOND, 1) || remove(player, Items.EMERALD, 3)) {
-			player.sendSystemMessage(Component.literal("Too Expensive! yerine vergi al\u0131nd\u0131."));
+			if (player instanceof ServerPlayer serverPlayer) {
+				serverPlayer.sendSystemMessage(LocalizedText.component(serverPlayer, "Too Expensive! yerine vergi alındı.", "A tax was charged instead of Too Expensive!"));
+			} else {
+				player.sendSystemMessage(Component.literal("A tax was charged instead of Too Expensive!"));
+			}
 		}
 	}
 
@@ -177,17 +181,17 @@ public final class WorldAnnoyanceRules {
 			}
 
 			if (!level.canSeeSky(player.blockPosition())) {
-				player.sendSystemMessage(Component.literal("GPS sinyali kayboldu."), true);
+				player.sendSystemMessage(LocalizedText.component(player, "GPS sinyali kayboldu.", "GPS signal lost."), true);
 				continue;
 			}
 
 			int pick = player.getRandom().nextInt(3);
 			if (pick == 0) {
-				player.sendSystemMessage(Component.literal("200 metre sonra sa\u011fa d\u00f6n\u00fcn."), true);
+				player.sendSystemMessage(LocalizedText.component(player, "200 metre sonra sağa dönün.", "Turn right in 200 meters."), true);
 			} else if (pick == 1) {
-				player.sendSystemMessage(Component.literal("Rota yeniden hesaplan\u0131yor..."), true);
+				player.sendSystemMessage(LocalizedText.component(player, "Rota yeniden hesaplanıyor...", "Recalculating route..."), true);
 			} else {
-				player.sendSystemMessage(Component.literal("M\u00fcmk\u00fcn oldu\u011funda U d\u00f6n\u00fc\u015f\u00fc yap\u0131n."), true);
+				player.sendSystemMessage(LocalizedText.component(player, "Mümkün olduğunda U dönüşü yapın.", "Make a U-turn when possible."), true);
 			}
 		}
 	}

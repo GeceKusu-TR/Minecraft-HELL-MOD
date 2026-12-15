@@ -26,7 +26,7 @@ public abstract class ServerPlayerSleepColdMixin {
 			return;
 		}
 
-		Component message = Component.literal("Uyumak i\u00e7in \u00e7ok so\u011fuk.");
+		Component message = Component.translatable("minecraftmod.sleep.too_cold");
 		player.sendSystemMessage(message, true);
 		cir.setReturnValue(Either.left(new Player.BedSleepingProblem(message)));
 	}

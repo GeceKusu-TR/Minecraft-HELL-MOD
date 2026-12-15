@@ -90,14 +90,16 @@ public final class NoMobCommands {
         ServerPlayer player = source.getPlayerOrException();
         NO_MOB_PLAYERS.add(player.getUUID());
         int removedCount = NoMobCommands.removeMobsTargetingPlayer(player);
-        source.sendSuccess(() -> Component.literal((String)("NoMob acildi. " + removedCount + " saldirgan mob yok edildi.")), true);
+        source.sendSuccess(() -> Component.literal(LocalizedText.text(player,
+            "NoMob açıldı. " + removedCount + " saldırgan mob yok edildi.",
+            "NoMob enabled. " + removedCount + " hostile mobs were removed.")), true);
         return removedCount;
     }
 
     private static int disableNoMob(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         NO_MOB_PLAYERS.remove(player.getUUID());
-        source.sendSuccess(() -> Component.literal((String)"NoMob kapatildi."), true);
+        source.sendSuccess(() -> LocalizedText.component(player, "NoMob kapatıldı.", "NoMob disabled."), true);
         return 1;
     }
 

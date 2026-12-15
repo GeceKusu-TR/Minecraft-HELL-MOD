@@ -3,5 +3,8 @@
   "death.attack.oxygen_deprivation": "%1$s oksijensizlikten oldu",
   "block.minecraft.rooted_dirt": "Poop",
   "item.minecraft.rooted_dirt": "Poop",
-  "enchantment.minecraft.luck_of_the_sea": "Şanssızlık"
+  "enchantment.minecraft.luck_of_the_sea": "Şanssızlık",
+  "enchantment.minecraftmod.isi_korumasi": "Isı Koruması",
+  "effect.minecraftmod.hipertermi": "Hipertermi",
+  "effect.minecraftmod.hipertermi_korumasi": "Hipertermi Koruması"
 }

@@ -48,7 +48,6 @@ import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
 public final class AnimalAttackRules {
     public static final double ANIMAL_HEALTH = 20.0;
@@ -56,9 +55,8 @@ public final class AnimalAttackRules {
     private static final double HERD_ALERT_RADIUS = 8.0;
     private static final int MAX_HERD_ATTACKERS = 3;
     private static final double ATTACK_RANGE_SQR = 4.0;
-    private static final double CHASE_SPEED = 1.25;
-    private static final double DIRECT_CHASE_PUSH = 0.08;
-    private static final int ATTACK_INTERVAL_TICKS = 10;
+	public static final double VANILLA_CHASE_SPEED = 1.0D;
+	private static final int ATTACK_INTERVAL_TICKS = 13;
     public static final float UNARMORED_ATTACK_DAMAGE = 2.0f;
     public static final float FULL_LEATHER_FINAL_ATTACK_DAMAGE = 1.0f;
     public static final float FULL_ARMOR_FINAL_ATTACK_DAMAGE = 2.0f;
@@ -110,11 +108,10 @@ public final class AnimalAttackRules {
         }
         animal.setTarget((LivingEntity)target);
         animal.getLookControl().setLookAt((Entity)target, 30.0f, 30.0f);
-        if (animal.tickCount % DifficultyScalingRules.sooner(10) == 0 || animal.getNavigation().isDone()) {
-            animal.getNavigation().moveTo((Entity)target, DifficultyScalingRules.more(1.25));
+		if (animal.tickCount % DifficultyScalingRules.sooner(ATTACK_INTERVAL_TICKS) == 0 || animal.getNavigation().isDone()) {
+			animal.getNavigation().moveTo((Entity)target, VANILLA_CHASE_SPEED);
         }
-        AnimalAttackRules.pushTowardTarget(animal, target);
-        if (animal.distanceToSqr((Entity)target) <= DifficultyScalingRules.more(4.0) && animal.hasLineOfSight((Entity)target) && animal.tickCount % DifficultyScalingRules.sooner(10) == 0) {
+		if (animal.distanceToSqr((Entity)target) <= DifficultyScalingRules.more(4.0) && animal.hasLineOfSight((Entity)target) && animal.tickCount % DifficultyScalingRules.sooner(ATTACK_INTERVAL_TICKS) == 0) {
             AnimalAttackRules.performAnimalAttack(level2, animal, target);
         }
     }
@@ -177,17 +174,6 @@ public final class AnimalAttackRules {
             nearestDistance = distance;
         }
         return nearest;
-    }
-
-    private static void pushTowardTarget(Animal animal, Player target) {
-        Vec3 delta = target.position().subtract(animal.position()).multiply(1.0, 0.0, 1.0);
-        if (delta.lengthSqr() < 1.0E-4) {
-            return;
-        }
-        Vec3 movement = animal.getDeltaMovement();
-        Vec3 chase = delta.normalize().scale(0.08);
-        animal.setDeltaMovement(movement.x * 0.65 + chase.x, movement.y, movement.z * 0.65 + chase.z);
-        animal.syncVelocity = true;
     }
 
     private static float rawDamageForTargetFinalDamage(Player player, float targetFinalDamage) {

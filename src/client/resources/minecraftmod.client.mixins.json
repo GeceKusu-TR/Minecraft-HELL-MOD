@@ -5,12 +5,17 @@
 	"client": [
 		"TitleScreenMixin",
 		"OxygenEffectSpriteMixin",
+		"HyperthermiaEffectSpriteMixin",
+		"HyperthermiaHeartHudMixin",
 		"PeacefulFoodHudMixin",
 		"HardModeDebugOverlayMixin",
 		"AtmosphericFogMixin",
 		"BookViewScreenMixin",
 		"EndLoadingGuiMixin",
 		"DeathScreenMixin",
+		"ScreenDeathMessageCleanupMixin",
+		"WinScreenEndPoemMixin",
+		"WinScreenCreditsFinishMixin",
 		"VisibleTextFontMixin",
 		"VisibleTextSplitterMixin"
 	],

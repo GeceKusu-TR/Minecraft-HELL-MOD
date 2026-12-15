@@ -1,0 +1,797 @@
+# Minecraft HELL MOD 3.0.0
+# SINGLE-SOURCE ROAST MESSAGES
+#
+# This file contains the English death-message source for the mod.
+# Each heading represents one killer and is followed by exactly five messages.
+# The messages do not explain mechanics; they roast the player.
+
+=== İnek ===
+When the cow saw you, she did not give milk; directly milked his patience.
+You messed with the cow, even the calmest creature on the farm got tired of you.
+The cow won; This was not the highlight of his career.
+You entered the farm like a hero, the cow took you as seriously as manure.
+You quarreled with the cow; The losing side didn't even have horns.
+
+=== Domuz ===
+The pig's nose was searching for carrots; He found your ego.
+You teased the pig, but your pink rival turned out to be more serious than you.
+When the pig saw you, it stopped looking for food; The menu was already in front of him.
+You fought with the pig; The pig had a plan, you were just noise.
+The pig won; The smartest creature in the barn became a pig again.
+
+=== Koyun ===
+The sheep looked at you; He saw not wool, but incompetence.
+You attacked the sheep; Even the sheep defended better than you.
+You came to break, you finally cut off your own adventure.
+The sheep did not run away; Your self-confidence is gone.
+Among all the wool, yours is the furriest idea yet.
+
+=== Tavuk ===
+You underestimated the chicken; The chicken also belittled his acting.
+While you were waiting for eggs, your own adventure started.
+The chicken did not run away from you; He just wondered about the ending.
+The lightest creature of the chicken coop has turned you into a heavy shame.
+You lost to the chicken; You didn't have wings, but you had many excuses.
+
+=== At ===
+You tried to ride a horse; The horse first demoted you from your career.
+The horse wasn't faster than you, it was just smarter than you.
+You put on the saddle; The horse also took away his pride.
+You followed the horse; In the end, even the horse wanted to get away from you.
+You looked for a mount, and the horse chose you as the player to be ridden.
+
+=== Eşek ===
+You put a chest on the donkey; He placed his last hopes inside the ass.
+The donkey stood firmer than you; This comparison was already shameful.
+The donkey brayed, your plan fell apart before him.
+You thought the donkey was a carrier; In the end, the only thing that carried you was regret.
+Even the donkey knew his way; You've lost your starting point.
+
+=== Katır ===
+The mule was more determined than you; This in itself was bad news.
+You set out trusting the mule, your trust abandoned you at the first bend.
+The mule carried loads; You couldn't even bear two bad decisions.
+The mule looked at you and deleted his patience from his inventory.
+You walked around with the mule; You were the most unnecessary burden of the journey.
+
+=== Kurt ===
+You were going to tame the wolf; The wolf has tamed you to statistics.
+The wolf howled, your courage immediately silenced.
+You approached thinking it was a dog; The wolf thought you were walking food.
+The wolf showed no loyalty; They had better options than you.
+Your decisions were more dangerous, not the wolf's teeth.
+
+=== Keçi ===
+The goat pushed you; He did the rest of the work voluntarily.
+You saw the goat's horns, you ignored its mind.
+The goat jumped; You stood in the same place and waited for your fate.
+The goat made you fly; Your career took off with it.
+You defied the mountain goat; Even the mountain was surprised by this self-confidence.
+
+=== Arı ===
+You touched the bee; The smallest inhabitant of the hive made a huge pierce in his pride.
+You looked for honey, the bee left you a lesson that wasn't sweet.
+The bee buzzed; Your plan faded before that voice.
+You disturbed the hive; The bees held a meeting and removed you from the agenda.
+You fought with the bee; The winner had wings, your excuse.
+
+=== Panda ===
+The panda looked lazy; But he still fought better than you.
+You thought the panda was cute; cuteness wasn't enough to save you.
+While the panda was eating bamboo, he added you to the menu.
+You teased the panda; Even his calmness turned out to be more threatening than you.
+The panda rolled over; You too fell behind your incompetence.
+
+=== Kutup Ayısı ===
+Instead of watching the polar bear from a distance, you brought your confidence closer.
+You stood up to the bear in the cold; It wasn't a hot idea.
+The polar bear growled; Your adventure book is closed.
+The bear broke the ice, and you broke your pride.
+You challenged the polar bear; You've been the worst idea in the north.
+
+=== Llama ===
+You thought the llama was a means of transportation; Llama put you on the load list.
+The llama did not carry you; He spat and deleted you from the story.
+Even the llama's look was more convincing than you.
+Llama lost his patience; And you, your last remaining dignity.
+The llama did not join the caravan; He didn't want to appear on the same path as you.
+
+=== Hoglin ===
+You thought the hogli was the big cousin of the pig; Kinship did not save you.
+Hoglin showed his horns; You offered a blank stare instead of a plan.
+You entered the Nether, Hoglin mistook you for the entrance fee.
+Hoglin ran; Your courage went in the opposite direction.
+You fought with Hoglin; Even the winner's nose was prouder than you.
+
+=== Zoglin ===
+When Zoglin saw you, he pushed even the Nether to its limits.
+You approached your zoglin; The thought of moving away never entered his mind.
+Zogli's growl was heard, your excuse was not heard.
+You quarreled with Zoglin; Like your mood, it's out of control.
+Zoglin won; Even in all this chaos, you were the messiest party.
+
+=== Sürü Baskını ===
+You dived into the crowd; The crowd also made you a common joke.
+The herd came upon you, your escape plan gave way at first glance.
+When you saw many people, you would make a strategy; You're just stuck in the middle.
+Even the slowest member of the pack has decided before you.
+Everyone ran to you; In the end, it turned out that everyone had a common idea.
+
+=== Piglin ===
+You came without gold; Piglin put the blame on his pride.
+When Piglin saw you, he closed the bargain, taking his patience with him.
+You approached the wrong Pigline in the Nether; It was your last time getting close.
+Piglin expected gold from you, you only brought him bad judgment.
+Piglin sought mercy; He stopped calling when he saw your file.
+
+=== Zombi ===
+The zombie walked slowly; You failed to escape again.
+When the zombie saw you, he found the meaning of the night shift.
+You fought with a dead creature, you are still the loser.
+The zombie's plan was simple; You couldn't even ruin that plan.
+The zombie grumbled, your heroic tale is rotten.
+
+=== Zombi Köylüsü ===
+When the zombie villager saw you, he wanted to return to his old profession.
+You couldn't save the villager; You never planned to save yourself anyway.
+Even the zombie villager was more profitable than you without trading.
+You are the worst shopper in the village; You gave nothing in return.
+When the zombie villager saw you, he thought your disease was contagious.
+
+=== Husk ===
+Husk showed you not the heat of the desert, but the dryness of your own mind.
+You were left thirsty in the desert; Your ideas have already been dry for a long time.
+Husk gave chase, and you buried your sense of direction in the sand.
+Even the shadow of the husk has had a livelier adventure than you.
+You are lost in the middle of the desert; Even Compass didn't want to work with you.
+
+=== Boğulmuş ===
+The drowned called you to the water; You took self-confidence instead of breath.
+Even under water you managed to make the wrong decision.
+The drowned went up; You continued your career below.
+You were lost among the waves; Even the shore didn't want you back.
+When he saw you drowned, he thought there was a better life even under water.
+
+=== İskelet ===
+The skeleton took aim; You too voluntarily turned into a bad idea.
+The skeleton arrow was more determined than you; The result was embarrassing.
+An opponent made of bones has literally left you spineless.
+Even the skeleton's walk was smoother than your escape plan.
+The skeleton saw you; He stood stronger than you, even with his bones.
+
+=== Stray ===
+Stray lived in the cold; You dispersed even in normal weather.
+As Straye approached, your courage melted like snow.
+Stray's silence was more meaningful than your entire plan.
+You are lost in the snowy biome; Even Stray has given up on leading you on.
+Stray found the only funny part of the frozen landscape when he saw you.
+
+=== Bogged ===
+Bogged emerged from the swamp; You too have descended to the level of the swamp.
+You didn't step in mud, you stepped directly on your own reputation.
+When Bogged saw you, he realized that even a swamp could remain clean.
+You are lost in the swamp; Even frogs navigate better than you.
+The sight of Bogged was terrible; Your plan was even worse than that.
+
+=== Wither Skeleton ===
+Wither Skeleton saw you; Even the Nether's skeleton wasn't scarier than you.
+You fought against the black bones, and in the end you became the black humor.
+The Wither Skeleton's sword flashed; Your self-confidence has faded.
+You entered the castle, and you came out as the weakest defense of the castle.
+Wither Skeleton was walking; Your mind was still waiting at the entrance.
+
+=== Lider İskelet ===
+Leader Skeleton commanded; The only command on your side was escape, and that didn't work either.
+The leader was chosen as the head of the skeletons; You couldn't even manage to stay on your own.
+Leader Skeleton built an army, you presented the whole comedy alone.
+You lost to the opponent with the skull crown; Even under the throne is too much for you.
+When Leader Skeleton saw you, he opened his entertainment plan, not his battle plan.
+
+=== Güdümlü İskelet Oku ===
+You saw the arrow; Your idea of ​​escape retired earlier than you did.
+The guided arrow has found you; Your idea of ​​hiding has been declared lost again.
+The arrow changed direction in the air, you couldn't change your mind on the ground.
+The skeleton arrow knew its way; You couldn't find your own way.
+You stared after the arrow; Even your looks are late.
+
+=== Creeper ===
+When the Creeper saw you, he lost his patience before exploding.
+The Creeper's face did not change; Your screen has changed.
+He approached silently, you thought silence was security.
+Your encounter with the Creeper was short-lived; The farewell was louder than necessary.
+You were late even when you saw the explosion; Your reflexes have improved.
+
+=== Örümcek ===
+You despised the spider; The eight-legged opponent defeated you with a single idea.
+The spider climbed the wall, you fell under your own plan.
+You couldn't escape the spider's web; The real thing that was wandering was your mind.
+Even outside the cave, the spider cornered you.
+When the spider saw you, he did not weave a web; wrote the finale directly.
+
+=== Mağara Örümceği ===
+The cave spider was too small; This self-confidence was your last big mistake.
+You approached the spider in the dark, you weren't even the brightest idea in the cave.
+You met a poisonous spider; The end of the conversation was shorter than expected.
+The cave spider clung to the wall, you couldn't hold on to life.
+Little legs carried great shame; That shame was you.
+
+=== Enderman ===
+You looked at the enderman; and he gave you the opportunity to take one last look.
+Enderman disappeared, your mind was already gone before.
+You made eye contact; It was the most expensive look in his life.
+Enderman walked away; You couldn't even bear your own pride.
+You angered the stranger of the End; They don't mention you there now.
+
+=== Endermite ===
+Endermite felt tiny; Your mistake turned out to be huge again.
+You thought Endermite was an insect, and the insect thought you were easy prey.
+A tiny creature took you out of the game; Your career has been really fragile.
+Endermite did not escape; your self-confidence disintegrated before that.
+Losing to such a small opponent was End's biggest joke.
+
+=== Silverfish ===
+Silverfish emerged from the stone; Your bad decisions were already out there.
+You tried to crush Silverfish, but your pride was the one that got crushed.
+You weren't afraid of little bugs; until someone humiliates you.
+Silverfish crawled, and you descended to the lowest level of adventure.
+An insect taught you a lesson; Your teacher was more prepared than you.
+
+=== Blaze ===
+Blaze floated through the air; You couldn't even stand firm on the ground.
+You underestimated the fire of the nether, you made a plan as good as ash.
+When Blaze saw you, he raised his laughter, not his flames.
+You were burning, but what was really burning was your pride.
+You challenged Blaze; It wasn't a hot idea.
+
+=== Ghast ===
+Ghast stopped crying when he saw you; The sight was already funny enough.
+You challenged the giant creature in the sky, your courage below disappeared.
+The voice of the ghast echoed; Even your last excuse went unheard.
+Ghast didn't even remotely take you seriously; still won.
+You are lost in the nether sky; Ghast thought you were a landscape ornament.
+
+=== Ghast Ateş Topu ===
+The fireball of the ghast came; Your plan has been burned before.
+You were going to send the fireball back; It's not your hand, it's your destiny that's left empty.
+You watched the ball coming from the sky; The audience seat was too close to you.
+The cannon of the ghast split the air; You also broke through your pride.
+The fireball found you; You were so obvious that it wasn't even worth the trouble of searching.
+
+=== Magma Cube ===
+Magma Cube jumped; Your self-confidence is grounded.
+You thought you smashed the cube; The problem was that the parts wanted you too.
+You have been defeated by the earring that lives by the lava; It wasn't a hot career.
+The Magma Cube was shattered, and so was your chance.
+The cube did not crush you; He considered you a flexible mistake.
+
+=== Slime ===
+Slime jumped, you stepped on your own mistake.
+The slime was sticky; Your bad decisions were stickier.
+A green cube humiliated you; The color match was perfect.
+Slime split, your pride couldn't stay in one piece.
+Slime died happier than you; Even this comparison is embarrassing.
+
+=== Phantom ===
+Phantom waited for the night; And you completed your insomnia with incompetence.
+You saw the bat coming from the sky, but you couldn't see the idea of ​​escape.
+Phantom flew, you crashed to the ground; The air did not benefit his career.
+You didn't sleep, Phantom found a permanent way to wake you up.
+When Phantom saw you, he chose the easiest customer of the night shift.
+
+=== Guardian ===
+The Guardian's eyes lit up; Your plan had already lost its light.
+You entered the sea temple, you became the weakest ornament of the temple.
+When the Guardian saw you, he thought even the fish had better judgment.
+You panicked underwater; The sea has turned you into a comedy that can't swim.
+The Guardian stood watch, and you completed the watch of your evil idea.
+
+=== Elder Guardian ===
+Elder Guardian saw you; Even the elder of the temple turned out to be more vigorous than you.
+The ancient protector has awakened, your heroic tale has fallen asleep.
+You looked for a great rival at the bottom of the sea; you found yourself
+The Elder Guardian's glare outweighed all his preparation.
+You entered the temple for treasure, only a bad story came out.
+
+=== Shulker ===
+Shulker went into his shell; You had already turned off your courage.
+You rose into the air; Your landing plan was left at home again.
+Shulker, you thought it was a box, the box packed you.
+You mingled with the walls of the end; Even Shulker didn't like his decor.
+Shulker looked at you, you started to argue with gravity.
+
+=== Witch ===
+The witch stirred the cauldron; You have confused your own end.
+You entered the witch's hut, and you came out as the worst material inside.
+The potion flew, waving after the daredevil.
+When the witch saw you, she added a new failure to her recipe book.
+You sought witchcraft; All you found was bad timing.
+
+=== Evoker ===
+Evoker called, and you brought all your problems with you.
+You appeared before the wizard; The real magic was how poorly you prepared.
+Evoker moved his fingers; Your plan has completely disappeared.
+You looked for a totem, but you couldn't find your mind.
+When Evoker saw you, he made a direct closing, not a ceremony.
+
+=== Vex ===
+Vex felt small; His irritation has outgrown you.
+A flying trouble found you, you couldn't even hide on the ground.
+Vex buzzed, your patience officially resigned.
+You fled behind the walls; Vexin didn't care, you were doomed too.
+When Vex saw you, he chose the easiest stunt of the haunted house.
+
+=== Pillager ===
+Pillager swooped in; You even stayed as a guest in your own home.
+You showed courage against a crossbow-wielding opponent, the only thing that hit was your shame.
+When Pillager saw you, he came up with the title of the edition.
+You came to the village as a hero, Pillager left you as a decoration.
+Pillager's camp saw you; He didn't waste any time trying to take you seriously.
+
+=== Vindicator ===
+Vindicator raised his axe; Your plan was interrupted earlier.
+You messed with an axe-wielding peasant and presented an idea as flat as wood.
+Vindicator ran, your courage went backwards.
+You are cornered; For Vindicator, this was the easy part.
+When the Vindicator saw you, he sharpened his laughter, not his axe.
+
+=== Ravager ===
+Ravager arrived; Even the strongest gate of the village was more prepared than you.
+You faced the giant monster, all that remained small was your strategy.
+Ravager showed his horns; You also showed all your mistakes.
+You were going to stop the raid; Ravager has turned you into the memory of oppression.
+Ravager walked on, your self-confidence fell by the wayside.
+
+=== Warden ===
+You woke the Warden; You learned the value of silence after death.
+You made a sound in the dark; And Warden taught you his last lesson.
+Even Warden's shadow acted more planned than you.
+You descended into the deep darkness, leaving your mind at the entrance.
+Warden arrived; The advice to play quietly came to you late again.
+
+=== Breeze ===
+The breeze blew; Your escape plan has been blown away like a leaf.
+You fought with the wind, you couldn't even gain superiority against the air.
+Breeze lifted you into the air; You had no pride when you landed.
+A seemingly light breeze left behind a heavy shame.
+Breeze turned, and you lost your sense of direction with him.
+
+=== Creaking ===
+You thought Creaking was a statue; He turned the idea of ​​a statue into a tombstone.
+You searched for silence in the forest, only to find a walking nightmare.
+Creaking moved; Your mind has already stopped.
+You were defeated by a wooden creature; Your career is really rotten.
+Creaking watched you, and you posed without realizing your disaster.
+
+=== Frostbite ===
+You underestimated Frostbite; Even the cold wasn't this dull.
+You looked for an idea to warm up in the icy weather, but you couldn't find it.
+Frostbite approached; Your courage has gone into hibernation.
+The cold didn't freeze you, it froze your logic first.
+Frostbite found the easiest fun in winter when he saw you.
+
+=== Parched ===
+Parched emerged from the desert; Your plan was messier than sand.
+In the midst of drought, you looked for regret, not water.
+When Parched saw you, he thought that even thirst was more logical than you.
+The desert swallowed you; Parched just put an end to it.
+The sandstorm passed, your incompetence was still visible.
+
+=== Illusioner ===
+Even the Illusioner realized you were a real loss when he saw you.
+Your eyes caught the illusion, your mind was already lost.
+Illusioner produced copies; Your good idea still hasn't proliferated.
+You searched for the truth, and you came across your own bad decision.
+When the Illusioner saw you, he performed a comedy act, not magic.
+
+=== Katil Tavşan ===
+You thought the rabbit was cute; cuteness was your final decision.
+The killer rabbit was small, your carelessness was bigger.
+You lost to a rabbit; Even the carrots laughed at this story.
+The rabbit jumped, your pride remained in the bush.
+When the killer rabbit saw you, he hastened the end of the story.
+
+=== Wither ===
+Wither saw you; All three heads laughed at the same time.
+Wither didn't even get stronger; You fell short on your own.
+You planned before the wither; Your plan didn't last as long as Wither.
+Boss music started, you reached the finale on the first note.
+It wasn't the Wither war, it was the Wither's one-man cleaning program.
+
+=== Wither Fazı ===
+Wither's new version has arrived; Your old mistakes were playing the leading role again.
+The phase has changed, your destiny has not changed.
+Wither changed form; You were still the same bad actor.
+When you saw the new stage, you looked for a strategy; strategy was running away from you.
+Wither has changed; Your situation hasn't changed yet.
+
+=== Ender Dragon ===
+When the dragon saw you, he shortened the boss music and went directly to the finale.
+You would be a hero in the end; The dragon used you as a prop.
+You reached for the crystal, and the dragon reached for you.
+The dragon breathed; Your adventure also took your breath away.
+When Ender Dragon saw you, he found the easiest joke in the sky.
+
+=== Köylü Tridenti ===
+You saw the peasant's trident; You chose farewell instead of shopping.
+The villager didn't make you an offer, he directly left a bad customer review.
+You were going to bargain; The villager decided it wasn't worth talking to you.
+When the trident villager saw you, he justified the village's security budget.
+You entered the village square; The exit sign gave up before you.
+
+=== Köylü Tanığı ===
+The peasant witness saw everything; He couldn't find a single word in your favor.
+You called witnesses, the village spoke against you collectively.
+The peasant followed you; the expression was one of disappointment on his face.
+The court was established, the defendant was once again under his own decisions.
+Even the witness turned out to be more reliable than you; it was not a great success.
+
+=== Iron Golem ===
+Iron Golem has arrived; The village security guard started working.
+You stood firm as a board against an opponent made of iron.
+You attacked the golem; You were the village's most expensive mistake.
+The iron fist has fallen, your pride has gone to the scrapyard.
+When Iron Golem saw you, he remembered why he had the village insurance.
+
+=== Snow Golem ===
+Snow Golem threw snowballs; Your seriousness has melted away.
+Even your opponent made of snow presented an idea that is more durable than you.
+You underestimated the Snow Golem; Winter didn't take you seriously either.
+It snowed, and you were buried under the story.
+Snow Golem stood guard; You couldn't even finish the watch.
+
+=== Skeleton Horse ===
+You tried to ride Skeleton Horse; Even the horse's bones were stronger than you.
+You trusted a dead horse, you had no living plans anyway.
+The skeleton horse neighed; Your adventure turned into bone sound.
+You looked for a mount, but even the cemetery didn't find anything suitable for you.
+Skeleton Horse could carry you; First he lost his patience.
+
+=== Zombie Horse ===
+You rode Zombie Horse; He felt like a grave at the very beginning of the journey.
+The dead horse made a more living decision than you.
+Zombie Horse saw you; He found the worst rider in the stable.
+Your horse survived, you couldn't bear your pride.
+You would be a hero on Zombie Horse; You remained as decoration.
+
+=== Ok ===
+You watched the arrow; Your idea of ​​escape retired earlier than you did.
+You were defeated by a stick flying through the air; Your career has been a really flat line.
+The arrow came to you, your mind was still looking elsewhere.
+The engagement had been made; Your excuse missed again.
+The arrow's path was clear, your path ended before it even began.
+
+=== Spectral Arrow ===
+Spectral Arrow flashed; Your disgrace was cinematic.
+You noticed the lighted arrow, but still you walked to the bad end.
+The flash of the arrow led the way; You came to the wrong conclusion.
+Spectral Arrow found you; You earned a spectacular defeat.
+You were defeated by a shining arrow; At least the ending was bright.
+
+=== Trident ===
+When you saw the trident, you made a plan; Your plan gave up before you did.
+You thought the spear was far away; Your self-confidence collapsed more closely.
+You couldn't even trust the land against the weapon of the sea.
+Trident spun in the air, your thoughts stuck in the same place.
+The spear came; All he had was bad timing.
+
+=== Balıkçı Tridenti ===
+When the fisherman threw his trident, you were caught on the hook, not the fish.
+You expected spoils from the sea, the water gave you a funny farewell.
+When the fisherman saw you, he pulled his patience, not his net.
+The fisherman with the trident found better prey than you.
+You came to fish; You've finally caught your own adventure.
+
+=== Lama Tükürüğü ===
+The llama spat; Your pride has also sunk close to the ground.
+You thought the spit was small; The lama also packaged this self-confidence.
+Lama opened his mouth, your story is closed.
+You were the funniest passenger of the caravan; The lama proved it.
+The llama spat, and you were not taken as seriously as the spit.
+
+=== Ateş Topu ===
+The fireball came; Your plan has been burned before.
+You lost your composure when you saw the heat coming from the sky.
+You were going to stop the fireball; Your hands gave up before you.
+The ball split the air, and you split your own pride.
+You stood against the fireball; It wasn't a hot idea.
+
+=== Dragon Fireball ===
+The dragon sent out a fireball; You left a bad mark on the sky.
+The dragon exhausted not his breath, but his patience; He still finished you.
+You would run away when you saw the purple flame; Your feet had a different idea.
+Dragon Fireball has arrived; You were the easiest sight at the end.
+The dragon painted the sky, and you completed the finale.
+
+=== Wither Skull ===
+Wither Skull came slowly; You thought slowness was security.
+The skull floated in the air; your pride has crept down.
+When he saw Wither's skull, his mind went blank.
+A dark orb came, your plan was darker.
+Wither Skull visited you; Only shame remained from where he suffered.
+
+=== Shulker Bullet ===
+Shulker Bullet changed direction; You weren't fast enough to change your mind.
+The bullet bent, and your story couldn't take the final turn.
+Shulker sent you into the air; You still had no landing plan.
+A little sphere found you; All your big words are gone.
+Shulker Bullet came to you; Endin opened his package in the easiest way possible.
+
+=== Wind Charge ===
+Wind Charge blew; Your escape plan has been blown away like a leaf.
+You took the burden of wind, and in return you left your pride.
+You jumped into the air; When you got back to the ground you didn't even have an excuse left.
+Wind Charge sent you flying, and you still couldn't stay sane.
+You fought with the wind; Even the weather was more determined than you.
+
+=== Snowball ===
+The snowball arrived; Even the gentlest attack of winter has brought you down.
+You thought snowball was a toy; The toy didn't take you seriously either.
+You were defeated by a snow globe; Your seasonal record of shame has been opened.
+The snowball flew, your pride was buried.
+Snowball found you; It's not a cold, it's just that you caught a cold so easily.
+
+=== İksir ===
+The bottle broke; There is no courage in you, and there is not much left of you.
+You thought you would drink the potion; This time he came in from outside.
+When you saw the colorful bottle, you wondered; Your curiosity became your last emotion.
+You went after the potion; He remained at the bottom of regret.
+There was no witch, but the potion still managed to disgrace you.
+
+=== Büyü ===
+You opened the book; Even the pages stayed away from you.
+You relied on the magic item; Things turned out to be smarter than you.
+The runes flashed; Your plan has been overshadowed.
+You saw a spell, you shut down all your courage.
+You were going to be a wizard; In the end you became a footnote to magic.
+
+=== Havai Fişek ===
+You threw the cartridge into the sky; You also removed yourself from the story.
+You lit it in celebration; The only thing celebrating was disaster.
+The cartridge rose; Your career didn't go in the same direction.
+You presented a very stylish disgrace under colorful lights.
+You watched the fun explode; You became part of the program in the final.
+
+=== TNT ===
+You thought TNT was a decoration; The decor also erased you from the view.
+You saw the fuse; How many commands your brain hasn't loaded yet?
+You stood close to the explosion; The idea of ​​staying away has stayed away from you.
+TNT exploded, and your plan fell apart with it.
+You played with gunpowder; You've finally blown up your own adventure.
+
+=== End Kristali ===
+You hit the crystal; End didn't applaud you either.
+You stood next to the crystal; Everyone saw that it was as fragile as glass.
+The End Crystal glowed; Your enthusiasm for heroism has faded.
+You would protect the crystal; You couldn't protect yourself at first.
+The exploding crystal was magnificent; Your ending was just funny.
+
+=== Yıldırım ===
+You made the clouds an artist; Yıldırım also signed the petition.
+Lightning struck; Your pride has been unplugged.
+You heard the sound of lightning; Your escape idea is late again.
+The sky chose you; This time it wasn't a compliment.
+You expected rain, but the answer from the sky was a little harsher.
+
+=== Ultra Yıldırım Dalgası ===
+The Ultra Lightning Wave has arrived; You even missed ordinary lightning.
+You presented a small plan against the giant wave; Your plan evaporated.
+You made the lightning bigger and your mind smaller.
+The sky gathered all its energy; You still couldn't collect anything.
+The ultra wave has descended; Your adventure closed before it rose.
+
+=== Ateş ===
+You approached the fire; It wasn't a hot idea.
+You despised the flame; Flame didn't take you seriously either.
+There was a spark, your courage immediately flew in.
+The fire saw you; Even the campfire made better decisions than you.
+You were burning, but what was really burning was your reputation.
+
+=== Lava ===
+You thought lava was water; Even the Nether laughed at this mistake.
+The lava has risen, your mind still remains low.
+You approached the hot liquid; You deserve a warm farewell.
+While escaping from the lava, you lost your direction, and then your pride.
+Lava surrounded you; Your escape plan has melted away.
+
+=== Sıcak Zemin ===
+You stepped on the ground; The ground did not want to host you.
+You thought the warm floor was a carpet; Your feet did not like this decoration.
+You didn't look underneath, leaving a shame to fall upon you.
+You took a walk; Your career is over on the hottest part of the road.
+The ground was angry, and you were too busy to understand why.
+
+=== Overworld Su Lavı ===
+You mixed water and lava; The world has prepared a colorful farewell for you.
+Even in the overworld you managed to choose the wrong fluid.
+You thought lava acted like water; The facts came hot to his face.
+You are carried away by the current; Your mind was already on the shore.
+You have become a bug boiling in the middle of the world.
+
+=== Oksijen Yüksekliği ===
+You ascended to the clouds; You carried arrogance instead of breath.
+You were going to be a hero high up, you became a footnote on the mountainside.
+You underestimated the weather; Your lungs made a more serious decision than you.
+You climbed the hills; Your mind is down.
+You came close to the sky, your return to the ground was not glorious at all.
+
+=== Boğulma ===
+You dived into the water; The idea of ​​swimming chose to wait on the shore.
+The river carried you, but you could not direct your adventure.
+You panicked in the water; Even the fish got embarrassed and walked away.
+You looked at the surface and got hopeful; Umut couldn't act faster than you.
+Even when you were drowning, you didn't look for an exit; The door was already in front of your face.
+
+=== Oksijensizlik ===
+You searched for breath; Your mind is exhausted along with you.
+You are out of air; Your plan hasn't been alive for a long time anyway.
+Your lungs called for help, you pressed the wrong button again.
+You gasped; Your excuse still hasn't stopped.
+Oxygen ran out, surprisingly you were the problem again.
+
+=== Donma ===
+The cold came; Your courage has gone into hibernation.
+You couldn't find an idea to warm up before freezing.
+Even in the freezing weather, the coldest thing was your decisions.
+Winter saw you; Even the season was not this unprepared.
+You froze; In fact, you weren't making much progress when you were moving.
+
+=== Powder Snow ===
+You thought Powder Snow was soft; belly humor came off harsh.
+You stepped on the snow, the snow took you in.
+You are lost in the white landscape; Your mistake was obvious even from afar.
+Powder Snow swallowed you; You have become the easiest snack in winter.
+You are buried in the snow; Only your excuses are left out.
+
+=== Hızlanan Düşüş ===
+Your decline accelerated; Your plan wasn't moving anyway.
+You went up, not taking your return down too seriously.
+You would float in the air; The earth called you sooner.
+You saw the end, yet you chose to watch the view.
+You fell fast; At least you came first in the race with your decisions.
+
+=== Enderman Bloğu ===
+You trusted the piece carried by the enderman; The piece came out more determined than you.
+Endin carried something foreign, you couldn't even carry your own pride.
+You went to examine the cube; You're finished before you have a chance to examine yourself.
+The mark left by the enderman was more meaningful than the mark you left.
+You wondered where the stone was; You got lost before you could find your place.
+
+=== Düşüş ===
+You have ascended high; You didn't bring your mind with you when you went downstairs.
+Even as you fell, you watched the view; Your priorities were truly impeccable.
+The ground came closer, your awareness moved away.
+You took a step; That step was the summary of the whole adventure.
+You landed on the ground; Your heroic plan is left in the air.
+
+=== Duvara Sıkışma ===
+You had a problem with the wall; You got into it instead of the solution.
+You entered the narrow place, you left out the possibility of thinking broadly.
+The wall held you; Even your friends weren't this protective.
+You looked for an exit, but the wall proved more convincing than you.
+You are stuck; You had lost your logic before you could move.
+
+=== Cramming ===
+You're stuck in the crowd; Everyone wanted to get away from you at the same time.
+You failed to stand side by side; Finally everyone memorized you.
+Cramming has begun, your pride has been closed down along with your personal space.
+You are among many people; The most useless person was you again.
+The crowd surrounded you; Your escape plan turned into public transportation.
+
+=== Void ===
+You looked into the void; The void looked back at you and laughed.
+There was nothing below, and no good plan above.
+Void took you; Even the world closed your file.
+You fell into the void; Your career was already heading there.
+You have seen the last view of the end; Your ticket is one-way.
+
+=== Dünya Sınırı ===
+You have gone to the ends of the earth; You had reached the limit of your mind long ago.
+You didn't stop when you saw the border; stopping wasn't your strong suit anyway.
+The world is over, your excuse is not.
+You've reached the end of the map; You have come to the end of your adventure.
+The border stopped you; I wish something had stopped it sooner.
+
+=== Falling Block ===
+You looked up; You fell under the result from below.
+You saw what was falling, yet you chose to wait.
+The piece that fell from the sky took you out of your plan.
+The joke of the ceiling was heavy; Your attention remained light.
+You noticed what came over you; Your idea of ​​escape did not come to the meeting again.
+
+=== Örs ===
+You have come under the anvil; Even Demir was surprised by this idea.
+You were going to fix it, but you made yourself beyond repair.
+The anvil fell; Your pride had crashed before him.
+You learned a lesson from iron; I wish you had gotten to class on time.
+The anvil has crushed you; Player repair required before item repair.
+
+=== Kaktüs ===
+You thought the cactus was a decoration; the decor took you out of the view.
+You saw the thorns, yet you chose to approach.
+Yours was the sharpest idea in the desert.
+The cactus did not move; You walked to the final with your own feet.
+You were defeated by a plant; gardeners will tell this story for years to come.
+
+=== Berry Bush ===
+You thought Berry Bush was a snack; The humor of the bush turned out to be thorny.
+You looked for sweet fruit, you found a sour farewell.
+You dived into the bush; On your way out, only your pride stuck.
+When Berry Bush saw you, he prepared a comedy, not a jam.
+You were defeated by a small bush; The forest celebrated silently.
+
+=== Stalagmite ===
+You did not see the sharp stone of the cave; The ground saw you.
+You fell upon stalagmite; Your landing plan was too creative.
+You went underground, a sharp idea greeted your exit.
+The stone remained in place; You made a special effort to go to him.
+The cave did not hide you; The sharp stone sent you back immediately.
+
+=== Zehir ===
+When Zehir saw you, she thought her job was easy.
+You despised the green liquid; The colors on his face changed.
+The poison came, your courage quietly left the room.
+You searched for an antidote; It would be easier if the mind was with it.
+No potion was required to be poisoned; Your bad decisions were enough.
+
+=== Wither Laneti ===
+Black hearts appeared; Your defense turned into black humor.
+Wither's shadow fell upon him; He was buried under pride.
+The dark curse has come; Your luck has already resigned.
+You've heard the name Wither; You misunderstood the escape idea again.
+This curse found you; Your ability to hide was already an urban legend.
+
+=== Sonic Boom ===
+Sonic Boom echoed; All your big words are silent.
+You fled behind the wall; The voice embarrassed you there too.
+Your ears did not hear; Warden figured it out for you.
+The noise came, your courage went into silent mode.
+Sonic Boom found you; Its echo outlived you.
+
+=== Açlık ===
+You underestimated hunger; Your stomach turned out to be more honest than you.
+You searched for food; Last time you ruined your own decisions.
+Your stomach growled and your plan collapsed with the same sound.
+You went hungry; Your mind was as empty as your inventory.
+You couldn't find food; Because you spent all your energy on wrong decisions.
+
+=== Aşırı Isınmış Fırın ===
+You overworked the oven; The furnace used you as fuel.
+You tried to melt iron; You finally melted your own pride.
+You stayed in front of the oven too long; Your last meal was a result of your bad decisions.
+The oven exploded; The actor's recipe came out of the kitchen.
+The temperature rose, your mind remained in the same place.
+
+=== Çıplak El ===
+You attacked when you had no belongings; Your fist came out more confused than you.
+You came unarmed; Your courage didn't bring any equipment with you.
+You tried to solve it with your fist, but the problem solved you.
+The inventory was empty; The mind was not with him.
+You would be a hero with your bare hands; You turned into a comedy character.
+
+=== Oyuncu ===
+You trusted another player; He did not leave this mistake unrewarded.
+When your opponent saw you, it was not a duel, but an easy job.
+You challenged the player; The square remained like your tombstone.
+The other person made a plan, you just showed up.
+The player beat you; At least your defeat was prepared by human hands.
+
+=== Oyuncu Mermisi ===
+Another player's arrow found you; Your idea of ​​hiding wasn't faster than you again.
+Your opponent sent the bullet, and you sent it to meet your pride.
+You have been defeated by a flying fragment; The sniper wrote a better story than you.
+The bullet came, all your defensive words disappeared.
+The actor fired; You too have successfully turned into a funny memory.
+
+=== Genel Canlı ===
+The creature you couldn't understand what it was didn't even try to understand you.
+The person in front of you was alive; However, he had a brighter plan than you.
+You lost to an opponent whose name you do not know; It's a little late for research now.
+The creature saw you, and you saw the consequences of your bad decisions.
+You appeared before nature; nature returned you back.
+
+=== Genel Mermi ===
+The bullet came from an unknown source; Your excuse remained visible again.
+You have been defeated by something flying in the air; Your pride is gone.
+The bullet found its way, you couldn't find yours.
+Something came towards you; You too stood in the right place at the wrong time.
+The bullet passed; All that's left of you is a bad memory.

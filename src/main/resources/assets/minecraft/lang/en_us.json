@@ -1,7 +1,10 @@
 {
-  "effect.minecraftmod.oksijensizlik": "Oksijen Yok",
+  "effect.minecraftmod.oksijensizlik": "No Oxygen",
   "death.attack.oxygen_deprivation": "%1$s died from oxygen deprivation",
   "block.minecraft.rooted_dirt": "Poop",
   "item.minecraft.rooted_dirt": "Poop",
-  "enchantment.minecraft.luck_of_the_sea": "Unluckiness"
+  "enchantment.minecraft.luck_of_the_sea": "Unluckiness",
+  "enchantment.minecraftmod.isi_korumasi": "Heat Protection",
+  "effect.minecraftmod.hipertermi": "Hyperthermia",
+  "effect.minecraftmod.hipertermi_korumasi": "Hyperthermia Protection"
 }

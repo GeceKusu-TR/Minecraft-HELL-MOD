@@ -55,7 +55,8 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.projectile.Projectile;
 
 public final class DeathMessageRules {
-    private static final Map<String, List<String>> MESSAGES = DeathMessageRules.loadMessages();
+	private static final Map<String, List<String>> MESSAGES_TR = DeathMessageRules.loadMessages("/minecraftmod/death_messages.txt");
+	private static final Map<String, List<String>> MESSAGES_EN = DeathMessageRules.loadMessages("/minecraftmod/death_messages_en.txt");
 
     private DeathMessageRules() {
     }
@@ -64,18 +65,23 @@ public final class DeathMessageRules {
         if (!(player.level() instanceof ServerLevel)) {
             return false;
         }
-        List<String> categoryMessages = MESSAGES.get(DeathMessageRules.categoryFor(damageSource));
+		boolean english = CreditsLanguageRules.isEnglish(player);
+		Map<String, List<String>> messages = english ? MESSAGES_EN : MESSAGES_TR;
+		List<String> categoryMessages = messages.get(DeathMessageRules.categoryFor(damageSource));
         if (categoryMessages == null || categoryMessages.isEmpty()) {
-            categoryMessages = MESSAGES.get("Bilinmeyen");
+			categoryMessages = messages.get("Bilinmeyen");
         }
         if (categoryMessages == null || categoryMessages.isEmpty()) {
             return false;
         }
         String message = categoryMessages.get(player.getRandom().nextInt(categoryMessages.size()));
-        String elapsed = DeathMessageRules.formatGameTime(player.tickCount);
+		String elapsed = DeathMessageRules.formatGameTime(player.tickCount, english);
         message = message.replace("[OYUN \u0130\u00c7\u0130 S\u00dcRE]", elapsed);
+		message = message.replace("[PLAY TIME]", elapsed);
         if (!message.contains(elapsed)) {
-            message = "Oyunda " + elapsed + " dayanabildin. " + message;
+			message = english
+				? "You lasted " + elapsed + ". " + message
+				: "Oyunda " + elapsed + " dayanabildin. " + message;
         }
         if (ServerPlayNetworking.canSend((ServerPlayer)player, DeathMessagePayload.TYPE)) {
             ServerPlayNetworking.send((ServerPlayer)player, (CustomPacketPayload)new DeathMessagePayload(message));
@@ -84,15 +90,19 @@ public final class DeathMessageRules {
         return false;
     }
 
-    private static String formatGameTime(long gameTimeTicks) {
+	private static String formatGameTime(long gameTimeTicks, boolean english) {
         long totalSeconds = Math.max(0L, gameTimeTicks) / 20L;
         long hours = totalSeconds / 3600L;
         long minutes = totalSeconds % 3600L / 60L;
         long seconds = totalSeconds % 60L;
         if (hours > 0L) {
-            return hours + " saat " + minutes + " dakika " + seconds + " saniye";
+			return english
+				? hours + " hours " + minutes + " minutes " + seconds + " seconds"
+				: hours + " saat " + minutes + " dakika " + seconds + " saniye";
         }
-        return minutes + " dakika " + seconds + " saniye";
+		return english
+			? minutes + " minutes " + seconds + " seconds"
+			: minutes + " dakika " + seconds + " saniye";
     }
 
     private static String categoryFor(DamageSource damageSource) {
@@ -277,10 +287,10 @@ public final class DeathMessageRules {
      * Enabled unnecessary exception pruning
      * Enabled aggressive exception aggregation
      */
-    private static Map<String, List<String>> loadMessages() {
-        try (InputStream stream = DeathMessageRules.class.getResourceAsStream("/minecraftmod/death_messages.txt");){
+	private static Map<String, List<String>> loadMessages(String resourcePath) {
+		try (InputStream stream = DeathMessageRules.class.getResourceAsStream(resourcePath);){
             if (stream == null) {
-                MinecraftMod.LOGGER.error("Death message resource is missing.");
+				MinecraftMod.LOGGER.error("Death message resource is missing: {}", resourcePath);
                 Map<String, List<String>> map2 = Map.of();
                 return map2;
             }
@@ -297,7 +307,7 @@ public final class DeathMessageRules {
             return map;
         }
         catch (IOException exception) {
-            MinecraftMod.LOGGER.error("Could not load death messages.", (Throwable)exception);
+			MinecraftMod.LOGGER.error("Could not load death messages from {}.", resourcePath, exception);
             return Map.of();
         }
     }

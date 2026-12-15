@@ -97,9 +97,9 @@ public final class OxygenRules {
 
 	public static Component titleForStage(OxygenStage oxygenStage) {
 		return switch (oxygenStage) {
-			case LOW -> Component.literal("OKS\u0130JEN YETERS\u0130Z!").withStyle(ChatFormatting.RED);
-			case CRITICAL -> Component.literal("KR\u0130T\u0130K OKS\u0130JEN YETERS\u0130ZL\u0130\u011E\u0130!!").withStyle(ChatFormatting.RED);
-			case DEADLY -> Component.literal("OKS\u0130JEN YOK!!!").withStyle(ChatFormatting.RED);
+			case LOW -> Component.translatable("minecraftmod.oxygen.low").withStyle(ChatFormatting.RED);
+			case CRITICAL -> Component.translatable("minecraftmod.oxygen.critical").withStyle(ChatFormatting.RED);
+			case DEADLY -> Component.translatable("minecraftmod.oxygen.deadly").withStyle(ChatFormatting.RED);
 			case NONE -> Component.empty();
 		};
 	}
