@@ -104,10 +104,31 @@ public final class PostCreditsCountdownRules {
 		return Math.max(0L, deadline - currentWorldTick(player));
 	}
 
-	public static void cancelFromCommand(ServerPlayer player) {
-		removeActive(player.getUUID());
-		removeTagsWithPrefix(player, DEADLINE_TAG);
-		player.removeTag(CREDITS_PENDING_TAG);
+	public static CancelResult cancelFromCommand(ServerPlayer player) {
+		CancelResult result = cancelResult(isSpectatorLocked(player), remainingTicks(player));
+		switch (result) {
+			case CANCELLED -> {
+				removeActive(player.getUUID());
+				removeTagsWithPrefix(player, DEADLINE_TAG);
+				player.removeTag(CREDITS_PENDING_TAG);
+			}
+			case UNLOCKED -> resetForCommand(player);
+			case NOT_ACTIVE -> { }
+		}
+		return result;
+	}
+
+	static CancelResult cancelResult(boolean spectatorLocked, long remainingTicks) {
+		if (spectatorLocked) {
+			return CancelResult.UNLOCKED;
+		}
+		return remainingTicks > 0L ? CancelResult.CANCELLED : CancelResult.NOT_ACTIVE;
+	}
+
+	public enum CancelResult {
+		CANCELLED,
+		UNLOCKED,
+		NOT_ACTIVE
 	}
 
 	public static boolean finishFromCommand(ServerPlayer player) {

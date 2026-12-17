@@ -66,8 +66,16 @@ public final class PostCreditsCountdownCommand {
 		if (player == null) {
 			return 0;
 		}
-		PostCreditsCountdownRules.cancelFromCommand(player);
-		source.sendSuccess(() -> LocalizedText.component(player, "Geri sayım iptal edildi.", "The countdown was cancelled."), false);
+		switch (PostCreditsCountdownRules.cancelFromCommand(player)) {
+			case CANCELLED -> source.sendSuccess(() -> LocalizedText.component(player,
+				"Geri sayım iptal edildi.", "The countdown was cancelled."), false);
+			case UNLOCKED -> source.sendSuccess(() -> LocalizedText.component(player,
+				"Seyirci modu kilidi kaldırıldı.", "The spectator mode lock was removed."), false);
+			case NOT_ACTIVE -> {
+				source.sendFailure(LocalizedText.component(player, "Aktif bir geri sayım yok.", "There is no active countdown."));
+				return 0;
+			}
+		}
 		return 1;
 	}
 
